@@ -62,9 +62,7 @@ if(PAGE!=='kontakt'){
   document.body.insertAdjacentHTML('beforeend','<div class="bar"><a class="btn p" href="kontakt.html">Domluvit nezávaznou konzultaci</a></div>');
 }
 document.getElementById('foot').innerHTML=`<div class="band"><div class="wrap">
-  <div><div class="fl"><img src="logo.png" alt="" width="52" height="52"><h3 style="margin:0">Between The Pipes</h3></div><p>Komplexní příprava hokejových brankářů. Trénink na ledě, kondice, výživa, videoanalýza a kempy v jednom týmu.</p></div>
-  <div><h3>Web</h3><ul>${NAV.map(([h,t])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
-  <div><h3>Kontakt</h3><ul><li><a href="kontakt.html">Poptávkový formulář</a></li></ul>
+  <div><div class="fl"><img src="logo.png" alt="" width="52" height="52"><h3 style="margin:0">Between The Pipes</h3></div><p>Komplexní příprava hokejových brankářů. Trénink na ledě, kondice, výživa, videoanalýza a kempy v jednom týmu.</p>
     <div class="soc"><a href="${BTP.instagram}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="mailto:${BTP.email}" aria-label="E-mail ${BTP.email}" title="${BTP.email}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div></div>
 </div><div class="wrap copy">© ${new Date().getFullYear()} Between The Pipes</div></div>`;
 
