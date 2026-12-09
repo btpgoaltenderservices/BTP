@@ -62,6 +62,7 @@ img{max-width:100%;height:auto}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:10px}
 .card p{margin:0;color:var(--mut);font-size:16px}
+.card .more{margin-top:auto;font-weight:600;color:var(--gtx);text-decoration:none}
 .card .gain{color:var(--ink);font-weight:500}
 .deep .card{background:var(--deep2);border-color:var(--dline)}
 .deep .card p{color:var(--dmut)}.deep .card .gain{color:#f3efe6}
