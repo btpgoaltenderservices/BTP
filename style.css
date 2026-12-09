@@ -180,10 +180,8 @@ details p{color:var(--dmut)}
 .cta{text-align:center}
 .cta .btns{justify-content:center}
 footer{background:var(--deep);color:#d8d0c0;border-top:6px solid var(--gold)}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
 footer h3{color:#fff;font-size:18px;margin-bottom:10px}
 footer p,footer a{font-size:15px;color:var(--dmut);overflow-wrap:anywhere}
-footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
 footer .soc{display:flex;gap:10px;margin-top:14px}
 footer .soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--dline);color:#fff}
 footer .soc a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
@@ -210,7 +208,6 @@ footer .fl img{width:52px;height:52px;border-radius:50%;background:#fff}
   .term{grid-template-columns:minmax(0,1fr)}
   .day{grid-template-columns:minmax(0,1fr)}
   .bring{grid-template-columns:repeat(2,minmax(0,1fr))}
-  footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}
   /* fixní spodní CTA na mobilu */
   .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(13,13,13,.96);border-top:1px solid var(--dline)}
   .bar .btn{flex:1;min-height:46px}
@@ -229,6 +226,5 @@ footer .fl img{width:52px;height:52px;border-radius:50%;background:#fff}
   form{grid-template-columns:minmax(0,1fr)}
   .btns .btn{width:100%}
   .ind .btn{width:100%}
-  footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
