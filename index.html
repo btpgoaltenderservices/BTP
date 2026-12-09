@@ -574,9 +574,8 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   sel.innerHTML=P.map(p=>`<option value="BTP ${p.n}">BTP ${p.n} · ${kc(p.c)} / měsíc · ${p.m}</option>`).join('')+'<option value="BTP Individuální">BTP Individuální · na míru</option><option value="BTP Kemp">Kemp · jednodenní nebo vícedenní</option><option value="BTP Trénink na ledě">Trénink na ledě</option><option value="BTP Off-ice trénink">Off-ice trénink</option><option value="BTP VR trénink">VR trénink</option><option value="BTP Nutriční poradenství">Nutriční poradenství a jídelníček</option><option value="BTP Poradenství">Poradenství</option><option value="BTP Video rozbor">Video rozbor a analýza</option><option value="BTP Kompenzační cvičení">Kompenzační cvičení</option>';
   sel.value='BTP Development';
 
-  // Odesílání formulářů: sem vlož adresu z Formspree, např. 'https://formspree.io/f/abcdwxyz'.
-  // Dokud je prázdná, formulář jen připraví text ke zkopírování.
-  const FORM_URL='';
+  // Odesílání formulářů přes Web3Forms (zprávy chodí na btp.goaltenderservices@gmail.com).
+  const FORM_URL='https://api.web3forms.com/submit',W3_KEY='e5b19679-61e1-4b6e-8081-e3d69b4a5f18';
   if(FORM_URL)document.querySelectorAll('form [type=submit]').forEach(b=>b.textContent=b.closest('#kf')?'Odeslat přihlášku':'Odeslat objednávku');
   const send=async(subject,text,email,done,btn)=>{
     const head=done.querySelector('b'),pre=done.querySelector('pre'),cp=done.querySelector('button');
@@ -584,7 +583,7 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
     if(!FORM_URL)return show(head.dataset.t||(head.dataset.t=head.textContent),text,1);
     btn.disabled=true;const bt=btn.textContent;btn.textContent='Odesílám…';
     try{
-      const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:subject,email,zprava:text})});
+      const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3_KEY,subject,from_name:'Web BTP',email,replyto:email,zprava:text})});
       if(!r.ok)throw 0;
       show('Děkujeme, odesláno.','Brzy se ti ozveme na '+email+'.',0);
       btn.closest('form').querySelectorAll('input').forEach(i=>i.value='');
