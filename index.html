@@ -55,9 +55,9 @@ nav a.l:hover{color:var(--ink)}
 .deep .btn.p{border-color:var(--gold);color:#0d0d0d}
 .btn:hover{filter:brightness(1.08)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gtx);outline-offset:2px}
-.hero{padding-block:clamp(32px,5vw,60px)}
+.hero{padding-block:clamp(20px,3vw,36px)}
 .hero .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
-.hero h1{font-size:clamp(26px,3.4vw,42px);line-height:1.05}
+.hero h1{font-size:clamp(24px,2.8vw,34px);line-height:1.05}
 .hero h1 span{display:inline-block}
 .hero .lead{margin:0 auto;max-width:44ch}
 .mark{width:clamp(64px,7vw,88px);height:auto;border-radius:50%;background:#fff;display:block}
@@ -184,7 +184,7 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 @media(max-width:700px){
   body{font-size:16px}
   .band{padding:36px 18px}
-  .hero{padding-block:32px 40px}
+  .hero{padding-block:20px 28px}
   .lead{font-size:17px}
   nav a.l,nav .btn.sm{display:none}
   .menu{display:flex}
@@ -278,7 +278,7 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   <a class="btn p sm" href="#objednavka">Mám zájem</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
-<div class="mnav" id="mnav"><a href="#sluzby">Služby</a><a href="#kempy">Kempy</a><a href="#tym">Kdo za tím stojí</a><a href="#objednavka">Mám zájem</a><a href="#faq">Otázky</a></div></nav>
+<div class="mnav" id="mnav"><a href="#tym">O nás</a><a href="#sluzby">Služby</a><a href="#kempy">Kempy</a><a href="#objednavka">Mám zájem</a><a href="#faq">Otázky</a></div></nav>
 
 <main id="home">
 <header class="band hero" id="top">
@@ -318,6 +318,14 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   </div>
 </section>
 
+<section class="band deep" id="tym">
+  <div class="wrap">
+    <h2>O nás</h2>
+    <p class="mut">Between The Pipes založili Josef Ešler a Filip Krasanovský, trenéři brankářů. Chceme, aby brankář měl všechno na jednom místě: trénink na ledě i mimo něj, video rozbor, výživu a regeneraci. Proto jsme kolem sebe postavili tým specialistů.</p>
+    <div class="team" id="team"></div>
+  </div>
+</section>
+
 <section class="band" id="sluzby">
   <div class="wrap">
     <h2>Služby</h2>
@@ -349,14 +357,6 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
       <div><span class="age">U16 a dospělí</span><p>Plná verze s readiness, off-ice plánem, výživou a regenerací. Pro juniory, ligové i rekreační brankáře.</p></div>
       <div class="hl"><span class="pill">Zdarma</span><span class="age">Rodič</span><p>Rodič má vlastní účet zdarma. Vidí plán, pokrok i doporučení a může psát specialistům.</p></div>
     </div>
-  </div>
-</section>
-
-<section class="band deep" id="tym">
-  <div class="wrap">
-    <h2>Kdo za tím stojí</h2>
-    <p class="mut">Majitelé BTP brankáře sami trénují na ledě a dělají jim video rozbory. Off-ice a výživu má na starost tým specialistů.</p>
-    <div class="team" id="team"></div>
   </div>
 </section>
 
