@@ -238,6 +238,7 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 }
 .home{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:14px 16px;border:1px solid #2a261d;border-radius:12px;background:#17150f;color:#b3ab9b;font-size:15px;max-width:none}
 .home b{color:#fff}
+.hp{display:none}
 .soon{display:inline-block;margin:0 0 10px;padding:5px 12px;border:1px solid var(--gtx);border-radius:999px;color:var(--gtx);font:700 13px/1.2 Saira,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .hi{flex:none;display:grid;grid-template-columns:repeat(2,12px);gap:4px;padding:8px;border-radius:10px;background:#2a261d}
 .hi i{width:12px;height:12px;border-radius:3px;background:#3a3528}
@@ -381,7 +382,7 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
         <li><b>Jdeme na to</b><span>Potvrdíme termín a pošleme vše potřebné.</span></li>
       </ol>
     </div>
-    <form id="f" novalidate>
+    <form id="f" novalidate><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>Jméno brankáře<input id="jmeno" autocomplete="name"></label>
       <label>Věk brankáře<input id="vek" inputmode="numeric" placeholder="např. 13"></label>
       <label>E-mail (u dětí rodiče)<input id="mail" type="email" autocomplete="email"></label>
@@ -494,7 +495,7 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
       <h2>Mám zájem o kemp</h2>
       <p>Vyplň kontakt a dáme ti vědět, jakmile vypíšeme termín. Nic tím nezávazně neobjednáváš.</p>
     </div>
-    <form id="kf" novalidate>
+    <form id="kf" novalidate><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>Jméno brankáře<input id="kjmeno" autocomplete="name"></label>
       <label>Věk brankáře<input id="kvek" inputmode="numeric" placeholder="např. 13"></label>
       <label>E-mail (u dětí rodiče)<input id="kmail" type="email" autocomplete="email"></label>
@@ -578,13 +579,15 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   // Odesílání formulářů přes Web3Forms (zprávy chodí na btp.goaltenderservices@gmail.com).
   const FORM_URL='https://api.web3forms.com/submit',W3_KEY='e5b19679-61e1-4b6e-8081-e3d69b4a5f18';
   if(FORM_URL)document.querySelectorAll('form [type=submit]').forEach(b=>b.textContent=b.closest('#kf')?'Odeslat přihlášku':'Odeslat poptávku');
+  // CZ číslo (9 číslic, volitelně +420) nebo zahraniční s +
+  const telOk=s=>/^[\d\s+-]+$/.test(s)&&/^(\+420)?\d{9}$|^\+(?!420)\d{8,14}$/.test(s.replace(/[\s-]/g,''));
   const send=async(subject,text,email,done,btn)=>{
     const head=done.querySelector('b'),pre=done.querySelector('pre'),cp=done.querySelector('button');
     const show=(h,p,c)=>{head.textContent=h;pre.textContent=p;cp.hidden=!c;done.style.display='block'};
     if(!FORM_URL)return show(head.dataset.t||(head.dataset.t=head.textContent),text,1);
     btn.disabled=true;const bt=btn.textContent;btn.textContent='Odesílám…';
     try{
-      const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3_KEY,subject,from_name:'Web BTP',email,replyto:email,zprava:text})});
+      const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3_KEY,botcheck:btn.closest('form').querySelector('.hp').checked,subject,from_name:'Web BTP',email,replyto:email,zprava:text})});
       if(!r.ok)throw 0;
       show('Děkujeme, odesláno.','Brzy se ti ozveme na '+email+'.',0);
       btn.closest('form').querySelectorAll('input').forEach(i=>i.value='');
@@ -607,7 +610,7 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
       if(!v('kjmeno'))return err.textContent='Doplň jméno brankáře.';
       if(!(age>=6&&age<=70))return err.textContent='Zadej věk brankáře, třeba 13.';
       if(!/^\S+@\S+\.\S+$/.test(v('kmail')))return err.textContent='Zkontroluj e-mail.';
-      if(v('ktel').replace(/\D/g,'').length<9)return err.textContent='Zkontroluj telefon.';
+      if(!telOk(v('ktel')))return err.textContent='Zkontroluj telefon.';
       err.textContent='';
       sum.textContent=`Zájem o kemp: ${v('ktyp')}\nBrankář: ${v('kjmeno')}, ${age} let\nE-mail: ${v('kmail')}\nTelefon: ${v('ktel')}`;
       send('Zájem o kemp: '+v('kjmeno'),sum.textContent,v('kmail'),done,f.querySelector('[type=submit]'));
@@ -637,7 +640,7 @@ nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
     if(!v('jmeno'))return err.textContent='Doplň jméno brankáře.';
     if(!(age>=6&&age<=70))return err.textContent='Zadej věk brankáře, třeba 13.';
     if(!/^\S+@\S+\.\S+$/.test(v('mail')))return err.textContent='Zkontroluj e-mail.';
-    if(v('tel').replace(/\D/g,'').length<9)return err.textContent='Zkontroluj telefon.';
+    if(!telOk(v('tel')))return err.textContent='Zkontroluj telefon.';
     err.textContent='';
     sum.textContent=`Brankář: ${v('jmeno')}, ${age} let\nSlužba: ${sel.value}\nE-mail: ${v('mail')}\nTelefon: ${v('tel')}`;
     send('Nová poptávka: '+sel.value,sum.textContent,v('mail'),done,f.querySelector('[type=submit]'));
