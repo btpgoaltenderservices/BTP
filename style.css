@@ -51,7 +51,7 @@ img{max-width:100%;height:auto}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 64px;align-items:center}
 .hero .lead{margin:18px 0 26px}
 .hero .assure{font-size:15px;color:var(--mut);margin:14px 0 0}
-.hero-img{aspect-ratio:4/5;border-radius:16px;background:var(--deep) url(logo.png) center/52% no-repeat;border:1px solid var(--dline)}
+.hero-img{aspect-ratio:1;max-width:420px;width:100%;justify-self:center;border-radius:50%;background:#fff url(logo.png) center/88% no-repeat;box-shadow:0 0 0 6px var(--gold),0 24px 60px rgba(0,0,0,.18)}
 .sub-hero{padding-block:clamp(40px,6vw,80px) clamp(32px,4vw,56px)}
 .sub-hero h1{font-size:clamp(32px,4.6vw,54px);max-width:20ch}
 
@@ -200,7 +200,7 @@ footer .fl img{width:52px;height:52px;border-radius:50%;background:#fff}
   .nav.open .links a{font-size:17px;font-weight:600;color:var(--ink);padding:13px 0;border-bottom:1px solid var(--line);box-shadow:none}
   .nav.open .links a:last-child{border-bottom:0}
   .hero .wrap,.split,.form-wrap,.faq,.app{grid-template-columns:minmax(0,1fr)}
-  .hero-img{display:none}
+  .hero-img{max-width:200px;order:-1}
   .g3,.plans,.legend{grid-template-columns:minmax(0,1fr)}
   .plans{max-width:520px}
   .term{grid-template-columns:minmax(0,1fr)}
