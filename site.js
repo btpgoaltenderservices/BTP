@@ -9,6 +9,12 @@ const BTP={
     {id:'Development',rec:1,claim:'Posuň svou přípravu dál.',pro:'Pro brankáře, kteří chtějí pravidelnou a dlouhodobou spolupráci se specialisty.',cena:3500,min:3,podminky:'minimálně 3 měsíce',zahrnuto:[]},
     {id:'Elite',claim:'Maximalizuj svou přípravu.',pro:'Pro ambiciózní brankáře, kteří chtějí co nejširší podporu celého týmu.',cena:5000,min:3,podminky:'minimálně 3 měsíce',zahrnuto:[]}
   ],
+  // Off-season duben–srpen; obsah doplň do „zahrnuto“ stejně jako u programů
+  offseason:[
+    {id:'Off-season Basic',claim:'Vybuduj pevné základy.',pro:'Pro brankáře, kteří chtějí přes léto začít s koordinovanou přípravou.',cena:2000,min:1,podminky:'1 měsíc, bez závazku',zahrnuto:[]},
+    {id:'Off-season Development',rec:1,claim:'Posuň svou přípravu dál.',pro:'Pro brankáře, kteří chtějí přes léto pravidelně pracovat se specialisty.',cena:3000,min:3,podminky:'minimálně 3 měsíce',zahrnuto:[]},
+    {id:'Off-season Elite',claim:'Maximalizuj svou přípravu.',pro:'Pro ambiciózní brankáře, kteří chtějí přes léto co nejširší podporu týmu.',cena:4000,min:3,podminky:'minimálně 3 měsíce',zahrnuto:[]}
+  ],
   // Platí pro všechny programy. Konkrétní služby a frekvenci doplň do „zahrnuto“ u programu, např. 'Video rozbor 1× měsíčně'.
   vzdyZahrnuto:['Úvodní konzultace a zhodnocení aktuálního stavu','Individuální plán přípravy','Aplikace BTP: plán, monitoring a komunikace s týmem'],
 
@@ -70,7 +76,7 @@ const planCard=p=>`<article class="plan${p.rec?' rec':''}">
   <ul class="incl">${[...BTP.vzdyZahrnuto,...p.zahrnuto].map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
   <a class="btn${p.rec?' p':''}" href="kontakt.html?p=${p.id}">${BTP.programyOd?'Mám předběžný zájem':'Vybrat BTP '+p.id}</a>
 </article>`;
-document.querySelectorAll('[data-plans]').forEach(el=>el.innerHTML=BTP.programy.map(planCard).join(''));
+document.querySelectorAll('[data-plans]').forEach(el=>el.innerHTML=(el.dataset.plans==='off'?BTP.offseason:BTP.programy).map(planCard).join(''));
 document.querySelectorAll('[data-plans-from]').forEach(el=>{el.hidden=!BTP.programyOd;el.textContent='Spouštíme od '+BTP.programyOd});
 
 /* ===== tým ===== */
@@ -105,7 +111,7 @@ const W3_KEY='e5b19679-61e1-4b6e-8081-e3d69b4a5f18'; // veřejný klíč Web3For
 // CZ a SK mají 9 číslic, ostatní země 6–12; mezery a pomlčky se ignorují
 const telOk=(p,s)=>{const n=s.replace(/[\s-]/g,'');return /^\d+$/.test(n)&&(p==='+420'||p==='+421'?n.length===9:n.length>=6&&n.length<=12)};
 const KAT=['U11 a mladší','U12–U15','U16–U18','U19 a dospělí'],ADULT='U19 a dospělí';
-const PROG=[['Nevím – chci poradit','Nevím – chci poradit'],...BTP.programy.map(p=>['BTP '+p.id,'BTP '+p.id+' · '+kc(p.cena)+' / měsíc'+(BTP.programyOd?' (od '+BTP.programyOd+')':'')]),['Individuální program','Individuální program na míru'],...BTP.sluzby.map(s=>[s,s])];
+const PROG=[['Nevím – chci poradit','Nevím – chci poradit'],...[...BTP.programy,...BTP.offseason].map(p=>['BTP '+p.id,'BTP '+p.id+' · '+kc(p.cena)+' / měsíc'+(BTP.programyOd?' (od '+BTP.programyOd+')':'')]),['Individuální program','Individuální program na míru'],...BTP.sluzby.map(s=>[s,s])];
 
 document.querySelectorAll('[data-form]').forEach(box=>{
   const q=new URLSearchParams(location.search),termin=q.get('termin')||'';
