@@ -112,7 +112,7 @@ document.querySelectorAll('[data-camps]').forEach(el=>{
 const FORM_URL='https://api.web3forms.com/submit';
 const W3_KEY='e5b19679-61e1-4b6e-8081-e3d69b4a5f18'; // veřejný klíč Web3Forms: umí jen poslat zprávu na náš e-mail
 // CZ a SK mají 9 číslic, ostatní země 6–12; mezery a pomlčky se ignorují
-const telOk=(p,s)=>{const n=s.replace(/[\s-]/g,'');return /^\d+$/.test(n)&&(p==='+420'||p==='+421'?n.length===9:n.length>=6&&n.length<=12)};
+const telOk=(p,s)=>{const n=s.replace(/[\s-]/g,'');return /^\d{9}$/.test(n)};
 const KAT=['U11 a mladší','U12–U15','U16–U18','U19 a dospělí'],ADULT='U19 a dospělí';
 const PROG=[['Nevím – chci poradit','Nevím – chci poradit'],...AKT.map(p=>['BTP '+p.id,'BTP '+p.id+' · '+kc(p.cena)+' / měsíc'+(BTP.programyOd?' (od '+BTP.programyOd+')':'')]),['Individuální program','Individuální program na míru'],...BTP.sluzby.map(s=>[s,s])];
 
@@ -124,7 +124,7 @@ document.querySelectorAll('[data-form]').forEach(box=>{
     <label>Jméno a příjmení<input name="jmeno" autocomplete="name" required maxlength="80"></label>
     <label>Věková kategorie brankáře<select name="kat" required><option value="">Vyber</option>${KAT.map(k=>`<option>${k}</option>`).join('')}</select></label>
     <label>E-mail<input name="mail" type="email" autocomplete="email" required maxlength="120"></label>
-    <label>Telefon<span class="tel"><select name="telp" aria-label="Předvolba"><option>+420</option><option>+421</option><option>+48</option><option>+49</option><option>+43</option></select><input name="tel" type="tel" autocomplete="tel-national" required></span></label>
+    <label>Telefon<span class="tel"><select name="telp" aria-label="Předvolba"><option>+420</option><option>+421</option></select><input name="tel" type="tel" autocomplete="tel-national" required></span></label>
     <label class="full">O co máš zájem<select name="prog">${PROG.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>
     ${termin?`<input type="hidden" name="termin" value="${esc(termin)}"><p class="full small">Termín kempu: <b>${esc(termin)}</b></p>`:''}
     <label class="full">Co chceš zlepšit <span class="opt">(nepovinné)</span><textarea name="cile" maxlength="600" placeholder="Třeba pohyb v brankovišti, kondice před sezónou nebo výživa."></textarea></label>
