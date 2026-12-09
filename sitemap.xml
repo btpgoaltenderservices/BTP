@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://btpgoaltenderservices.github.io/BTP/</loc>
-    <lastmod>2026-12-09</lastmod>
-  </url>
+  <url><loc>https://btpgoaltenderservices.github.io/BTP/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://btpgoaltenderservices.github.io/BTP/programy.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://btpgoaltenderservices.github.io/BTP/tym.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://btpgoaltenderservices.github.io/BTP/kempy.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://btpgoaltenderservices.github.io/BTP/rodice.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://btpgoaltenderservices.github.io/BTP/kontakt.html</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>

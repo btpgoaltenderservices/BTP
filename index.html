@@ -3,657 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Between The Pipes</title>
-<meta name="description" content="Between The Pipes (BTP) – komplet servis pro hokejové brankáře od U11 po dospělé. Off-ice, výživa a regenerace, brankářské kempy, trénink na ledě, VR trénink a video rozbor.">
+<title>Between The Pipes | Komplexní příprava hokejových brankářů</title>
+<meta name="description" content="Individuální příprava hokejových brankářů: trénink na ledě, silově-kondiční příprava, výživa, videoanalýza a brankářské kempy v jednom týmu. Pro mládež, juniory i dospělé.">
 <link rel="canonical" href="https://btpgoaltenderservices.github.io/BTP/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Between The Pipes · Vše pro brankáře pod jednou střechou">
-<meta property="og:description" content="Kempy, trénink na ledě i off-ice pro hokejové brankáře od U11 po dospělé.">
+<meta property="og:title" content="Between The Pipes | Jeden brankář. Jeden tým. Jeden plán.">
+<meta property="og:description" content="Komplexní individuální příprava hokejových brankářů. Trénink na ledě, kondice, výživa, videoanalýza a kempy v jednom systému.">
 <meta property="og:url" content="https://btpgoaltenderservices.github.io/BTP/">
 <meta property="og:image" content="https://btpgoaltenderservices.github.io/BTP/logo.png">
 <meta property="og:locale" content="cs_CZ">
 <link rel="icon" href="logo.png">
-<!-- Google Search Console: sem vlož ověřovací řádek <meta name="google-site-verification" content="..."> -->
-<meta name="claude:search" content="Webová stránka projektu Between The Pipes (BTP, Goaltender Services): online servis pro hokejové brankáře od U11 po dospělé, s off-ice tréninkem, výživou, regenerací a poradenstvím v jedné aplikaci. Nabízí jednodenní i vícedenní kempy, trénink na ledě, off-ice a VR trénink a nutriční poradenství s jídelníčkem. Ukazuje postup přes ranní wellness a readiness s náhledem aplikace v telefonu, pro koho je služba, tým specialistů, formulář pro zájemce a časté otázky. Bílá, černá a zlatá barva loga s brankářskou maskou.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@600;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE occasion: sebevědomý sportovní web, čistý, důvěryhodný
-   IDEA odznak BTP – zlatá maska, černé písmo, bílý podklad
-   PICTURE logo v úvodu; v "Jak to funguje" telefon s ranním wellness a readiness
-   COLOUR bílá #fff, černá #0d0d0d, zlatá #c9961f z loga; noc #0c0b09
-   TYPE Saira 800/900 (hranaté písmo jako v logu) + Barlow
-   LAYOUT pásy přes celou šířku, střídání bílá/černá; na telefonu vše pod sebou */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0b09);--ink:light-dark(#0d0d0d,#f3efe6);--mut:light-dark(#5a5346,#b3ab9b);--gold:#c9961f;--gtx:light-dark(#8a6410,#e0b04a);--ice:light-dark(#faf8f3,#17150f);--line:light-dark(#e5dfd2,#2a261d);--deep:light-dark(#0d0d0d,#050504)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:56px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Saira,"Arial Black",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
-h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:12px}
-h3{font-size:20px}
-p{margin:0 0 14px;max-width:62ch}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(36px,5vw,64px) max(5vw,16px)}
-.deep{background:var(--deep);color:#f3efe6}
-.deep .mut,.mut{color:var(--mut)}
-.deep .mut{color:#b3ab9b}
-.lead{font-size:18px;color:var(--mut)}
-.note{font-size:14px;color:var(--mut);margin-top:14px}
-.deep .note{color:#b3ab9b}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:6px max(5vw,16px)}
-.logo{font:800 20px/1 Saira,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
-.logo img{width:34px;height:34px;border-radius:50%;background:#fff}
-nav a.l{text-decoration:none;font-weight:500;padding:8px 0;font-size:15px;color:var(--mut)}
-nav a.l:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:16px;cursor:pointer;font-family:inherit;white-space:nowrap}
-.btn.p{background:var(--gold);border-color:var(--gold);color:#0d0d0d}
-.btn.sm{min-height:38px;padding:0 16px;font-size:15px}
-.deep .btn{border-color:#f3efe6;color:#f3efe6}
-.deep .btn.p{border-color:var(--gold);color:#0d0d0d}
-.btn:hover{filter:brightness(1.08)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gtx);outline-offset:2px}
-.hero{padding-block:clamp(20px,3vw,36px)}
-.hero .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
-.hero h1{font-size:clamp(24px,2.8vw,34px);line-height:1.05}
-.hero h1 span{display:inline-block}
-.hero .lead{margin:0 auto;max-width:44ch}
-.mark{width:clamp(64px,7vw,88px);height:auto;border-radius:50%;background:#fff;display:block}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
-.tags li{border:1.5px solid var(--line);border-radius:30px;padding:6px 14px;font-weight:600;font-size:15px}
-.tags li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
-.how{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px;align-items:center}
-.steps{list-style:none;padding:0;margin:24px 0 0;counter-reset:s}
-.steps li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 18px;padding:20px 0;border-top:1px solid #2a261d;counter-increment:s}
-.steps li::before{content:counter(s);font:900 34px/1 Saira,sans-serif;color:var(--gold);grid-row:span 2}
-.steps b{font:800 19px/1.2 Saira,sans-serif;color:#fff}
-.steps span{color:#b3ab9b;font-size:16px}
-.scr{background:#faf8f3;color:#0d0d0d;border-radius:34px;padding:14px 18px 20px;display:flex;flex-direction:column;gap:12px;font-size:14px}
-.sb{display:flex;justify-content:space-between;font-weight:600;font-size:13px;padding:0 6px}
-.ah{display:flex;gap:10px;align-items:center}
-.ah img{border-radius:50%;background:#fff}
-.ah small{display:block;color:#5a5346;font-size:13px}
-.ah b{font:800 19px/1.1 Saira,sans-serif}
-.ring{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border:1px solid #e5dfd2;border-radius:14px;padding:12px}
-.ring svg{width:96px;height:96px}
-.ring b{font:800 17px/1.15 Saira,sans-serif;display:block}
-.ring small{color:#5a5346;font-size:13px}
-.wl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.wl div{background:#fff;border:1px solid #e5dfd2;border-radius:10px;padding:8px 10px;font-size:13px;color:#5a5346}
-.wl b{display:block;color:#0d0d0d;font-size:15px}
-.tip{background:#0d0d0d;color:#f3efe6;border-radius:12px;padding:12px;font-size:13px;line-height:1.45}
-.tip b{color:#e0b04a;display:block;font-size:14px;margin-bottom:2px}
-.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
-.who>div{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--ice);display:flex;flex-direction:column;gap:10px}
-.who .age{font:900 clamp(24px,2.6vw,30px)/1 Saira,sans-serif}
-.who p{font-size:16px;color:var(--mut);margin:0}
-.who .hl{background:var(--deep);color:#f3efe6;border-color:var(--deep)}
-.who .hl p{color:#b3ab9b}
-.pill{align-self:flex-start;background:var(--gold);color:#0d0d0d;font-weight:600;font-size:14px;padding:3px 12px;border-radius:20px}
-.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
-.team>div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-items:center;background:#17150f;border:1px solid #2a261d;border-radius:12px;padding:16px}
-.ph{width:56px;height:56px;border-radius:50%;background:#2a261d;display:grid;place-items:end center;overflow:hidden;grid-row:span 2}
-.ph svg{width:80%;height:auto}
-.team h3{color:#fff;font-size:18px}
-.team .role{color:#e0b04a;font-weight:600;font-size:14px;line-height:1.3}
-.team .own{border-color:color-mix(in srgb,var(--gold) 45%,#2a261d)}
-@media(max-width:1000px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tbl{overflow-x:auto;margin-top:28px;border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:16px;min-width:520px}
-th,td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
-th:first-child,td:first-child{text-align:left}
-thead th{background:var(--ice);vertical-align:top}
-thead h3{font-size:20px}
-.pr{font:900 clamp(22px,2.4vw,28px)/1.1 Saira,sans-serif;white-space:nowrap;margin-top:6px}
-.pr small{font:500 14px Barlow,sans-serif;color:var(--mut)}
-.min{font-size:14px;font-weight:600;color:var(--gtx);margin-top:4px}
-th.hot{background:color-mix(in srgb,var(--gold) 18%,var(--ice));position:relative}
-th.hot::before{content:"Nejoblíbenější";display:block;font-size:13px;font-weight:600;color:var(--gtx);margin-bottom:4px}
-.y{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--gold);position:relative}
-.y::after{content:"";position:absolute;left:7px;top:4px;width:6px;height:10px;border:solid #0d0d0d;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.n{color:var(--mut)}
-td.v{font-weight:600;white-space:nowrap}
-tbody tr:last-child td{border-bottom:0}
-.ind{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:20px;background:var(--deep);color:#f3efe6;border-radius:12px;padding:20px 24px}
-.ind p{margin:0;color:#b3ab9b}
-.ind b{color:#fff;font:800 20px/1.2 Saira,sans-serif;display:block}
-.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 64px;align-items:start}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--ice);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,28px)}
-label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
-.full{grid-column:1/-1}
-input,select{font:16px Barlow,system-ui,sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
-.err{color:var(--gtx);font-size:14px;font-weight:600}
-#done{display:none;grid-column:1/-1;background:color-mix(in srgb,var(--gold) 14%,var(--ice));border-radius:8px;padding:16px}
-#done pre{white-space:pre-wrap;font:15px/1.5 Barlow,sans-serif;margin:8px 0 12px}
-.next{list-style:none;padding:0;margin:20px 0 0;counter-reset:n}
-.next li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:2px 14px;padding:14px 0;border-top:1px solid var(--line);counter-increment:n}
-.next li::before{content:counter(n);width:2em;height:2em;border-radius:50%;background:var(--gold);color:#0d0d0d;font:800 16px/2em Saira,sans-serif;text-align:center;grid-row:span 2}
-.next span{color:var(--mut);font-size:16px}
-.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px 64px}
-details{border-bottom:1px solid #2a261d;padding:4px 0}
-summary{cursor:pointer;font-weight:600;font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--gold);font:800 26px/1 Saira,sans-serif}
-details[open] summary::after{content:"–"}
-footer{background:var(--deep);color:#d8d0c0;border-top:8px solid var(--gold)}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:28px}
-footer h3{color:#fff;font-size:20px;margin-bottom:8px}
-footer p,footer a{font-size:15px;color:#b3ab9b;overflow-wrap:anywhere}
-footer .fl{display:flex;gap:12px;align-items:center;margin-bottom:12px}
-footer .fl img{width:56px;height:56px;border-radius:50%;background:#fff}
-.copy{border-top:1px solid #2a261d;margin-top:28px;padding-top:18px;font-size:14px;color:#8a8273}
-.srv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
-.srv>a{display:flex;flex-direction:column;gap:10px;text-decoration:none;background:var(--deep);color:#f3efe6;border-radius:12px;padding:clamp(20px,2.4vw,26px);border-top:6px solid var(--gold)}
-.srv>a h3{font-size:22px;color:#fff}
-.srv>a p{color:#b3ab9b;margin:0;font-size:16px}
-.srv>a ul{margin:0;padding-left:18px;color:#d8d0c0;font-size:16px}
-.srv>a .go{margin-top:auto;padding-top:8px;color:#e0b04a;font-weight:600}
-.srv>a:hover .go{text-decoration:underline}
-.onl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px}
-.onl>a{border-top:2px solid var(--gold);padding-top:14px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
-.onl .go{margin-top:auto;padding-top:4px;color:var(--gtx);font-weight:600;font-size:15px}
-.onl>a:hover .go{text-decoration:underline}
-.onl h3{font-size:19px}
-.onl p{font-size:15px;color:var(--mut);margin:0}
-.sub{font:800 15px/1 Saira,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gtx);margin:32px 0 0}
-#sluzby{background:var(--ice)}
-@media(max-width:1100px){.srv,.onl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.hero .wrap,.how,.order,.faq{grid-template-columns:minmax(0,1fr)}.who{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
-@media(max-width:600px){nav a.l{display:none}form{grid-template-columns:minmax(0,1fr)}th,td{padding:10px 8px}table{font-size:14px}}
-.menu{display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:10px;flex-direction:column;justify-content:center;gap:5px}
-.menu span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
-nav.open .menu span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-nav.open .menu span:nth-child(2){opacity:0}
-nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.mnav{display:none}
-.pkc{display:none}
-.pkc>div{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--ice);display:flex;flex-direction:column;gap:6px}
-.pkc>div.hot{border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--ice))}
-.pkc .top{display:flex;flex-direction:column;gap:2px}
-.pkc .pr{margin:0}
-.pkc ul{list-style:none;padding:0;margin:8px 0 12px;display:flex;flex-direction:column;gap:6px;font-size:15px}
-.pkc li{display:flex;gap:10px;align-items:flex-start}
-.pkc li .y{flex:none;width:20px;height:20px;margin-top:1px}
-.pkc li .y::after{left:6px;top:3px;width:5px;height:9px}
-.pkc li.no{color:var(--mut);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mut) 50%,transparent)}
-.pkc li.no::before{content:"–";width:20px;text-align:center;flex:none}
-.pkc .btn{width:100%}
-.pkc .tag{font-size:13px;font-weight:600;color:var(--gtx)}
-@media(max-width:700px){
-  body{font-size:16px}
-  .band{padding:36px 18px}
-  .hero{padding-block:20px 28px}
-  .lead{font-size:17px}
-  nav a.l,nav .btn.sm{display:none}
-  .menu{display:flex}
-  nav .wrap{padding:4px 12px 4px 18px}
-  nav.open .mnav{display:flex;flex-direction:column;padding:4px 18px 12px;border-top:1px solid var(--line)}
-  .mnav a{text-decoration:none;font-weight:600;font-size:17px;padding:12px 0;border-bottom:1px solid var(--line)}
-  .mnav a:last-child{border-bottom:0}
-  .tbl{display:none}
-  .pkc{display:flex;flex-direction:column;gap:14px;margin-top:22px}
-  .srv{grid-template-columns:minmax(0,1fr);gap:12px}
-  .srv>a{padding:18px;gap:6px;border-top-width:4px}
-  .srv>a h3{font-size:20px}
-  .srv>a p{font-size:15px}
-  .onl{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
-  .onl h3{font-size:16px}
-  .onl p{font-size:14px}
-  .sub{margin-top:24px}
-  .who{gap:12px;margin-top:20px}
-  .who>div{padding:18px}
-  .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .team>div{grid-template-columns:minmax(0,1fr);justify-items:start;padding:14px;gap:6px}
-  .team .ph{grid-row:auto;width:48px;height:48px}
-  .team h3{font-size:16px}
-  .team .role{font-size:13px}
-  .steps li{padding:16px 0}
-  .phone{width:min(100%,290px)}
-  .ind{padding:18px}
-  .ind .btn{width:100%}
-  .next li{padding:12px 0}
-  footer .wrap{grid-template-columns:minmax(0,1fr)}
-  summary{font-size:17px}
-}
-.pkdots,.acc{display:none}
-.acc details{border-bottom:1px solid var(--line);padding:0}
-.acc summary{font:800 17px/1.25 Saira,sans-serif;padding:14px 0;color:var(--ink)}
-.acc .srvd summary{font-size:18px}
-.acc p{font-size:15px;color:var(--mut);margin:0 0 8px}
-.acc a{display:inline-block;color:var(--gtx);font-weight:600;padding:4px 0 14px;text-decoration:none}
-@media(max-width:700px){
-  .pkc{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:22px -18px 0;padding:0 18px 6px;scrollbar-width:none;align-items:stretch}
-  .pkc::-webkit-scrollbar{display:none}
-  .pkc>div{flex:0 0 84%;scroll-snap-align:center}
-  .pkc .btn{margin-top:auto}
-  .pkdots{display:flex;justify-content:center;gap:8px;margin-top:12px}
-  .pkdots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}
-  .pkdots button.on{background:var(--gold);width:22px;border-radius:5px}
-  .srv,.onl{display:none}
-  .acc{display:block;margin-top:6px;border-top:1px solid var(--line)}
-  .phone{display:none}
-  #jak .how{gap:0}
-}
-.home{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:14px 16px;border:1px solid #2a261d;border-radius:12px;background:#17150f;color:#b3ab9b;font-size:15px;max-width:none}
-.home b{color:#fff}
-.hp{display:none}
-.tel{display:flex;gap:8px}.tel select{width:auto;flex:none}
-.soon{display:inline-block;margin:0 0 10px;padding:5px 12px;border:1px solid var(--gtx);border-radius:999px;color:var(--gtx);font:700 13px/1.2 Saira,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.hi{flex:none;display:grid;grid-template-columns:repeat(2,12px);gap:4px;padding:8px;border-radius:10px;background:#2a261d}
-.hi i{width:12px;height:12px;border-radius:3px;background:#3a3528}
-.hi i:first-child{background:var(--gold)}
-.kt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
-.kt>div{background:#17150f;border:1px solid #2a261d;border-top:4px solid var(--gold);border-radius:12px;padding:clamp(20px,2.6vw,28px);display:flex;flex-direction:column;gap:10px}
-.kt h3{color:#fff;font-size:24px}
-.kt p{color:#b3ab9b;margin:0;font-size:16px}
-.kl{list-style:none;padding:0;margin:4px 0;display:flex;flex-direction:column;gap:6px;color:#d8d0c0;font-size:15px}
-.kl li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:10px;vertical-align:middle}
-.kt dl{display:flex;gap:28px;margin:auto 0 0;padding-top:12px;border-top:1px solid #2a261d}
-.kt dt{font-size:13px;color:#8a8273}
-.kt dd{margin:0;font:800 18px/1.2 Saira,sans-serif;color:#e0b04a}
-.empty{border:2px dashed var(--line);border-radius:12px;padding:clamp(22px,4vw,40px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:20px}
-.empty b{font:800 20px/1.2 Saira,sans-serif}
-.empty p{color:var(--mut);margin:0 0 10px}
-.day{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-.day li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:2px 14px;padding:14px 0;border-top:1px solid var(--line)}
-.day time{font:800 18px/1.3 Saira,sans-serif;color:var(--gtx);grid-row:span 2}
-.day b{font-weight:600}
-.day span{color:var(--mut);font-size:15px}
-.bring{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
-.bring li{padding:10px 0;border-top:2px solid var(--gold);font-weight:500}
-@media(max-width:860px){.kt,.day{grid-template-columns:minmax(0,1fr)}.bring{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.kt dl{gap:20px}.day li{padding:12px 0}}
-.kback{padding-block:14px 0}
-.kback a{font-weight:600;text-decoration:none;color:var(--gtx)}
-.kback a:hover{text-decoration:underline}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsOrganization","name":"Between The Pipes","alternateName":"BTP Goaltender Services","url":"https://btpgoaltenderservices.github.io/BTP/","logo":"https://btpgoaltenderservices.github.io/BTP/logo.png","email":"btp.goaltenderservices@gmail.com","sport":"Ice hockey"}</script>
 </head>
-<body>
-<nav><div class="wrap">
-  <a class="logo" href="#top"><img src="logo.png" alt="Logo BTP" width="44" height="44">BTP</a>
-  <a class="l" href="#sluzby">Služby</a>
-  <a class="l" href="#kempy">Kempy</a>
-  <a class="btn p sm" href="#objednavka">Mám zájem</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span><span></span></button>
-</div>
-<div class="mnav" id="mnav"><a href="#tym">O nás</a><a href="#sluzby">Služby</a><a href="#kempy">Kempy</a><a href="#objednavka">Mám zájem</a><a href="#faq">Otázky</a></div></nav>
+<body data-page="home">
+<header class="nav" id="nav"></header>
+<main>
 
-<main id="home">
-<header class="band hero" id="top">
+<section class="band hero">
   <div class="wrap">
-    <img class="mark" src="logo.png" alt="Between The Pipes – Goaltender Services" width="200" height="200">
-    <h1><span>Vše pro brankáře</span> <span>pod jednou střechou</span></h1>
-    <p class="lead">Kempy, trénink na ledě i mimo něj, výživa a regenerace. A za tebou tým specialistů.</p>
-    <a class="btn p" href="#objednavka">Mám zájem</a>
-  </div>
-</header>
-
-<section class="band deep" id="jak" hidden>
-  <div class="wrap how">
     <div>
-      <p class="soon">Spouštíme v dubnu 2027</p>
-      <h2>Aplikace BTP</h2>
-      <p class="mut">Připravujeme aplikaci, se kterou tě povedeme každý den. Tři kroky, které zaberou pár minut denně. Zbytek necháš na nás.</p>
-      <ol class="steps">
-        <li><b>Ráno vyplníš wellness</b><span>Spánek, únava, bolest svalů, nálada. V aplikaci zabere necelou minutu.</span></li>
-        <li><b>Dostaneš readiness a radu</b><span>Uvidíš, jak jsi připravený na zátěž, a co dnes trénovat, jíst nebo jak regenerovat.</span></li>
-        <li><b>Specialisté se zapojí, když to data ukážou</b><span>Když se něco nezdá, ozve se ti trenér brankářů, kondiční trenér nebo nutriční specialista sám.</span></li>
-      </ol>
-      <p class="home"><span class="hi" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Aplikace na ploše telefonu.</b> Nic nestahuješ z App Store ani Google Play. Otevřeš ji v prohlížeči a přidáš si ji na plochu jako běžnou appku.</span></p>
+      <p class="eyebrow">Příprava hokejových brankářů</p>
+      <h1>Jeden brankář. Jeden tým. Jeden plán.</h1>
+      <p class="lead">Komplexní individuální příprava hokejových brankářů. Propojujeme trénink na ledě, silově-kondiční přípravu, regeneraci, výživu a videoanalýzu do jednoho systému, který tě posouvá dál.</p>
+      <div class="btns"><a class="btn p" href="kontakt.html">Domluvit nezávaznou konzultaci</a><a class="btn" href="programy.html">Prohlédnout programy</a></div>
+      <p class="assure">Pro mládežnické, juniorské i dospělé brankáře.</p>
     </div>
-    <div class="phone" aria-label="Ukázka obrazovky aplikace BTP">
-      <div class="scr">
-        <div class="sb"><span>7:12</span><span>●●● ▮</span></div>
-        <div class="ah"><img src="logo.png" alt="" width="34" height="34"><div><small>Úterý ráno</small><b>Tvoje readiness</b></div></div>
-        <div class="ring">
-          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#e5dfd2" stroke-width="12"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c9961f" stroke-width="12" stroke-linecap="round" stroke-dasharray="196 252" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle" font-family="Saira,sans-serif" font-weight="900" font-size="28" fill="#0d0d0d">78</text></svg>
-          <div><b>Připraven na zátěž</b><small>O 6 bodů lépe než včera</small></div>
-        </div>
-        <div class="wl"><div><b>7 h 40 min</b>Spánek</div><div><b>3 / 10</b>Únava</div><div><b>Třísla</b>Mírná bolest</div><div><b>Dobrá</b>Nálada</div></div>
-        <div class="tip"><b>Rada na dnešek</b>Před večerním tréninkem 15 minut protažení třísel a kyčlí. Cvik najdeš v plánu.</div>
-      </div>
-    </div>
+    <div class="hero-img" role="img" aria-label="Logo Between The Pipes"></div>
   </div>
 </section>
 
-<section class="band deep" id="tym">
-  <div class="wrap">
-    <h2>O nás</h2>
-    <p class="mut">Between The Pipes založili Josef Ešler a Filip Krasanovský, trenéři brankářů. Chceme, aby brankář měl všechno na jednom místě: trénink na ledě i mimo něj, video rozbor, výživu a regeneraci. Proto jsme kolem sebe postavili tým specialistů.</p>
-    <div class="team" id="team"></div>
-  </div>
-</section>
-
-<section class="band" id="sluzby">
-  <div class="wrap">
-    <h2>Služby</h2>
-    <p class="lead">Od jednodenního kempu po jídelníček na míru. Vyber si, co potřebuješ, a napiš nám.</p>
-    <p class="sub">Tréninky a kempy</p>
-    <div class="srv">
-      <a href="#objednavka" data-p="Kemp"><h3>Kempy</h3><p>Jednodenní i vícedenní kempy jen pro brankáře. Led, off-ice a rozbor v jednom programu.</p><span class="go">Mám zájem →</span></a>
-      <a href="#objednavka" data-p="Trénink na ledě"><h3>Trénink na ledě</h3><p>Individuálně nebo v malé skupině s trenérem brankářů. Technika, pohyb v brankovišti, čtení hry.</p><span class="go">Mám zájem →</span></a>
-      <a href="#objednavka" data-p="Off-ice trénink"><h3>Off-ice trénink</h3><p>Síla, rychlost, mobilita a koordinace mimo led. Osobně nebo podle plánu v aplikaci.</p><span class="go">Mám zájem →</span></a>
-      <a href="#objednavka" data-p="VR trénink"><h3>VR trénink</h3><p>Trénink ve virtuální realitě na reakce, sledování puku a čtení situací před brankou.</p><span class="go">Mám zájem →</span></a>
-    </div>
-    <p class="sub">Výživa, péče a poradenství</p>
-    <div class="onl">
-      <a href="#objednavka" data-p="Nutriční poradenství"><h3>Nutriční poradenství</h3><p>Jídelníček na míru a doporučení pro tréninkové a zápasové dny.</p><span class="go">Mám zájem →</span></a>
-      <a href="#objednavka" data-p="Poradenství"><h3>Poradenství</h3><p>Mentální příprava, plán sezóny, výběr výstroje i další kroky v kariéře brankáře.</p><span class="go">Mám zájem →</span></a>
-      <a href="#objednavka" data-p="Video rozbor"><h3>Video rozbor a analýza</h3><p>Trenér rozebere záznam ze zápasu a ukáže, na čem pracovat.</p><span class="go">Mám zájem →</span></a>
-      <a href="#objednavka" data-p="Kompenzační cvičení"><h3>Kompenzační cvičení</h3><p>Péče o kyčle, třísla a záda a regenerace po zátěži.</p><span class="go">Mám zájem →</span></a>
-    </div>
-  </div>
-</section>
-
-
-<section class="band" id="pro-koho" hidden>
-  <div class="wrap">
-    <h2>Pro koho</h2>
-    <p class="lead">Pro brankáře od U11 po dospělé. Každá věková skupina má verzi, která jí sedí.</p>
-    <div class="who">
-      <div><span class="pill">Dětská verze</span><span class="age">U11–U15</span><p>Jednodušší aplikace, hravější cviky a přiměřená zátěž pro rostoucí tělo. Výživa a regenerace s ohledem na věk.</p></div>
-      <div><span class="age">U16 a dospělí</span><p>Plná verze s readiness, off-ice plánem, výživou a regenerací. Pro juniory, ligové i rekreační brankáře.</p></div>
-      <div class="hl"><span class="pill">Zdarma</span><span class="age">Rodič</span><p>Rodič má vlastní účet zdarma. Vidí plán, pokrok i doporučení a může psát specialistům.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="aplikace">
-  <div class="wrap"><p class="home" style="margin:0"><span class="hi" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Od dubna 2027 spouštíme aplikaci BTP.</b> Ranní wellness, readiness a plán od specialistů v telefonu.</span></p></div>
-</section>
-
-<section class="band" id="balicky" hidden>
-  <div class="wrap">
-    <h2>Balíčky</h2>
-    <p class="lead">Platíš měsíčně. Basic si vyzkoušíš na jeden měsíc za 2 500 Kč bez závazku, Development a Elite mají minimální délku tři měsíce.</p>
-    <div class="tbl"><table id="pk"></table></div>
-    <div class="pkc" id="pkc"></div>
-    <div class="pkdots" id="pkdots" aria-hidden="true"></div>
-    <div class="ind"><div><b>Potřebuješ něco jiného?</b><p>Sestavíme individuální balíček přesně na míru. Napište nám.</p></div><a class="btn p" href="#objednavka" data-p="Individuální">Napište nám</a></div>
-  </div>
-</section>
-
-<section class="band" id="objednavka" style="padding-top:0">
-  <div class="wrap order">
+<section class="band deep">
+  <div class="wrap split">
     <div>
-      <h2>Mám zájem</h2>
-      <p>Vyplň pár údajů a ozveme se ti. U brankářů do 18 let prosím uveď kontakt na rodiče.</p>
-      <h3 style="margin-top:22px">Co bude dál</h3>
-      <ol class="next">
-        <li><b>Ozveme se ti</b><span>E-mailem nebo telefonem, obvykle do jednoho pracovního dne.</span></li>
-        <li><b>Domluvíme detaily</b><span>Termín, místo a cenu podle toho, co potřebuješ.</span></li>
-        <li><b>Jdeme na to</b><span>Potvrdíme termín a pošleme vše potřebné.</span></li>
-      </ol>
+      <p class="eyebrow">Proč BTP</p>
+      <h2>Brankářský výkon není jen o tom, co děláš na ledě.</h2>
     </div>
-    <form id="f" novalidate><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label>Jméno brankáře<input id="jmeno" autocomplete="name"></label>
-      <label>Věk brankáře<input id="vek" inputmode="numeric" placeholder="např. 13"></label>
-      <label>E-mail (u dětí rodiče)<input id="mail" type="email" autocomplete="email"></label>
-      <label>Telefon (u dětí rodiče)<span class="tel"><select id="telp" aria-label="Předvolba"><option>+420</option><option>+421</option><option>+48</option><option>+49</option><option>+43</option></select><input id="tel" type="tel" autocomplete="tel-national"></span></label>
-      <label class="full">Služba<select id="balicek"></select></label>
-      <div class="full err" id="err" aria-live="polite"></div>
-      <div class="full"><button class="btn p" type="submit">Připravit objednávku</button></div>
-      <div id="done" aria-live="polite"><b>Poptávka je připravená.</b><pre id="sum"></pre><button class="btn" type="button" id="copy">Kopírovat text</button></div>
-    </form>
-  </div>
-</section>
-
-<section class="band deep" id="faq">
-  <div class="wrap faq">
-    <div><h2>Časté otázky</h2></div>
     <div>
-      <details open><summary>Kdy spouštíte aplikaci?</summary><p class="mut">V dubnu 2027. Do té doby nabízíme kempy, tréninky a další služby jednotlivě.</p></details>
-      <details><summary>Co se děje s mými údaji?</summary><p class="mut">Údaje z formuláře používáme jen k tomu, abychom se ti ozvali a domluvili službu. Nikomu je neprodáváme a na požádání je smažeme.</p></details>
-      <details><summary>Pro jaký věk jsou služby?</summary><p class="mut">Pro brankáře od U11 po dospělé. U dětí do 18 let jednáme s rodiči.</p></details>
-    </div>
-  </div>
-</section>
-</main>
-
-<main id="kempy" hidden>
-<div class="kback band"><div class="wrap"><a href="#top">← Hlavní stránka</a></div></div>
-
-<header class="band hero" id="ktop">
-  <div class="wrap">
-    <img class="mark" src="logo.png" alt="Between The Pipes – Goaltender Services" width="200" height="200">
-    <h1><span>Brankářské kempy</span> <span>BTP</span></h1>
-    <p class="lead">Jednodenní i vícedenní kempy jen pro brankáře. Led, off-ice a video rozbor v jednom programu.</p>
-    <a class="btn p" href="#k-prihlaska">Mám zájem o kemp</a>
-  </div>
-</header>
-
-<section class="band deep" id="k-typy">
-  <div class="wrap">
-    <h2>Jaké kempy děláme</h2>
-    <div class="kt">
-      <div>
-        <span class="pill">1 den</span>
-        <h3>Jednodenní kemp</h3>
-        <p>Intenzivní den na ledě i mimo něj. Ideální na vyzkoušení nebo jako doplněk ke klubové přípravě.</p>
-        <ul class="kl"><li>2 bloky na ledě</li><li>Off-ice rozcvička a koordinace</li><li>Video rozbor z tréninku</li></ul>
-        <dl><div><dt>Cena</dt><dd>doplníme</dd></div><div><dt>Věk</dt><dd>doplníme</dd></div></dl>
-      </div>
-      <div>
-        <span class="pill">2 a více dní</span>
-        <h3>Vícedenní kemp</h3>
-        <p>Několik dní práce jen s brankáři. Technika, pohyb, čtení hry a regenerace s jasným plánem na každý den.</p>
-        <ul class="kl"><li>Led každý den, ráno i odpoledne</li><li>Off-ice, kompenzační cvičení a regenerace</li><li>Video rozbor a individuální zpětná vazba</li></ul>
-        <dl><div><dt>Cena</dt><dd>doplníme</dd></div><div><dt>Věk</dt><dd>doplníme</dd></div></dl>
-      </div>
+      <p class="lead">Technika, fyzická připravenost, výživa, regenerace i rozhodování v zápase. Každá z těchto oblastí má v rozvoji brankáře své místo.</p>
+      <p class="mut">Často je ale řeší různí lidé, kteří o sobě navzájem nevědí. Kondiční trénink pak nesedí na zápasový program, jídlo neodpovídá zátěži a na regeneraci nezbývá čas.</p>
+      <p class="mut">BTP tyto oblasti propojuje do jednoho plánu. Klubovou přípravu nenahrazujeme, doplňujeme ji o to, na co v klubu často nezbývá prostor.</p>
+      <p style="font-weight:600;margin:0">Ty se soustřeď na chytání. My se postaráme o tvou přípravu.</p>
     </div>
   </div>
 </section>
 
-<section class="band" id="k-terminy">
+<section class="band" id="system">
   <div class="wrap">
-    <h2>Termíny</h2>
-    <div class="empty">
-      <b>Termíny zatím nejsou vypsané.</b>
-      <p>Nech nám kontakt a o novém kempu se dozvíš jako první.</p>
-      <a class="btn p" href="#k-prihlaska">Chci vědět o termínech</a>
+    <p class="eyebrow">Komplexní systém přípravy</p>
+    <h2>Šest oblastí, jeden plán</h2>
+    <p class="lead">Každá oblast má svého specialistu. Všichni pracují s tvými cíli a vědí o sobě.</p>
+    <div class="grid g3">
+      <article class="card area"><span class="num">01</span><h3>Trénink na ledě</h3><p>Technika zákroků, pohyb v brankovišti, čtení hry a řešení herních situací.</p><p class="gain">Jistější pozice a rychlejší reakce v situacích, které v zápase rozhodují.</p></article>
+      <article class="card area"><span class="num">02</span><h3>Silově-kondiční příprava</h3><p>Síla, výbušnost, rychlost a pohybové schopnosti specifické pro brankáře.</p><p class="gain">Tělo, které zvládne celý zápas i celou sezónu.</p></article>
+      <article class="card area"><span class="num">03</span><h3>Kompenzační cvičení a regenerace</h3><p>Péče o kyčle, třísla a záda a regenerace po zátěži.</p><p class="gain">Pohyblivost a připravenost na další trénink.</p></article>
+      <article class="card area"><span class="num">04</span><h3>Sportovní výživa</h3><p>Individuální doporučení pro tréninkové a zápasové dny i regeneraci.</p><p class="gain">Energie, když ji potřebuješ, a jídlo, které sedí na tvoji zátěž.</p></article>
+      <article class="card area"><span class="num">05</span><h3>Videoanalýza</h3><p>Rozbor záznamů ze zápasů a tréninků s trenérem brankářů.</p><p class="gain">Vidíš přesně, co funguje a na čem pracovat dál.</p></article>
+      <article class="card area"><span class="num">06</span><h3>Brankářské kempy</h3><p>Intenzivní dny na ledě i mimo něj s individuální zpětnou vazbou.</p><p class="gain">Velký posun za krátkou dobu. <a href="kempy.html">Více o kempech</a></p></article>
     </div>
+    <p class="extra">Doplňkově nabízíme také VR trénink na reakce a čtení hry a poradenství k sezóně, výstroji a dalším krokům v kariéře.</p>
+    <div class="btns"><a class="btn p" href="kontakt.html">Domluvit nezávaznou konzultaci</a><a class="btn" href="programy.html">Prohlédnout programy</a></div>
   </div>
 </section>
 
-<section class="band" id="k-den" style="background:var(--ice)">
+<section class="band deep" id="jak">
   <div class="wrap">
-    <h2>Jak vypadá den na kempu</h2>
-    <p class="lead">Ukázkový den vícedenního kempu.</p>
-    <ol class="day">
-      <li><time>8:00</time><b>Sraz a off-ice rozcvička</b><span>Mobilita, koordinace a aktivace před ledem.</span></li>
-      <li><time>9:00</time><b>Led: technika</b><span>Pohyb v brankovišti, postoj, zákroky.</span></li>
-      <li><time>11:00</time><b>Video rozbor</b><span>Rozebereme záznam z ranního ledu.</span></li>
-      <li><time>12:00</time><b>Oběd a pauza</b><span>Jídlo podle doporučení nutričního specialisty.</span></li>
-      <li><time>14:00</time><b>Off-ice trénink</b><span>Síla, rychlost a reakce, případně VR trénink.</span></li>
-      <li><time>16:00</time><b>Led: herní situace</b><span>Čtení hry, střely a dorážky.</span></li>
-      <li><time>17:30</time><b>Kompenzační cvičení</b><span>Protažení kyčlí, třísel a zad, regenerace.</span></li>
+    <p class="eyebrow">Jak spolupráce funguje</p>
+    <h2>Od první konzultace k plánu, který se vyvíjí s tebou</h2>
+    <ol class="steps">
+      <li><b>Úvodní konzultace</b><span>Poznáme se a probereme, co od přípravy čekáš.</span></li>
+      <li><b>Zhodnocení stavu</b><span>Podíváme se, kde jsi teď na ledě i mimo něj.</span></li>
+      <li><b>Cíle a plán</b><span>Stanovíme cíle a připravíme individuální plán.</span></li>
+      <li><b>Práce s týmem</b><span>Specialisté pracují podle jednoho společného plánu.</span></li>
+      <li><b>Vyhodnocení a úpravy</b><span>Průběžně sledujeme posun a plán upravujeme.</span></li>
     </ol>
+    <p class="mut" style="margin-top:24px">Konkrétní rozsah spolupráce závisí na zvoleném programu nebo službách.</p>
   </div>
 </section>
 
-<section class="band deep" id="k-treneri">
+<section class="band" style="background:#fff">
   <div class="wrap">
-    <h2>Kdo vás povede</h2>
-    <div class="team" id="kteam"></div>
+    <p class="eyebrow">Programy</p>
+    <h2>Dlouhodobá spolupráce s celým týmem</h2>
+    <p class="lead">Tři programy podle toho, jak velkou podporu chceš. <span class="soon" data-plans-from></span></p>
+    <div class="plans" data-plans></div>
+    <div class="btns" style="margin-top:20px"><a class="btn" href="programy.html">Detail programů</a></div>
   </div>
 </section>
 
-<section class="band" id="k-sebou">
+<section class="band deep">
   <div class="wrap">
-    <h2>Co si vzít s sebou</h2>
-    <ul class="bring">
-      <li>Kompletní brankářskou výstroj</li>
-      <li>Oblečení a obuv na off-ice</li>
-      <li>Láhev na pití</li>
-      <li>Ručník a věci na převlečení</li>
-      <li>Kartičku pojišťovny</li>
-      <li>U dětí kontakt na rodiče</li>
+    <p class="eyebrow">Náš tým</p>
+    <h2>Za každým brankářem stojí celý tým</h2>
+    <p class="lead">BTP založili Josef Ešler a Filip Krasanovský, trenéři brankářů. Kolem sebe postavili tým specialistů na kondici a výživu.</p>
+    <div class="team lite" data-team></div>
+    <div class="btns" style="margin-top:24px"><a class="btn" href="tym.html">Poznat tým</a></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div><p class="eyebrow">Pro rodiče</p><h2>Odborné vedení, které dává smysl i rodičům</h2></div>
+    <div><p class="lead">Zátěž přiměřená věku, spolupráce s klubem a pravidelná komunikace s rodiči.</p><a class="btn" href="rodice.html">Informace pro rodiče</a></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><h2>Co říkají brankáři a rodiče</h2><div class="grid g3" data-refs></div></div></section>
+
+<section class="band deep" id="aplikace">
+  <div class="wrap app">
+    <div>
+      <p class="eyebrow">Aplikace BTP</p>
+      <h2>Celá tvoje příprava na jednom místě</h2>
+      <p class="mut">Aplikace je zázemím spolupráce, ne samostatný produkt. Propojuje tě s týmem a drží plán, monitoring i komunikaci pohromadě.</p>
+      <span class="soon">Spouštíme v dubnu 2027</span>
+    </div>
+    <ul class="feat">
+      <li>Tréninkový plán od specialistů<small>Plánovaná funkce</small></li>
+      <li>Ranní wellness: spánek, únava, nálada<small>Plánovaná funkce</small></li>
+      <li>Readiness jako podklad pro trenéry<small>Pomáhá trenérům rozhodnout o zátěži. Není to lékařská diagnóza.</small></li>
+      <li>Komunikace s týmem a přístup pro rodiče<small>Plánovaná funkce</small></li>
     </ul>
   </div>
 </section>
 
-<section class="band" id="k-prihlaska" style="padding-top:0">
-  <div class="wrap order">
-    <div>
-      <h2>Mám zájem o kemp</h2>
-      <p>Vyplň kontakt a dáme ti vědět, jakmile vypíšeme termín. Nic tím nezávazně neobjednáváš.</p>
-    </div>
-    <form id="kf" novalidate><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label>Jméno brankáře<input id="kjmeno" autocomplete="name"></label>
-      <label>Věk brankáře<input id="kvek" inputmode="numeric" placeholder="např. 13"></label>
-      <label>E-mail (u dětí rodiče)<input id="kmail" type="email" autocomplete="email"></label>
-      <label>Telefon (u dětí rodiče)<span class="tel"><select id="ktelp" aria-label="Předvolba"><option>+420</option><option>+421</option><option>+48</option><option>+49</option><option>+43</option></select><input id="ktel" type="tel" autocomplete="tel-national"></span></label>
-      <label class="full">Typ kempu<select id="ktyp"><option>Jednodenní kemp</option><option>Vícedenní kemp</option><option>Oba, podle termínu</option></select></label>
-      <div class="full err" id="kerr" aria-live="polite"></div>
-      <div class="full"><button class="btn p" type="submit">Připravit přihlášku</button></div>
-      <div id="kdone" aria-live="polite"><b>Přihláška je připravená.</b><pre id="ksum"></pre><button class="btn" type="button" id="kcopy">Kopírovat text</button></div>
-    </form>
+<section class="band cta">
+  <div class="wrap">
+    <h2>Udělej první krok</h2>
+    <p class="lead">Na nezávazné konzultaci zjistíme, co potřebuješ, a doporučíme další postup.</p>
+    <div class="btns"><a class="btn p" href="kontakt.html">Domluvit nezávaznou konzultaci</a></div>
   </div>
 </section>
 
 </main>
-
-<footer>
-  <div class="band"><div class="wrap">
-    <div><div class="fl"><img src="logo.png" alt="" width="56" height="56"><h3 style="margin:0">Between The Pipes</h3></div><p>BTP · Goaltender Services. Off-ice, výživa, regenerace a poradenství v aplikaci. Kempy, trénink na ledě, off-ice a VR trénink.</p></div>
-    <div><h3>Kontakt</h3><p><a href="mailto:btp.goaltenderservices@gmail.com">btp.goaltenderservices@gmail.com</a></p></div>
-    <div><h3>Dokumenty</h3><p><a href="obchodni-podminky.html">Smluvní podmínky</a><br><a href="ochrana-udaju.html">Zásady ochrany osobních údajů</a><br><a href="#objednavka">Objednávka</a><br><a href="#kempy">Kempy</a></p></div>
-  </div>
-  <div class="wrap copy">© 2026 Between The Pipes</div></div>
-</footer>
-
-<script>
-{
-  const T=[
-    {n:'Josef Ešler',r:'Majitel · trénink na ledě a video rozbor',o:1},
-    {n:'Filip Krasanovský',r:'Majitel · trénink na ledě a video rozbor',o:1},
-    {n:'Vojtěch Ešler',r:'Kondiční trenér · kompenzační cvičení'},
-    {n:'Jakub Vajdečka',r:'Nutriční specialista'}
-  ];
-  const sil='<svg viewBox="0 0 100 110"><circle cx="50" cy="38" r="22" fill="#3a3528"/><path d="M8 110 C10 78 30 66 50 66 C70 66 90 78 92 110Z" fill="#3a3528"/></svg>';
-  document.getElementById('team').innerHTML=T.map(t=>`<div${t.o?' class="own"':''}><div class="ph">${sil}</div><h3>${t.n}</h3><span class="role">${t.r}</span></div>`).join('');
-
-  const P=[
-    {n:'Basic',c:2500,m:'1 měsíc, bez závazku'},
-    {n:'Development',c:3500,m:'min. 3 měsíce',hot:1},
-    {n:'Elite',c:5000,m:'min. 3 měsíce'}
-  ];
-  const R=[
-    ['Aplikace s ranním wellness a readiness',[1,1,1]],
-    ['Off-ice tréninkový plán',['měsíční','týdenní','týdenní']],
-    ['Výživová doporučení',[1,1,1]],
-    ['Individuální jídelníček',[0,0,1]],
-    ['Regenerace a kompenzační cvičení',[0,1,1]],
-    ['Konzultace se specialisty',[0,'1× měsíčně','2× měsíčně']],
-    ['Poradenství',[0,1,'prioritní']]
-  ];
-  const kc=n=>n.toLocaleString('cs-CZ')+' Kč';
-  const cell=v=>v===1?'<td><span class="y" role="img" aria-label="Ano"></span></td>':v===0?'<td class="n">–</td>':`<td class="v">${v}</td>`;
-  document.getElementById('pk').innerHTML=
-    `<thead><tr><th>Balíček</th>${P.map(p=>`<th${p.hot?' class="hot"':''}><h3>BTP ${p.n}</h3><div class="pr">${kc(p.c)} <small>/ měs.</small></div><div class="min">${p.m}</div></th>`).join('')}</tr></thead>`+
-    `<tbody>${R.map(([t,v])=>`<tr><td>${t}</td>${v.map(cell).join('')}</tr>`).join('')}`+
-    `<tr><td></td>${P.map(p=>`<td><a class="btn${p.hot?' p':''}" href="#objednavka" data-p="${p.n}">Vybrat</a></td>`).join('')}</tr></tbody>`;
-
-  document.getElementById('pkc').innerHTML=P.map((p,i)=>`<div${p.hot?' class="hot"':''}>${p.hot?'<span class="tag">Nejoblíbenější</span>':''}<div class="top"><h3>BTP ${p.n}</h3><div class="pr">${kc(p.c)} <small>/ měs.</small></div></div><div class="min">${p.m}</div><ul>${R.map(([t,v])=>v[i]===0?`<li class="no">${t}</li>`:`<li><span class="y" aria-hidden="true"></span><span>${t}${typeof v[i]==='string'?': <b>'+v[i]+'</b>':''}</span></li>`).join('')}</ul><a class="btn${p.hot?' p':''}" href="#objednavka" data-p="${p.n}">Vybrat BTP ${p.n}</a></div>`).join('');
-  const nav=document.querySelector('nav'),mb=nav.querySelector('.menu');
-  mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
-  nav.addEventListener('click',e=>{if(e.target.closest('.mnav a,.logo')){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
-
-  // mobil: karusel balíčků
-  const pkc=document.getElementById('pkc'),dots=document.getElementById('pkdots');
-  dots.innerHTML=P.map((p,i)=>`<button type="button" aria-label="BTP ${p.n}"></button>`).join('');
-  const db=[...dots.children];
-  const cur=()=>{const m=pkc.scrollLeft+pkc.clientWidth/2;let b=0,d=1e9;[...pkc.children].forEach((c,i)=>{const x=Math.abs(c.offsetLeft-pkc.children[0].offsetLeft+18+c.offsetWidth/2-m);if(x<d){d=x;b=i}});return b};
-  const mark=()=>db.forEach((b,i)=>b.classList.toggle('on',i===cur()));
-  pkc.addEventListener('scroll',mark,{passive:true});
-  db.forEach((b,i)=>b.addEventListener('click',()=>pkc.scrollTo({left:pkc.children[i].offsetLeft-pkc.children[0].offsetLeft+18+pkc.children[i].offsetWidth/2-pkc.clientWidth/2,behavior:smooth?'smooth':'auto'})));
-  mark();
-  // mobil: služby jako rozbalovací seznam
-  document.querySelectorAll('.srv,.onl').forEach(g=>{
-    const acc=document.createElement('div');acc.className='acc'+(g.classList.contains('srv')?' srvd':'');
-    acc.innerHTML=[...g.children].map(a=>`<details><summary>${a.querySelector('h3').textContent}</summary><p>${a.querySelector('p').textContent}</p><a href="#objednavka" data-p="${a.dataset.p}">Mám zájem →</a></details>`).join('');
-    g.after(acc);
-  });
-
-  const sel=document.getElementById('balicek');
-  sel.innerHTML='<option value="BTP Kemp">Kemp · jednodenní nebo vícedenní</option><option value="BTP Trénink na ledě">Trénink na ledě</option><option value="BTP Off-ice trénink">Off-ice trénink</option><option value="BTP VR trénink">VR trénink</option><option value="BTP Nutriční poradenství">Nutriční poradenství a jídelníček</option><option value="BTP Poradenství">Poradenství</option><option value="BTP Video rozbor">Video rozbor a analýza</option><option value="BTP Kompenzační cvičení">Kompenzační cvičení</option>';
-  sel.value='BTP Kemp';
-
-  // Odesílání formulářů přes Web3Forms (zprávy chodí na btp.goaltenderservices@gmail.com).
-  const FORM_URL='https://api.web3forms.com/submit',W3_KEY='e5b19679-61e1-4b6e-8081-e3d69b4a5f18';
-  if(FORM_URL)document.querySelectorAll('form [type=submit]').forEach(b=>b.textContent=b.closest('#kf')?'Odeslat přihlášku':'Odeslat poptávku');
-  // CZ a SK mají 9 číslic, ostatní země 6–12; mezery a pomlčky se ignorují
-  const telOk=(p,s)=>{const n=s.replace(/[\s-]/g,'');return /^\d+$/.test(n)&&(p==='+420'||p==='+421'?n.length===9:n.length>=6&&n.length<=12)};
-  const send=async(subject,text,email,done,btn)=>{
-    const head=done.querySelector('b'),pre=done.querySelector('pre'),cp=done.querySelector('button');
-    const show=(h,p,c)=>{head.textContent=h;pre.textContent=p;cp.hidden=!c;done.style.display='block'};
-    if(!FORM_URL)return show(head.dataset.t||(head.dataset.t=head.textContent),text,1);
-    btn.disabled=true;const bt=btn.textContent;btn.textContent='Odesílám…';
-    try{
-      const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3_KEY,botcheck:btn.closest('form').querySelector('.hp').checked,subject,from_name:'Web BTP',email,replyto:email,zprava:text})});
-      if(!r.ok)throw 0;
-      show('Děkujeme, odesláno.','Brzy se ti ozveme na '+email+'.',0);
-      btn.closest('form').querySelectorAll('input').forEach(i=>i.value='');
-    }catch{
-      show('Odeslání se nepovedlo.','Zkopíruj prosím text a pošli ho na btp.goaltenderservices@gmail.com.\n\n'+text,1);
-    }finally{btn.disabled=false;btn.textContent=bt}
-  };
-
-  // skrytý pohled Kempy
-  const KV=document.getElementById('kempy'),HV=document.getElementById('home');
-  const view=k=>{KV.hidden=!k;HV.hidden=k;try{history.replaceState(null,'',k?'#kempy':location.pathname+location.search)}catch{};document.title=k?'Brankářské kempy · Between The Pipes':'Between The Pipes'};
-  if(location.hash==='#kempy')view(true);
-  document.getElementById('kteam').innerHTML=document.getElementById('team').innerHTML;
-  {
-    const f=document.getElementById('kf'),err=document.getElementById('kerr'),done=document.getElementById('kdone'),sum=document.getElementById('ksum');
-    const v=id=>document.getElementById(id).value.trim();
-    f.addEventListener('submit',e=>{
-      e.preventDefault();
-      const age=+v('kvek');
-      if(!v('kjmeno'))return err.textContent='Doplň jméno brankáře.';
-      if(!(age>=6&&age<=70))return err.textContent='Zadej věk brankáře, třeba 13.';
-      if(!/^\S+@\S+\.\S+$/.test(v('kmail')))return err.textContent='Zkontroluj e-mail.';
-      if(!telOk(v('ktelp'),v('ktel')))return err.textContent='Zkontroluj telefon.';
-      err.textContent='';
-      sum.textContent=`Zájem o kemp: ${v('ktyp')}\nBrankář: ${v('kjmeno')}, ${age} let\nE-mail: ${v('kmail')}\nTelefon: ${v('ktelp')} ${v('ktel')}`;
-      send('Zájem o kemp: '+v('kjmeno'),sum.textContent,v('kmail'),done,f.querySelector('[type=submit]'));
-    });
-    document.getElementById('kcopy').addEventListener('click',async e=>{
-      try{await navigator.clipboard.writeText(sum.textContent);e.target.textContent='Zkopírováno'}catch{e.target.textContent='Označ text a zkopíruj ručně'}
-    });
-  }
-
-  const smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.addEventListener('click',e=>{
-    const a=e.target.closest('a[href^="#"]');if(!a)return;
-    const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
-    e.preventDefault();
-    const toK=t.id==='kempy'||KV.contains(t);
-    if(toK!==!KV.hidden){view(toK);if(t.id==='kempy'||t.id==='top'){scrollTo(0,0);return}}
-    if(a.dataset.p)sel.value='BTP '+a.dataset.p;
-    requestAnimationFrame(()=>{const y=t.getBoundingClientRect().top+scrollY-document.querySelector('nav').offsetHeight;scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'})});
-  },true);
-  addEventListener("hashchange",()=>{const id=location.hash.slice(1),t=id&&document.getElementById(id);if(!t)return;const k=id==="kempy"||KV.contains(t);if(k!==!KV.hidden)view(k);if(id==="kempy"||id==="top")scrollTo(0,0);else t.scrollIntoView()});
-
-  const f=document.getElementById('f'),err=document.getElementById('err'),done=document.getElementById('done'),sum=document.getElementById('sum');
-  const v=id=>document.getElementById(id).value.trim();
-  f.addEventListener('submit',e=>{
-    e.preventDefault();
-    const age=+v('vek');
-    if(!v('jmeno'))return err.textContent='Doplň jméno brankáře.';
-    if(!(age>=6&&age<=70))return err.textContent='Zadej věk brankáře, třeba 13.';
-    if(!/^\S+@\S+\.\S+$/.test(v('mail')))return err.textContent='Zkontroluj e-mail.';
-    if(!telOk(v('telp'),v('tel')))return err.textContent='Zkontroluj telefon.';
-    err.textContent='';
-    sum.textContent=`Brankář: ${v('jmeno')}, ${age} let\nSlužba: ${sel.value}\nE-mail: ${v('mail')}\nTelefon: ${v('telp')} ${v('tel')}`;
-    send('Nová poptávka: '+sel.value,sum.textContent,v('mail'),done,f.querySelector('[type=submit]'));
-  });
-  document.getElementById('copy').addEventListener('click',async e=>{
-    try{await navigator.clipboard.writeText(sum.textContent);e.target.textContent='Zkopírováno'}catch{e.target.textContent='Označ text a zkopíruj ručně'}
-  });
-}
-</script>
+<footer id="foot"></footer>
+<script src="site.js"></script>
 </body>
 </html>
