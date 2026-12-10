@@ -3,6 +3,7 @@ const BTP={
   email:'btp.goaltenderservices@gmail.com',
   instagram:'https://www.instagram.com/btp.goaltenderservices/',
   appUrl:'', // až aplikace poběží, doplň adresu a v menu se objeví „Přihlásit do aplikace“
+  eurKurz:26, // anglická verze ukazuje ceny v eurech: cena v Kč / kurz, zaokrouhleno na celá eura
   programyOd:'dubna 2027', // smaž (dej '') až budou programy spuštěné
 
   programy:[
@@ -41,7 +42,8 @@ const BTP={
 
 /* ===== spol. části stránek ===== */
 const PAGE=document.body.dataset.page||'';
-const kc=n=>n.toLocaleString('cs-CZ')+' Kč';
+// k = počet měsíců; v eurech se nejdřív zaokrouhlí měsíční cena, ať minimum = měsíc × k
+const kc=(n,k=1)=>LANG==='en'?'€'+Math.round(n/BTP.eurKurz)*k:(n*k).toLocaleString('cs-CZ')+' Kč';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 // jazyk: ?lang=en nebo ?lang=cs, web si volbu zapamatuje
@@ -77,7 +79,7 @@ const planCard=p=>`<article class="plan${p.rec?' rec':''}">
   <p class="claim">${p.claim}</p>
   <p class="for">${p.pro}</p>
   <div class="price">${kc(p.cena)} <small>/ měsíc</small></div>
-  <p class="terms">Délka: <b>${p.podminky}</b><br>Minimální cena spolupráce: <b>${kc(p.cena*p.min)}</b></p>
+  <p class="terms">Délka: <b>${p.podminky}</b><br>Minimální cena spolupráce: <b>${kc(p.cena,p.min)}</b></p>
   <ul class="incl">${[...BTP.vzdyZahrnuto,...p.zahrnuto].map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
   <a class="btn${p.rec?' p':''}" href="kontakt.html?p=${p.id}">${BTP.programyOd?'Mám předběžný zájem':'Vybrat BTP '+p.id}</a>
 </article>`;
