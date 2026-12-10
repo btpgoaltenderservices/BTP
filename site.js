@@ -3,7 +3,9 @@ const BTP={
   email:'btp.goaltenderservices@gmail.com',
   instagram:'https://www.instagram.com/btp.goaltenderservices/',
   appUrl:'', // až aplikace poběží, doplň adresu a v menu se objeví „Přihlásit do aplikace“
-  eurKurz:20, // anglická verze ukazuje ceny v eurech: cena v Kč / kurz, zaokrouhleno na celá eura
+  // anglická verze ukazuje ceny v eurech: (cena v Kč + příplatek) / kurz, zaokrouhleno nahoru na celá eura
+  eurKurz:24.47, // kurz ČNB 10. 12. 2026
+  eurPriplatek:200,
   programyOd:'dubna 2027', // smaž (dej '') až budou programy spuštěné
 
   programy:[
@@ -12,12 +14,11 @@ const BTP={
     {id:'Elite',claim:'Maximalizuj svou přípravu.',pro:'Pro ambiciózní brankáře, kteří chtějí co nejširší podporu celého týmu.',cena:5000,min:3,podminky:'minimálně 3 měsíce',zahrnuto:[]}
   ],
   // Web sám ukazuje jen aktuální balíčky: duben–srpen off-season, září–březen sezónní (sezónní poprvé od září 2027)
-  // eur = pevná cena v anglické verzi (€/měsíc); bez eur se přepočte kurzem
   // Off-season duben–srpen; obsah doplň do „zahrnuto“ stejně jako u programů
   offseason:[
-    {id:'Off-season Basic',claim:'Vybuduj pevné základy.',pro:'Pro brankáře, kteří chtějí přes léto začít s koordinovanou přípravou.',cena:2000,eur:110,min:1,podminky:'1 měsíc, bez závazku',zahrnuto:[]},
-    {id:'Off-season Development',rec:1,claim:'Posuň svou přípravu dál.',pro:'Pro brankáře, kteří chtějí přes léto pravidelně pracovat se specialisty.',cena:3000,eur:160,min:3,podminky:'minimálně 3 měsíce',zahrnuto:[]},
-    {id:'Off-season Elite',claim:'Maximalizuj svou přípravu.',pro:'Pro ambiciózní brankáře, kteří chtějí přes léto co nejširší podporu týmu.',cena:4000,eur:210,min:3,podminky:'minimálně 3 měsíce',zahrnuto:[]}
+    {id:'Off-season Basic',claim:'Vybuduj pevné základy.',pro:'Pro brankáře, kteří chtějí přes léto začít s koordinovanou přípravou.',cena:2000,min:1,podminky:'1 měsíc, bez závazku',zahrnuto:[]},
+    {id:'Off-season Development',rec:1,claim:'Posuň svou přípravu dál.',pro:'Pro brankáře, kteří chtějí přes léto pravidelně pracovat se specialisty.',cena:3000,min:3,podminky:'minimálně 3 měsíce',zahrnuto:[]},
+    {id:'Off-season Elite',claim:'Maximalizuj svou přípravu.',pro:'Pro ambiciózní brankáře, kteří chtějí přes léto co nejširší podporu týmu.',cena:4000,min:3,podminky:'minimálně 3 měsíce',zahrnuto:[]}
   ],
   // Platí pro všechny programy. Konkrétní služby a frekvenci doplň do „zahrnuto“ u programu, např. 'Video rozbor 1× měsíčně'.
   vzdyZahrnuto:['Úvodní konzultace a zhodnocení aktuálního stavu','Individuální plán přípravy','Aplikace BTP: plán, monitoring a komunikace s týmem'],
@@ -44,8 +45,7 @@ const BTP={
 /* ===== spol. části stránek ===== */
 const PAGE=document.body.dataset.page||'';
 // k = počet měsíců; v eurech se nejdřív zaokrouhlí měsíční cena, ať minimum = měsíc × k
-const kc=(n,k=1)=>LANG==='en'?'€'+Math.round(n/BTP.eurKurz)*k:(n*k).toLocaleString('cs-CZ')+' Kč';
-const cena=(p,k=1)=>LANG==='en'&&p.eur?'€'+p.eur*k:kc(p.cena,k);
+const kc=(n,k=1)=>LANG==='en'?'€'+Math.ceil((n+BTP.eurPriplatek)/BTP.eurKurz)*k:(n*k).toLocaleString('cs-CZ')+' Kč';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 // jazyk: ?lang=en nebo ?lang=cs, web si volbu zapamatuje
@@ -80,8 +80,8 @@ const planCard=p=>`<article class="plan${p.rec?' rec':''}">
   <h3>BTP ${p.id}</h3>
   <p class="claim">${p.claim}</p>
   <p class="for">${p.pro}</p>
-  <div class="price">${cena(p)} <small>/ měsíc</small></div>
-  <p class="terms">Délka: <b>${p.podminky}</b><br>Minimální cena spolupráce: <b>${cena(p,p.min)}</b></p>
+  <div class="price">${kc(p.cena)} <small>/ měsíc</small></div>
+  <p class="terms">Délka: <b>${p.podminky}</b><br>Minimální cena spolupráce: <b>${kc(p.cena,p.min)}</b></p>
   <ul class="incl">${[...BTP.vzdyZahrnuto,...p.zahrnuto].map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
   <a class="btn${p.rec?' p':''}" href="kontakt.html?p=${p.id}">${BTP.programyOd?'Mám předběžný zájem':'Vybrat BTP '+p.id}</a>
 </article>`;
@@ -122,7 +122,7 @@ const W3_KEY='e5b19679-61e1-4b6e-8081-e3d69b4a5f18'; // veřejný klíč Web3For
 // CZ a SK mají 9 číslic, ostatní země 6–12; mezery a pomlčky se ignorují
 const telOk=(p,s)=>{const n=s.replace(/[\s-]/g,'');return /^\d{9}$/.test(n)};
 const KAT=['U11 a mladší','U12–U15','U16–U18','U19 a dospělí'],ADULT='U19 a dospělí';
-const PROG=[['Nevím – chci poradit','Nevím – chci poradit'],...AKT.map(p=>['BTP '+p.id,'BTP '+p.id+' · '+cena(p)+' / měsíc'+(BTP.programyOd?' (od '+BTP.programyOd+')':'')]),['Individuální program','Individuální program na míru'],...BTP.sluzby.map(s=>[s,s])];
+const PROG=[['Nevím – chci poradit','Nevím – chci poradit'],...AKT.map(p=>['BTP '+p.id,'BTP '+p.id+' · '+kc(p.cena)+' / měsíc'+(BTP.programyOd?' (od '+BTP.programyOd+')':'')]),['Individuální program','Individuální program na míru'],...BTP.sluzby.map(s=>[s,s])];
 
 document.querySelectorAll('[data-form]').forEach(box=>{
   const q=new URLSearchParams(location.search),termin=q.get('termin')||'';
