@@ -22,7 +22,7 @@ const BTP={
 
   // foto: 'foto/josef.webp' (poměr 4:5); bio, zkusenosti a certifikaty se zobrazí, jen když jsou vyplněné
   tym:[
-    {jmeno:'Josef Ešler',spec:'Spoluzakladatel · trenér brankářů · videoanalýza',role:'Vede tréninky na ledě a rozebírá s brankáři video ze zápasů i tréninků.',bio:'',zkusenosti:[],certifikaty:[],foto:''},
+    {jmeno:'Josef Ešler',spec:'Spoluzakladatel · trenér brankářů · videoanalýza',role:'Vede tréninky na ledě a rozebírá s brankáři video ze zápasů i tréninků.',bio:'Brankáře trénuje třetím rokem, od kategorie U9 po U20. Zaměřuje se na techniku bruslení a klade důraz na detail. Práce s brankáři ho baví.',zkusenosti:['Litvínov – mládež do U17 a U20','Graz 99ers – U20 a ICEHL','Amarillo Wranglers – NAHL (USA)','Trenér brankářů U9–U20'],certifikaty:['Trenérská licence B (hráčská)','Trenérská licence C (brankářská)','Střední škola – sportovní management'],foto:''},
     {jmeno:'Filip Krasanovský',spec:'Spoluzakladatel · trenér brankářů · videoanalýza',role:'Vede tréninky na ledě a rozebírá s brankáři video ze zápasů i tréninků.',bio:'',zkusenosti:[],certifikaty:[],foto:''},
     {jmeno:'Vojtěch Ešler',spec:'Kondiční trenér · kompenzační cvičení',role:'Má na starosti silově-kondiční přípravu, pohybové schopnosti a kompenzační cvičení.',bio:'',zkusenosti:[],certifikaty:[],foto:''},
     {jmeno:'Jakub Vajdečka',spec:'Nutriční specialista',role:'Připravuje výživová doporučení pro tréninkové a zápasové dny i pro regeneraci.',bio:'',zkusenosti:[],certifikaty:[],foto:''}
