@@ -3,7 +3,7 @@ const BTP={
   email:'btp.goaltenderservices@gmail.com',
   instagram:'https://www.instagram.com/btp.goaltenderservices/',
   appUrl:'', // až aplikace poběží, doplň adresu a v menu se objeví „Přihlásit do aplikace“
-  eurKurz:26, // anglická verze ukazuje ceny v eurech: cena v Kč / kurz, zaokrouhleno na celá eura
+  eurKurz:20, // anglická verze ukazuje ceny v eurech: cena v Kč / kurz, zaokrouhleno na celá eura
   programyOd:'dubna 2027', // smaž (dej '') až budou programy spuštěné
 
   programy:[
