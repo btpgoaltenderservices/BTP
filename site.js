@@ -44,10 +44,14 @@ const PAGE=document.body.dataset.page||'';
 const kc=n=>n.toLocaleString('cs-CZ')+' Kč';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+// jazyk: ?lang=en nebo ?lang=cs, web si volbu zapamatuje
+const LANG=(()=>{let q=new URLSearchParams(location.search).get('lang');if(q!=='en'&&q!=='cs')q=null;try{if(q)localStorage.setItem('lang',q);return q||localStorage.getItem('lang')||'cs'}catch{return q||'cs'}})();
+const LHREF=(()=>{const u=new URL(location.href);u.searchParams.set('lang',LANG==='en'?'cs':'en');return u.search+u.hash})();
 const NAV=[['index.html#jak','Jak to funguje','jak'],['programy.html','Programy','programy'],['tym.html','Náš tým','tym'],['kempy.html','Kempy','kempy'],['rodice.html','Pro rodiče','rodice'],['kontakt.html','Kontakt','kontakt']];
 document.getElementById('nav').innerHTML=`<div class="wrap">
   <a class="logo" href="index.html"><img src="logo.png" alt="" width="44" height="44">Between The Pipes</a>
   <nav class="links" id="links" aria-label="Hlavní menu">${NAV.map(([h,t,k])=>`<a href="${h}"${k===PAGE?' aria-current="page"':''}>${t}</a>`).join('')}${BTP.appUrl?`<a class="app" href="${BTP.appUrl}">Přihlásit do aplikace</a>`:''}</nav>
+  <a class="lang" href="${LHREF}" lang="${LANG==='en'?'cs':'en'}" aria-label="${LANG==='en'?'Česky':'English'}">${LANG==='en'?'CZ':'EN'}</a>
   <a class="btn p" href="kontakt.html">Začít spolupráci</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Otevřít menu"><span></span><span></span><span></span></button>
 </div>`;
@@ -163,3 +167,177 @@ document.querySelectorAll('[data-form]').forEach(box=>{
 
 /* staré odkazy na #kempy a #objednavka */
 if(PAGE==='home'&&/^#(kempy|objednavka|balicky)$/.test(location.hash))location.replace({'#kempy':'kempy.html','#objednavka':'kontakt.html','#balicky':'programy.html'}[location.hash]);
+
+/* ===== angličtina: ?lang=en nebo tlačítko EN v menu. Text, který tu chybí, zůstane česky. ===== */
+// shortcut: překlad se páruje podle přesného českého textu; když změníš český text, uprav i klíč tady
+const EN={
+'Jak to funguje':'How it works','Programy':'Programs','Náš tým':'Our team','Kempy':'Camps','Pro rodiče':'For parents','Kontakt':'Contact',
+'Začít spolupráci':'Get started','Hlavní menu':'Main menu','Otevřít menu':'Open menu','Zavřít menu':'Close menu','Přihlásit do aplikace':'Log in to the app',
+'Logo Between The Pipes':'Between The Pipes logo','Domluvit nezávaznou konzultaci':'Book a free consultation',
+'Komplexní příprava hokejových brankářů. Trénink na ledě, kondice, výživa, videoanalýza a kempy v jednom týmu.':'Complete training for ice hockey goaltenders. On-ice training, conditioning, nutrition, video analysis and camps from one team.',
+// index
+'Příprava hokejových brankářů':'Ice hockey goaltender training',
+'Jeden brankář. Jeden tým. Jeden plán.':'One goalie. One team. One plan.',
+'Komplexní individuální příprava hokejových brankářů. Propojujeme trénink na ledě, silově-kondiční přípravu, regeneraci, výživu a videoanalýzu do jednoho systému, který tě posouvá dál.':'Complete individual training for ice hockey goaltenders. We connect on-ice training, strength and conditioning, recovery, nutrition and video analysis into one system that moves you forward.',
+'Co nabízíme':'What we offer','Pro mládežnické, juniorské i dospělé brankáře.':'For youth, junior and adult goaltenders.',
+'Nabízíme už teď':'Available now','Služby, které si můžeš objednat hned':'Services you can book right now',
+'Každou oblast můžeš využít samostatně. Programy s celým týmem spouštíme v dubnu 2027.':'You can book each area on its own. Programs with the whole team launch in April 2027.',
+'Trénink na ledě':'On-ice training','Technika zákroků, pohyb v brankovišti, čtení hry a řešení herních situací.':'Save technique, crease movement, reading the game and handling game situations.',
+'Poptat →':'Enquire →','Silově-kondiční příprava':'Strength and conditioning',
+'Síla, výbušnost, rychlost a pohybové schopnosti specifické pro brankáře.':'Strength, explosiveness, speed and goalie-specific movement skills.',
+'Kompenzační cvičení a regenerace':'Corrective exercise and recovery','Péče o kyčle, třísla a záda a regenerace po zátěži.':'Care for hips, groin and back, and recovery after training load.',
+'Sportovní výživa':'Sports nutrition','Individuální doporučení pro tréninkové a zápasové dny i regeneraci.':'Individual advice for training days, game days and recovery.',
+'Videoanalýza':'Video analysis','Rozbor záznamů ze zápasů a tréninků s trenérem brankářů.':'Game and practice footage reviewed with a goalie coach.',
+'Brankářské kempy':'Goalie camps','Intenzivní dny na ledě i mimo něj s individuální zpětnou vazbou.':'Intensive days on and off the ice with individual feedback.',
+'Termíny kempů →':'Camp dates →','Dále nabízíme VR trénink a poradenství.':'We also offer VR training and consulting.',
+'Napiš nám':'Write to us',', co tě zajímá.':' about what you are interested in.',
+'Proč BTP':'Why BTP','Brankářský výkon není jen o tom, co děláš na ledě.':'Goaltending performance is not only about what you do on the ice.',
+'Technika, fyzická připravenost, výživa, regenerace i rozhodování v zápase. Každá z těchto oblastí má v rozvoji brankáře své místo.':'Technique, physical readiness, nutrition, recovery and decision-making in games. Each of these areas has its place in a goalie\'s development.',
+'Často je ale řeší různí lidé, kteří o sobě navzájem nevědí. Kondiční trénink pak nesedí na zápasový program, jídlo neodpovídá zátěži a na regeneraci nezbývá čas.':'But they are often handled by different people who do not know about each other. Conditioning then does not fit the game schedule, food does not match the training load and there is no time left for recovery.',
+'BTP tyto oblasti propojuje do jednoho plánu. Klubovou přípravu nenahrazujeme, doplňujeme ji o to, na co v klubu často nezbývá prostor.':'BTP connects these areas into one plan. We do not replace club training; we add what clubs often have no room for.',
+'Ty se soustřeď na chytání. My se postaráme o tvou přípravu.':'You focus on stopping pucks. We take care of your preparation.',
+'Jak spolupráce funguje':'How working with us works','Od první konzultace k plánu, který se vyvíjí s tebou':'From the first consultation to a plan that grows with you',
+'Úvodní konzultace':'Initial consultation','Poznáme se a probereme, co od přípravy čekáš.':'We get to know each other and talk about what you expect from training.',
+'Zhodnocení stavu':'Assessment','Podíváme se, kde jsi teď na ledě i mimo něj.':'We look at where you are now, on and off the ice.',
+'Cíle a plán':'Goals and plan','Stanovíme cíle a připravíme individuální plán.':'We set goals and prepare an individual plan.',
+'Práce s týmem':'Working with the team','Specialisté pracují podle jednoho společného plánu.':'The specialists work from one shared plan.',
+'Vyhodnocení a úpravy':'Review and adjustments','Průběžně sledujeme posun a plán upravujeme.':'We track your progress and adjust the plan as we go.',
+'Konkrétní rozsah spolupráce závisí na zvoleném programu nebo službách.':'The exact scope depends on the program or services you choose.',
+'Dlouhodobá spolupráce s celým týmem':'Long-term work with the whole team','Tři programy podle toho, jak velkou podporu chceš.':'Three programs, depending on how much support you want.',
+'Detail programů':'Program details','Za každým brankářem stojí celý tým':'Behind every goalie stands a whole team',
+'BTP založili Josef Ešler a Filip Krasanovský, trenéři brankářů. Kolem sebe postavili tým specialistů na kondici a výživu.':'BTP was founded by goalie coaches Josef Ešler and Filip Krasanovský. They built a team of conditioning and nutrition specialists around them.',
+'Poznat tým':'Meet the team','Odborné vedení, které dává smysl i rodičům':'Expert guidance that makes sense to parents too',
+'Zátěž přiměřená věku, spolupráce s klubem a pravidelná komunikace s rodiči.':'Age-appropriate training load, cooperation with the club and regular communication with parents.',
+'Informace pro rodiče':'Information for parents','Co říkají brankáři a rodiče':'What goalies and parents say',
+'Aplikace BTP':'BTP app','Celá tvoje příprava na jednom místě':'All your training in one place',
+'Aplikace je zázemím spolupráce, ne samostatný produkt. Propojuje tě s týmem a drží plán, monitoring i komunikaci pohromadě.':'The app supports our work together; it is not a separate product. It connects you with the team and keeps your plan, monitoring and communication in one place.',
+'Spouštíme v dubnu 2027':'Launching in April 2027','Tréninkový plán od specialistů':'Training plan from the specialists','Plánovaná funkce':'Planned feature',
+'Ranní wellness: spánek, únava, nálada':'Morning wellness: sleep, fatigue, mood','Readiness jako podklad pro trenéry':'Readiness as input for the coaches',
+'Pomáhá trenérům rozhodnout o zátěži. Není to lékařská diagnóza.':'It helps coaches decide on training load. It is not a medical diagnosis.',
+'Komunikace s týmem a přístup pro rodiče':'Team communication and parent access','Udělej první krok':'Take the first step',
+'Na nezávazné konzultaci zjistíme, co potřebuješ, a doporučíme další postup.':'In a free consultation we find out what you need and recommend the next steps.',
+'Between The Pipes | Komplexní příprava hokejových brankářů':'Between The Pipes | Complete ice hockey goaltender training',
+'Individuální příprava hokejových brankářů: trénink na ledě, silově-kondiční příprava, výživa, videoanalýza a brankářské kempy v jednom týmu. Pro mládež, juniory i dospělé.':'Individual training for ice hockey goaltenders: on-ice training, strength and conditioning, nutrition, video analysis and goalie camps from one team. For youth, juniors and adults.',
+// programy
+'Vybuduj pevné základy.':'Build a solid foundation.','Posuň svou přípravu dál.':'Take your training further.','Maximalizuj svou přípravu.':'Get the most out of your training.',
+'Pro brankáře, kteří chtějí začít s koordinovanou přípravou a vyzkoušet si spolupráci s týmem.':'For goalies who want to start coordinated training and try working with the team.',
+'Pro brankáře, kteří chtějí pravidelnou a dlouhodobou spolupráci se specialisty.':'For goalies who want regular, long-term work with the specialists.',
+'Pro ambiciózní brankáře, kteří chtějí co nejširší podporu celého týmu.':'For ambitious goalies who want the widest possible support from the whole team.',
+'Pro brankáře, kteří chtějí přes léto začít s koordinovanou přípravou.':'For goalies who want to start coordinated training over the summer.',
+'Pro brankáře, kteří chtějí přes léto pravidelně pracovat se specialisty.':'For goalies who want to work regularly with the specialists over the summer.',
+'Pro ambiciózní brankáře, kteří chtějí přes léto co nejširší podporu týmu.':'For ambitious goalies who want the widest possible team support over the summer.',
+'Délka:':'Length:','1 měsíc, bez závazku':'1 month, no commitment','minimálně 3 měsíce':'at least 3 months','Minimální cena spolupráce:':'Minimum total cost:',
+'Úvodní konzultace a zhodnocení aktuálního stavu':'Initial consultation and assessment of your current level','Individuální plán přípravy':'Individual training plan',
+'Aplikace BTP: plán, monitoring a komunikace s týmem':'BTP app: plan, monitoring and team communication','Mám předběžný zájem':'I\'m interested','Doporučujeme':'Recommended',
+'Vyber si, jak velkou podporu chceš':'Choose how much support you want',
+'Dlouhodobé programy spolupráce s celým týmem BTP. Platíš měsíčně, bez nutnosti platit celou spolupráci najednou.':'Long-term programs with the whole BTP team. You pay monthly, with no need to pay for the whole program at once.',
+'Do dubna: služby samostatně':'Until April: individual services',
+'Trénink na ledě, silově-kondiční příprava, kompenzační cvičení, výživa, videoanalýza, kempy, VR trénink nebo poradenství. Napiš nám, co tě zajímá.':'On-ice training, strength and conditioning, corrective exercise, nutrition, video analysis, camps, VR training or consulting. Tell us what you are interested in.',
+'Poptat službu':'Enquire about a service','Termíny kempů':'Camp dates',
+'Přesný rozsah a frekvenci služeb v jednotlivých programech zveřejníme před spuštěním. Na úvodní konzultaci ti rádi vysvětlíme, co který program obsahuje.':'We will publish the exact scope and frequency of services in each program before launch. In the initial consultation we are happy to explain what each program includes.',
+'Zahrnuto v ceně':'Included in the price','Služby uvedené u programu.':'The services listed for the program.','Doplňkové služby':'Additional services',
+'Trénink na ledě, videoanalýza, kempy a VR trénink lze objednat i samostatně.':'On-ice training, video analysis, camps and VR training can also be booked on their own.',
+'Řešíme individuálně':'Handled individually','Specifické potřeby, návrat po zranění nebo spolupráce s klubem.':'Specific needs, return from injury or cooperation with a club.',
+'Individuální program':'Individual program','Máš specifické potřeby? Sestavíme program přesně pro tebe.':'Have specific needs? We will build a program just for you.',
+'Domluvit individuální program':'Arrange an individual program','Programy spolupráce | Between The Pipes':'Programs | Between The Pipes',
+'Programy dlouhodobé přípravy hokejových brankářů BTP Basic, Development a Elite. Ceny, délka spolupráce a co je zahrnuto.':'Long-term ice hockey goaltender programs BTP Basic, Development and Elite. Prices, length and what is included.',
+// tým
+'Spoluzakladatel · trenér brankářů · videoanalýza':'Co-founder · goalie coach · video analysis','Silově-kondiční trenér':'Strength and conditioning coach','Nutriční specialista':'Nutrition specialist',
+'Specialisté, kteří o sobě vědí':'Specialists who work together',
+'BTP založili Josef Ešler a Filip Krasanovský, trenéři brankářů. Chtěli, aby brankář měl všechno na jednom místě, a tak kolem sebe postavili tým specialistů. Každý má svoji oblast a všichni pracují podle jednoho plánu.':'BTP was founded by goalie coaches Josef Ešler and Filip Krasanovský. They wanted goalies to have everything in one place, so they built a team of specialists around them. Each has their own area and everyone works from one plan.',
+'Vede tréninky na ledě a rozebírá s brankáři video ze zápasů i tréninků.':'Runs on-ice sessions and reviews game and practice video with goalies.',
+'Brankáře trénuje třetím rokem, od kategorie U9 po U20. Zaměřuje se na techniku bruslení a klade důraz na detail. Práce s brankáři ho baví.':'In his third year of coaching goalies, from U9 to U20. He focuses on skating technique and pays close attention to detail. He enjoys working with goalies.',
+'Zkušenosti':'Experience','Litvínov – mládež do U17 a U20':'Litvínov – youth up to U17 and U20','Graz 99ers – U20 a ICEHL':'Graz 99ers – U20 and ICEHL',
+'Trenér brankářů U9–U20':'Goalie coach U9–U20','Vzdělání a certifikace':'Education and certifications',
+'Trenérská licence B (hráčská)':'Coaching licence B (players)','Trenérská licence C (brankářská)':'Coaching licence C (goaltenders)','Střední škola – sportovní management':'High school – sports management',
+'Zodpovídá za silově-kondiční přípravu brankářů s důrazem na rozvoj sportovní výkonnosti a prevenci zranění.':'Responsible for goalies\' strength and conditioning, with a focus on athletic performance and injury prevention.',
+'Silově-kondičním trenérem je třetím rokem, pracuje s amatéry i profesionály. Deset let sám hrál hokej. Vzdělává se u zahraničních trenérů, kteří připravují hráče NHL.':'In his third year as a strength and conditioning coach, working with amateurs and professionals. He played hockey himself for ten years. He learns from international coaches who train NHL players.',
+'FBC Strakonice – silově-kondiční trenér':'FBC Strakonice – strength and conditioning coach','Individuální příprava amatérů i profesionálů':'Individual training for amateurs and professionals','10 let v ledním hokeji':'10 years in ice hockey',
+'Připravuje výživová doporučení pro tréninkové a zápasové dny i pro regeneraci.':'Prepares nutrition advice for training days, game days and recovery.',
+'Chceš s námi pracovat?':'Want to work with us?','Na úvodní konzultaci se poznáme a probereme tvoje cíle.':'In the initial consultation we get to know each other and talk about your goals.',
+'Náš tým | Between The Pipes':'Our team | Between The Pipes',
+'Tým specialistů Between The Pipes: trenéři brankářů, kondiční trenér a nutriční specialista, kteří pracují podle jednoho plánu.':'The Between The Pipes team of specialists: goalie coaches, a conditioning coach and a nutrition specialist working from one plan.',
+// kempy
+'Víc než jen další den na ledě':'More than just another day on the ice',
+'Kempy jen pro brankáře. Led, off-ice příprava a videoanalýza v jednom programu a k tomu individuální zpětná vazba od trenérů.':'Goalie-only camps. Ice, off-ice training and video analysis in one program, plus individual feedback from the coaches.',
+'Jaké kempy děláme':'Our camps','1 DEN':'1 DAY','Jednodenní kemp':'One-day camp',
+'Intenzivní den na ledě i mimo něj. Ideální na vyzkoušení nebo jako doplněk klubové přípravy.':'An intensive day on and off the ice. Ideal as a first try or alongside club training.',
+'Led, off-ice rozcvička, videoanalýza a zpětná vazba.':'Ice, off-ice warm-up, video analysis and feedback.','2+ DNÍ':'2+ DAYS','Vícedenní kemp':'Multi-day camp',
+'Několik dní práce jen s brankáři. Technika, pohyb, čtení hry a regenerace s plánem na každý den.':'Several days of goalie-only work. Technique, movement, reading the game and recovery, with a plan for each day.',
+'Led každý den, off-ice příprava, kompenzační cvičení a individuální zpětná vazba.':'Ice every day, off-ice training, corrective exercise and individual feedback.',
+'Termíny':'Dates','Nové termíny připravujeme':'New dates coming soon',
+'Nech nám kontakt a ozveme se ti, jakmile termíny vypíšeme. Registrace zájmu je nezávazná.':'Leave us your contact and we will let you know as soon as dates are announced. Registering interest is non-binding.',
+'Chci vědět o nových termínech':'Notify me about new dates','Jak může vypadat den na kempu':'What a camp day can look like',
+'Ukázkový den vícedenního kempu. Program se může podle termínu lišit.':'A sample day of a multi-day camp. The program may vary by date.',
+'Sraz a off-ice rozcvička':'Meet-up and off-ice warm-up','Mobilita, koordinace a aktivace před ledem.':'Mobility, coordination and activation before the ice.',
+'Led: technika':'Ice: technique','Pohyb v brankovišti, postoj, zákroky.':'Crease movement, stance, saves.','Rozbor záznamu z ranního ledu.':'Review of footage from the morning ice.',
+'Oběd a pauza':'Lunch and break','Jídlo podle doporučení nutričního specialisty.':'Food following the nutrition specialist\'s advice.',
+'Off-ice trénink':'Off-ice training','Síla, rychlost a reakce, případně VR trénink.':'Strength, speed and reactions, or VR training.',
+'Led: herní situace':'Ice: game situations','Čtení hry, střely a dorážky.':'Reading the game, shots and rebounds.',
+'Kompenzační cvičení':'Corrective exercise','Protažení kyčlí, třísel a zad, regenerace.':'Stretching hips, groin and back, recovery.',
+'Co si vzít s sebou':'What to bring','Kompletní brankářskou výstroj':'Full goalie gear','Oblečení a obuv na off-ice':'Clothes and shoes for off-ice',
+'Láhev na pití':'Water bottle','Ručník a věci na převlečení':'Towel and a change of clothes','Kartičku pojišťovny':'Health insurance card','U dětí kontakt na rodiče':'For children, a parent\'s contact',
+'Brankářské kempy | Between The Pipes':'Goalie camps | Between The Pipes',
+'Jednodenní i vícedenní kempy pro hokejové brankáře: led, off-ice příprava, videoanalýza a individuální zpětná vazba.':'One-day and multi-day camps for ice hockey goaltenders: ice, off-ice training, video analysis and individual feedback.',
+'Zapsat jako náhradník':'Join the waiting list','Přihlásit se':'Sign up','Termín kempu:':'Camp date:',
+// rodiče
+'Dopřejte svému dítěti kvalitní podmínky pro dlouhodobý hokejový rozvoj':'Give your child the right conditions for long-term hockey development',
+'Víme, že o přípravě dítěte rozhodujete vy. Proto chceme, abyste přesně věděli, co s brankářem děláme a proč.':'We know you decide about your child\'s training. That is why we want you to know exactly what we do with your goalie and why.',
+'Domluvit konzultaci pro mého brankáře':'Book a consultation for my goalie','Na čem nám záleží':'What matters to us','Koordinované vedení':'Coordinated coaching',
+'Trenér brankářů, kondiční trenér a nutriční specialista pracují podle jednoho plánu. Nic si neodporuje a dítě není přetížené.':'The goalie coach, conditioning coach and nutrition specialist work from one plan. Nothing contradicts and your child is not overloaded.',
+'Zátěž podle věku':'Age-appropriate load','Přípravu přizpůsobujeme věku, vývoji a individuálním potřebám brankáře.':'We adapt training to the goalie\'s age, development and individual needs.',
+'Spolupráce s klubem':'Cooperation with the club','Klubovou přípravu nenahrazujeme, doplňujeme ji. Plán přizpůsobíme klubovým tréninkům a zápasům.':'We do not replace club training, we complement it. We fit the plan around club practices and games.',
+'Komunikace s rodiči':'Communication with parents','U brankářů do 18 let komunikujeme s rodiči. Víte, na čem dítě pracuje a jak se posouvá.':'For goalies under 18 we communicate with the parents. You know what your child is working on and how they are progressing.',
+'Dlouhodobý rozvoj':'Long-term development','Nejde o rychlé výsledky za každou cenu. Stavíme základy, na kterých může brankář růst roky.':'It is not about quick results at any cost. We build foundations a goalie can grow on for years.',
+'Osobní údaje dětí':'Children\'s personal data',
+'Poptávku za nezletilého brankáře posílá rodič nebo zákonný zástupce. Údaje používáme jen ke komunikaci o spolupráci a zdravotní informace probíráme osobně, ne přes formulář.':'Enquiries for an underage goalie are sent by a parent or legal guardian. We use the data only to communicate about our work together, and we discuss health information in person, not through the form.',
+'Začněme nezávaznou konzultací':'Let\'s start with a free consultation','Probereme, kde je váš brankář teď a co by mu pomohlo.':'We will talk about where your goalie is now and what would help.',
+'Pro rodiče | Between The Pipes':'For parents | Between The Pipes',
+'Jak BTP pracuje s mladými hokejovými brankáři: zátěž přiměřená věku, spolupráce s klubem a komunikace s rodiči.':'How BTP works with young ice hockey goaltenders: age-appropriate load, cooperation with the club and communication with parents.',
+// kontakt + formulář
+'Domluv si nezávaznou konzultaci':'Book a free consultation','Vyplň pár údajů a ozveme se ti. Poptávka je nezávazná, nic tím neobjednáváš.':'Fill in a few details and we will get back to you. The enquiry is non-binding; you are not ordering anything.',
+'Co bude dál':'What happens next','Ozveme se ti':'We get in touch','E-mailem nebo telefonem, obvykle do jednoho pracovního dne.':'By e-mail or phone, usually within one working day.',
+'Probereme, kde jsi teď a čeho chceš dosáhnout.':'We talk about where you are now and what you want to achieve.','Návrh spolupráce':'Proposal',
+'Doporučíme program nebo služby, které ti dávají smysl.':'We recommend the program or services that make sense for you.',
+'Raději e-mail? Napiš na':'Prefer e-mail? Write to','nebo nás sleduj na':'or follow us on','Instagramu':'Instagram',
+'Kdo poptává':'Who is enquiring','Brankář':'Goalie','Rodič nebo zákonný zástupce':'Parent or legal guardian','Klub':'Club',
+'Jméno a příjmení':'Full name','Věková kategorie brankáře':'Goalie\'s age group','Vyber':'Select','U11 a mladší':'U11 and younger','U19 a dospělí':'U19 and adults',
+'Telefon':'Phone','Předvolba':'Country code','O co máš zájem':'What are you interested in','Nevím – chci poradit':'Not sure – I\'d like advice',
+'Individuální program na míru':'Custom individual program','Kemp':'Camp','VR trénink':'VR training','Poradenství':'Consulting',
+'Co chceš zlepšit':'What do you want to improve','(nepovinné)':'(optional)','Třeba pohyb v brankovišti, kondice před sezónou nebo výživa.':'For example crease movement, pre-season conditioning or nutrition.',
+'Zdravotní údaje sem prosím nepiš, probereme je osobně. U brankářů do 18 let posílá poptávku rodič nebo zákonný zástupce. Údaje použijeme jen k tomu, abychom se ozvali.':'Please do not write health information here; we will discuss it in person. For goalies under 18, the enquiry is sent by a parent or legal guardian. We use your details only to get back to you.',
+'Odeslat nezávaznou poptávku':'Send enquiry','Odesílám…':'Sending…',
+'Doplň jméno a příjmení.':'Please enter your full name.','Vyber věkovou kategorii brankáře.':'Please select the goalie\'s age group.',
+'U brankářů do 18 let posílá poptávku rodič nebo zákonný zástupce. Přepni prosím „Kdo poptává“.':'For goalies under 18, the enquiry must be sent by a parent or legal guardian. Please change “Who is enquiring”.',
+'Zkontroluj e-mail.':'Please check your e-mail.','Zkontroluj telefon.':'Please check your phone number.',
+'Odeslání se nepovedlo. Zkus to prosím znovu, nebo nám napiš na':'Sending failed. Please try again, or write to us at',
+'Děkujeme, poptávka je odeslaná.':'Thank you, your enquiry has been sent.','Ozveme se ti na':'We will reply to',', obvykle do jednoho pracovního dne.':', usually within one working day.',
+'Domluvíme termín úvodní konzultace.':'We arrange a date for the initial consultation.',
+'Časté otázky':'FAQ','Pro jaký věk je BTP vhodné?':'What ages is BTP for?','Pro brankáře od U11 po dospělé. Přípravu přizpůsobujeme věku a úrovni.':'For goalies from U11 to adults. We adapt training to age and level.',
+'Musím být profesionální brankář?':'Do I have to be a professional goalie?','Ne. Pracujeme s mládežnickými, juniorskými i dospělými brankáři na různé úrovni.':'No. We work with youth, junior and adult goalies at all levels.',
+'Jak lze přípravu kombinovat s klubovým tréninkem?':'How does this fit with club training?','BTP klubovou přípravu doplňuje, nenahrazuje. Plán přizpůsobíme klubovým tréninkům a zápasům.':'BTP complements club training, it does not replace it. We fit the plan around club practices and games.',
+'Jaký je rozdíl mezi jednotlivými programy?':'What is the difference between the programs?',
+'Liší se rozsahem podpory týmu a minimální délkou spolupráce. Basic je na jeden měsíc bez závazku, Development a Elite mají minimální délku tři měsíce.':'They differ in the amount of team support and the minimum length. Basic is one month with no commitment; Development and Elite last at least three months.',
+'Porovnat programy':'Compare programs','Musím platit celou spolupráci najednou?':'Do I have to pay for everything at once?','Ne, programy se platí měsíčně.':'No, programs are paid monthly.',
+'Mohu využít pouze jednu službu?':'Can I use just one service?','Ano. Trénink na ledě, kondiční přípravu, výživu, videoanalýzu, kempy i další služby lze objednat samostatně.':'Yes. On-ice training, conditioning, nutrition, video analysis, camps and other services can be booked on their own.',
+'Jak probíhá komunikace s rodiči?':'How do you communicate with parents?','U brankářů do 18 let komunikujeme s rodiči nebo zákonnými zástupci, kteří také posílají poptávku.':'For goalies under 18 we communicate with the parents or legal guardians, who also send the enquiry.',
+'Jak funguje aplikace BTP?':'How does the BTP app work?','Aplikaci spouštíme v dubnu 2027. Bude sloužit jako zázemí spolupráce: plán, monitoring a komunikace s týmem.':'The app launches in April 2027. It will support our work together: plan, monitoring and team communication.',
+'Jak zahájit spolupráci?':'How do I get started?','Vyplň formulář výše. Ozveme se ti a domluvíme nezávaznou úvodní konzultaci.':'Fill in the form above. We will get back to you and arrange a free initial consultation.',
+'Kontakt a nezávazná konzultace | Between The Pipes':'Contact and free consultation | Between The Pipes',
+'Domluv si nezávaznou konzultaci s týmem Between The Pipes. Poptávka programu, kempu nebo jednotlivé služby pro hokejové brankáře.':'Book a free consultation with the Between The Pipes team. Enquire about a program, camp or individual service for ice hockey goaltenders.'
+};
+// části textů s cenou a datem (karty a výběr programu ve formuláři)
+const EN_RE=[[/ \/ měsíc/g,' / month'],[/^\/ měsíc$/,'/ month'],[/Kč/g,'CZK'],[/\(od dubna 2027\)/,'(from April 2027)'],[/spouštíme od dubna 2027/,'launching April 2027'],[/Off-season duben–srpen/,'Off-season April–August'],[/Sezóna září–březen/,'Season September–March'],[/^Vybrat (BTP .+)$/,'Choose $1'],[/^E-mail (\S+@\S+)$/,'E-mail $1']];
+if(LANG==='en'){
+  document.documentElement.lang='en';
+  const tr=s=>{const k=s.replace(/\s+/g,' ').trim();if(!/\p{L}/u.test(k))return s;let t=EN[k];if(t===undefined){t=k;for(const[r,x]of EN_RE)t=t.replace(r,x);if(t===k)return s}return s.match(/^\s*/)[0]+t+s.match(/\s*$/)[0]};
+  const AT=['placeholder','aria-label','title','alt'];
+  const el=e=>AT.forEach(a=>{const v=e.getAttribute(a);if(v){const t=tr(v);if(t!==v)e.setAttribute(a,t)}});
+  const txt=n=>{if(n.parentElement&&!n.parentElement.closest('script,style')){const t=tr(n.data);if(t!==n.data)n.data=t}};
+  const walk=r=>{if(r.nodeType===3)return txt(r);if(r.nodeType!==1)return;el(r);r.querySelectorAll('*').forEach(el);const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())txt(n)};
+  document.title=tr(document.title);
+  const md=document.querySelector('meta[name=description]');if(md)md.content=tr(md.content);
+  walk(document.body);
+  // texty, které formulář a menu mění až po načtení
+  new MutationObserver(ms=>ms.forEach(m=>m.type==='childList'?m.addedNodes.forEach(walk):m.type==='characterData'?txt(m.target):el(m.target))).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
+}
