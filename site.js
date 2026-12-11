@@ -8,6 +8,10 @@ const BTP={
   eurPriplatek:200,
   programyOd:'dubna 2027', // smaž (dej '') až budou programy spuštěné
 
+  // Měření návštěvnosti a reklamy. Vlož ID a web začne měřit (až po souhlasu návštěvníka s cookies).
+  gaId:'', // Google Analytics 4, např. 'G-ABC123XYZ'
+  metaPixelId:'', // Meta Pixel (Instagram/Facebook reklama), např. '1234567890123456'
+
   programy:[
     {id:'Basic',claim:'Vybuduj pevné základy.',pro:'Pro brankáře, kteří chtějí začít s koordinovanou přípravou a vyzkoušet si spolupráci s týmem.',cena:2500,min:1,podminky:'1 měsíc, bez závazku',zahrnuto:[]},
     {id:'Development',rec:1,claim:'Posuň svou přípravu dál.',pro:'Pro brankáře, kteří chtějí pravidelnou a dlouhodobou spolupráci se specialisty.',cena:3500,min:3,podminky:'minimálně 3 měsíce',zahrnuto:[]},
@@ -44,6 +48,10 @@ const BTP={
 
 /* ===== spol. části stránek ===== */
 const PAGE=document.body.dataset.page||'';
+// odkud návštěvník přišel (utm_source z odkazu v bio na Instagramu, reklama…); posílá se s poptávkou
+const SRC=(()=>{try{const q=new URLSearchParams(location.search),u=['utm_source','utm_medium','utm_campaign'].map(k=>q.get(k)).filter(Boolean).join(' / ');if(u)sessionStorage.setItem('src',u);else if(!sessionStorage.getItem('src')&&document.referrer&&new URL(document.referrer).host!==location.host)sessionStorage.setItem('src',new URL(document.referrer).hostname);return sessionStorage.getItem('src')||'přímo / neznámo'}catch{return 'neznámo'}})();
+// událost pro Google Analytics a Meta Pixel (když běží)
+const track=(ga,fb)=>{try{if(window.gtag)gtag('event',ga);if(window.fbq)fbq('track',fb)}catch{}};
 // k = počet měsíců; v eurech se nejdřív zaokrouhlí měsíční cena, ať minimum = měsíc × k
 const kc=(n,k=1)=>LANG==='en'?'€'+Math.ceil((n+BTP.eurPriplatek)/BTP.eurKurz)*k:(n*k).toLocaleString('cs-CZ')+' Kč';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -70,7 +78,7 @@ if(PAGE!=='kontakt'){
   document.body.insertAdjacentHTML('beforeend','<div class="bar"><a class="btn p" href="kontakt.html">Domluvit nezávaznou konzultaci</a></div>');
 }
 document.getElementById('foot').innerHTML=`<div class="band"><div class="wrap">
-  <div><div class="fl"><img src="logo.png" alt="" width="52" height="52"><h3 style="margin:0">Between The Pipes</h3></div><p>Komplexní příprava hokejových brankářů. Trénink na ledě, kondice, výživa, videoanalýza a kempy v jednom týmu.</p>
+  <div><div class="fl"><img src="logo.png" alt="" width="52" height="52"><h3 style="margin:0">Between The Pipes</h3></div><p>Komplexní příprava hokejových brankářů. Trénink na ledě, kondice, výživa, videoanalýza a kempy v jednom týmu.</p><p>Trénujeme v Plzni, kondiční přípravu i ve Strakonicích.</p>
     <div class="soc"><a href="${BTP.instagram}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="mailto:${BTP.email}" aria-label="E-mail ${BTP.email}" title="${BTP.email}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div></div>
 </div><div class="wrap copy">© ${new Date().getFullYear()} Between The Pipes</div></div>`;
 
@@ -154,13 +162,14 @@ document.querySelectorAll('[data-form]').forEach(box=>{
       :!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('mail'))?['mail','Zkontroluj e-mail.']
       :!telOk(v('telp'),v('tel'))?['tel','Zkontroluj telefon.']:null;
     if(bad){err.textContent=bad[1];const el=f.elements[bad[0]];(el instanceof RadioNodeList?el[0]:el).focus();return}
-    const text=`Kdo poptává: ${typ}\nJméno: ${v('jmeno')}\nVěková kategorie: ${kat}\nZájem: ${v('prog')}${termin?'\nTermín kempu: '+termin:''}\nE-mail: ${v('mail')}\nTelefon: ${v('telp')} ${v('tel')}\nCíle: ${v('cile')||'–'}`;
+    const text=`Kdo poptává: ${typ}\nJméno: ${v('jmeno')}\nVěková kategorie: ${kat}\nZájem: ${v('prog')}${termin?'\nTermín kempu: '+termin:''}\nE-mail: ${v('mail')}\nTelefon: ${v('telp')} ${v('tel')}\nCíle: ${v('cile')||'–'}\nOdkud přišel: ${SRC}`;
     btn.disabled=true;btn.textContent='Odesílám…';
     try{
       const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3_KEY,botcheck:f.elements.botcheck.checked,subject:`Poptávka z webu: ${v('prog')} (${typ})`,from_name:'Web BTP',email:v('mail'),replyto:v('mail'),zprava:text})});
       const j=await r.json().catch(()=>({}));
       if(!r.ok||!j.success)throw 0;
       box.innerHTML=`<div class="thanks" tabindex="-1"><h3>Děkujeme, poptávka je odeslaná.</h3><p>Ozveme se ti na <b>${esc(v('mail'))}</b>, obvykle do jednoho pracovního dne.</p><ol class="next"><li><b>Ozveme se ti</b><span>Domluvíme termín úvodní konzultace.</span></li><li><b>Úvodní konzultace</b><span>Probereme, kde jsi teď a čeho chceš dosáhnout.</span></li><li><b>Návrh spolupráce</b><span>Doporučíme program nebo služby, které ti dávají smysl.</span></li></ol></div>`;
+      track('generate_lead','Lead');
       box.firstElementChild.focus();
     }catch{
       err.innerHTML='Odeslání se nepovedlo. Zkus to prosím znovu, nebo nám napiš na <a href="mailto:'+BTP.email+'">'+BTP.email+'</a>.';
@@ -169,12 +178,73 @@ document.querySelectorAll('[data-form]').forEach(box=>{
   });
 });
 
+/* ===== odběr novinek (Web3Forms: přijde e-mailem jako poptávka) ===== */
+document.querySelectorAll('[data-news]').forEach(box=>{
+  box.innerHTML=`<form class="news" novalidate>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <fieldset class="full"><legend>Jsem</legend><div class="seg">${['Brankář','Rodič','Trenér nebo klub'].map((t,i)=>`<label><input type="radio" name="kdo" value="${t}"${i===0?' checked':''}>${t}</label>`).join('')}</div></fieldset>
+    <label class="full">E-mail<input name="mail" type="email" autocomplete="email" required maxlength="120"></label>
+    <p class="full small">Odesláním souhlasíš se zasíláním novinek od BTP. Odhlásit se můžeš kdykoli odpovědí na kterýkoli e-mail.</p>
+    <div class="full err" role="alert"></div>
+    <div class="full"><button class="btn p" type="submit">Chci novinky</button></div>
+  </form>`;
+  const f=box.querySelector('form'),err=f.querySelector('.err'),btn=f.querySelector('[type=submit]');
+  f.addEventListener('input',()=>err.textContent='');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(btn.disabled)return;
+    const mail=f.elements.mail.value.trim(),kdo=f.elements.kdo.value;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err.textContent='Zkontroluj e-mail.';f.elements.mail.focus();return}
+    btn.disabled=true;btn.textContent='Odesílám…';
+    try{
+      const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3_KEY,botcheck:f.elements.botcheck.checked,subject:`Nový odběr novinek (${kdo})`,from_name:'Web BTP',email:mail,replyto:mail,zprava:`Odběr novinek\nKdo: ${kdo}\nE-mail: ${mail}\nOdkud přišel: ${SRC}`})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||!j.success)throw 0;
+      track('sign_up','CompleteRegistration');
+      box.innerHTML=`<div class="thanks" tabindex="-1"><h3>Díky, máš to.</h3><p>Novinky pošleme na <b>${esc(mail)}</b>.</p></div>`;
+      box.firstElementChild.focus();
+    }catch{
+      err.innerHTML='Odeslání se nepovedlo. Zkus to prosím znovu, nebo nám napiš na <a href="mailto:'+BTP.email+'">'+BTP.email+'</a>.';
+      btn.disabled=false;btn.textContent='Chci novinky';
+    }
+  });
+});
+
+/* ===== měření (Google Analytics, Meta Pixel): načte se jen s vyplněným ID a se souhlasem ===== */
+if(BTP.gaId||BTP.metaPixelId){
+  const load=()=>{
+    if(BTP.gaId){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+BTP.gaId;document.head.append(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',BTP.gaId)}
+    if(BTP.metaPixelId){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',BTP.metaPixelId);fbq('track','PageView')}
+  };
+  let c=null;try{c=localStorage.getItem('cookies')}catch{}
+  if(c==='ano')load();
+  else if(c!=='ne'){
+    document.body.insertAdjacentHTML('beforeend','<div class="consent" role="dialog" aria-label="Souhlas s cookies"><p>Používáme cookies k měření návštěvnosti a vyhodnocení reklamy. Souhlasíš?</p><div class="btns"><button class="btn p" type="button" data-c="ano">Souhlasím</button><button class="btn" type="button" data-c="ne">Jen nezbytné</button></div></div>');
+    const cb=document.body.lastElementChild;
+    cb.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;try{localStorage.setItem('cookies',b.dataset.c)}catch{}cb.remove();if(b.dataset.c==='ano')load()});
+  }
+}
+
 /* staré odkazy na #kempy a #objednavka */
 if(PAGE==='home'&&/^#(kempy|objednavka|balicky)$/.test(location.hash))location.replace({'#kempy':'kempy.html','#objednavka':'kontakt.html','#balicky':'programy.html'}[location.hash]);
 
 /* ===== angličtina: ?lang=en nebo tlačítko EN v menu. Text, který tu chybí, zůstane česky. ===== */
 // shortcut: překlad se páruje podle přesného českého textu; když změníš český text, uprav i klíč tady
 const EN={
+'Between The Pipes | Příprava hokejových brankářů v Plzni':'Between The Pipes | Ice hockey goaltender training in Pilsen',
+'Individuální příprava hokejových brankářů v Plzni: trénink na ledě, silově-kondiční příprava, výživa, videoanalýza a brankářské kempy v jednom týmu. Pro mládež, juniory i dospělé.':'Individual training for ice hockey goaltenders in Pilsen: on-ice training, strength and conditioning, nutrition, video analysis and goalie camps from one team. For youth, juniors and adults.',
+'Pro mládežnické, juniorské i dospělé brankáře. Trénujeme v Plzni.':'For youth, junior and adult goaltenders. We train in Pilsen.',
+'Kde trénujeme':'Where we train','Plzeň a Strakonice':'Pilsen and Strakonice','Plzeň':'Pilsen','Plzeň nebo Strakonice':'Pilsen or Strakonice',
+'Jsi z jiného města?':'From another town?',', odkud jsi, a domluvíme, co dává smysl.':' where you are from and we will work out what makes sense.',
+'Trénujeme v Plzni, kondiční přípravu i ve Strakonicích.':'We train in Pilsen, with conditioning also in Strakonice.',
+'Novinky':'News','Buď u toho jako první':'Be the first to know',
+'Nech nám e-mail. Dáme ti vědět o nových termínech kempů a o spuštění aplikace BTP a občas pošleme brankářský tip.':'Leave us your e-mail. We will tell you about new camp dates and the BTP app launch, and send the occasional goalie tip.',
+'Tipy a novinky najdeš i na':'You will also find tips and news on','Instagramu @btp.goaltenderservices':'Instagram @btp.goaltenderservices',
+'Jsem':'I am','Rodič':'Parent','Trenér nebo klub':'Coach or club','Chci novinky':'Sign me up','Díky, máš to.':'Thanks, you are on the list.','Novinky pošleme na':'We will send news to',
+'Odesláním souhlasíš se zasíláním novinek od BTP. Odhlásit se můžeš kdykoli odpovědí na kterýkoli e-mail.':'By signing up you agree to receive news from BTP. You can unsubscribe at any time by replying to any e-mail.',
+'Kde trénujete?':'Where do you train?','Trénink na ledě je v Plzni, silově-kondiční příprava v Plzni nebo ve Strakonicích. Jsi z jiného města? Napiš nám a domluvíme, co dává smysl.':'On-ice training is in Pilsen, strength and conditioning in Pilsen or Strakonice. From another town? Write to us and we will work out what makes sense.',
+'Kde trénujeme:':'Where we train:','led v Plzni, kondice v Plzni nebo ve Strakonicích.':'ice in Pilsen, conditioning in Pilsen or Strakonice.',
+'Souhlas s cookies':'Cookie consent','Používáme cookies k měření návštěvnosti a vyhodnocení reklamy. Souhlasíš?':'We use cookies to measure traffic and evaluate ads. Do you agree?','Souhlasím':'I agree','Jen nezbytné':'Necessary only',
 'Jak to funguje':'How it works','Programy':'Programs','Náš tým':'Our team','Kempy':'Camps','Pro rodiče':'For parents','Kontakt':'Contact',
 'Začít spolupráci':'Get started','Hlavní menu':'Main menu','Otevřít menu':'Open menu','Zavřít menu':'Close menu','Přihlásit do aplikace':'Log in to the app',
 'Logo Between The Pipes':'Between The Pipes logo','Domluvit nezávaznou konzultaci':'Book a free consultation',
