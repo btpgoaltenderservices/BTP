@@ -40,7 +40,7 @@ const BTP={
   // program (nepovinné): [['čas','co se děje'],…] – zobrazí se po rozkliknutí termínu; info (nepovinné): další text k termínu
   // {datum:'17. 1. 2027',typ:'Jednodenní',misto:'Praha',vek:'U11–U15',cena:1200,kapacita:8,stav:'otevřeno'|'poslední místa'|'obsazeno'}
   kempy:[
-    {datum:'29. 12. 2026',typ:'Jednodenní',misto:'Ice Arena Plzeň',vek:'U9–U14',cena:1300,kapacita:9,stav:'otevřeno',
+    {datum:'29. 12. 2026',typ:'Jednodenní',misto:'Ice Arena Plzeň',vek:'U9–U14',cena:1500,kapacita:9,stav:'otevřeno',
      program:[['11:00','Sraz'],['11:30','Off-ice trénink'],['13:00','Led'],['14:15','Protažení'],['14:45','Videoanalýza'],['15:00','Ukončení kempu']]}
   ],
 
