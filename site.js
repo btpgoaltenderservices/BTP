@@ -236,13 +236,25 @@ if(BTP.gaId||BTP.metaPixelId){
 /* staré odkazy na #kempy a #objednavka */
 if(PAGE==='home'&&/^#(kempy|objednavka|balicky)$/.test(location.hash))location.replace({'#kempy':'kempy.html','#objednavka':'kontakt.html','#balicky':'programy.html'}[location.hash]);
 
+/* ===== nejbližší akce: vyskočí jednou za návštěvu (ne na Kempech a v Kontaktu), bere se z BTP.kempy ===== */
+{
+  const dt=s=>{const[d,m,y]=s.split('.').map(x=>parseInt(x,10));return new Date(y,m-1,d)},dnes=new Date();dnes.setHours(0,0,0,0);
+  const k=BTP.kempy.filter(k=>k.stav!=='obsazeno'&&dt(k.datum)>=dnes).sort((a,b)=>dt(a.datum)-dt(b.datum))[0];
+  let byl=null;try{byl=sessionStorage.getItem('akce')}catch{}
+  if(k&&!byl&&PAGE!=='kempy'&&PAGE!=='kontakt'&&!document.querySelector('.consent'))setTimeout(()=>{
+    document.body.insertAdjacentHTML('beforeend',`<aside class="akce" aria-label="Nejbližší akce"><button type="button" class="x" aria-label="Zavřít">×</button><span class="eyebrow">Nejbližší akce</span><b>${esc(k.typ)} kemp · ${esc(k.datum)}</b><span class="mut">${esc(k.misto)} · ${esc(k.vek)} · ${kc(k.cena)}</span><a class="btn p" href="kempy.html">Detail a přihláška</a></aside>`);
+    const el=document.body.lastElementChild;el.querySelector('.x').addEventListener('click',()=>el.remove());
+    try{sessionStorage.setItem('akce','1')}catch{}
+  },1500);
+}
+
 /* ===== angličtina: ?lang=en nebo tlačítko EN v menu. Text, který tu chybí, zůstane česky. ===== */
 // shortcut: překlad se páruje podle přesného českého textu; když změníš český text, uprav i klíč tady
 const EN={
 'Between The Pipes | Příprava hokejových brankářů v Plzni':'Between The Pipes | Ice hockey goaltender training in Pilsen',
 'Individuální příprava hokejových brankářů v Plzni: trénink na ledě, silově-kondiční příprava, výživa, videoanalýza a brankářské kempy v jednom týmu. Pro mládež, juniory i dospělé.':'Individual training for ice hockey goaltenders in Pilsen: on-ice training, strength and conditioning, nutrition, video analysis and goalie camps from one team. For youth, juniors and adults.',
 'Pro mládežnické, juniorské i dospělé brankáře. Trénujeme v Plzni.':'For youth, junior and adult goaltenders. We train in Pilsen.',
-'Kde trénujeme':'Where we train','Program kempu':'Camp schedule','Sraz':'Meet-up','Led':'Ice','Protažení':'Stretching','Ukončení kempu':'End of camp','Plzeň a Strakonice':'Pilsen and Strakonice','Plzeň':'Pilsen','Plzeň nebo Strakonice':'Pilsen or Strakonice',
+'Kde trénujeme':'Where we train','Nejbližší akce':'Upcoming event','Zavřít':'Close','Detail a přihláška':'Details and sign-up','Program kempu':'Camp schedule','Sraz':'Meet-up','Led':'Ice','Protažení':'Stretching','Ukončení kempu':'End of camp','Plzeň a Strakonice':'Pilsen and Strakonice','Plzeň':'Pilsen','Plzeň nebo Strakonice':'Pilsen or Strakonice',
 'Jsi z jiného města?':'From another town?',', odkud jsi, a domluvíme, co dává smysl.':' where you are from and we will work out what makes sense.',
 'Trénujeme v Plzni, kondiční přípravu i ve Strakonicích.':'We train in Pilsen, with conditioning also in Strakonice.',
 'Novinky':'News','Buď u toho jako první':'Be the first to know',
