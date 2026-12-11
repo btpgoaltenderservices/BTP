@@ -37,8 +37,12 @@ const BTP={
   ],
 
   // Termíny kempů. Prázdné = zobrazí se registrace zájmu.
+  // program (nepovinné): [['čas','co se děje'],…] – zobrazí se na stránce Kempy místo ukázkového dne
   // {datum:'17. 1. 2027',typ:'Jednodenní',misto:'Praha',vek:'U11–U15',cena:1200,kapacita:8,stav:'otevřeno'|'poslední místa'|'obsazeno'}
-  kempy:[],
+  kempy:[
+    {datum:'29. 12. 2026',typ:'Jednodenní',misto:'Ice Arena Plzeň',vek:'U9–U14',cena:1300,kapacita:9,stav:'otevřeno',
+     program:[['11:00','Sraz'],['11:30','Off-ice trénink'],['13:00','Led'],['14:15','Protažení'],['14:45','Videoanalýza'],['15:00','Ukončení kempu']]}
+  ],
 
   // Reference: zobrazí se, jen když nějaké jsou. {text:'…',autor:'Jméno, rodič brankáře U13'}
   reference:[],
@@ -123,6 +127,10 @@ document.querySelectorAll('[data-camps]').forEach(el=>{
     <a class="btn${full?'':' p'}" href="kontakt.html?p=Kemp&termin=${encodeURIComponent(k.datum+' '+k.misto)}">${full?'Zapsat jako náhradník':'Přihlásit se'}</a></div>`}).join('')}</div>`
   :`<div class="empty"><b>Nové termíny připravujeme</b><p>Nech nám kontakt a ozveme se ti, jakmile termíny vypíšeme. Registrace zájmu je nezávazná.</p><a class="btn p" href="kontakt.html?p=Kemp">Chci vědět o nových termínech</a></div>`;
 });
+
+// skutečný program nejbližšího kempu místo ukázkového dne
+{const k=BTP.kempy.find(k=>k.program&&k.program.length),box=document.getElementById('program');
+if(k&&box)box.innerHTML=`<h2>Program kempu</h2><p class="lead">${esc(k.datum)} · ${esc(k.misto)} · ${esc(k.vek)}</p><ol class="day">${k.program.map(([t,co])=>`<li><time>${esc(t)}</time><b>${esc(co)}</b></li>`).join('')}</ol>`}
 
 /* ===== formulář (Web3Forms) ===== */
 const FORM_URL='https://api.web3forms.com/submit';
@@ -234,7 +242,7 @@ const EN={
 'Between The Pipes | Příprava hokejových brankářů v Plzni':'Between The Pipes | Ice hockey goaltender training in Pilsen',
 'Individuální příprava hokejových brankářů v Plzni: trénink na ledě, silově-kondiční příprava, výživa, videoanalýza a brankářské kempy v jednom týmu. Pro mládež, juniory i dospělé.':'Individual training for ice hockey goaltenders in Pilsen: on-ice training, strength and conditioning, nutrition, video analysis and goalie camps from one team. For youth, juniors and adults.',
 'Pro mládežnické, juniorské i dospělé brankáře. Trénujeme v Plzni.':'For youth, junior and adult goaltenders. We train in Pilsen.',
-'Kde trénujeme':'Where we train','Plzeň a Strakonice':'Pilsen and Strakonice','Plzeň':'Pilsen','Plzeň nebo Strakonice':'Pilsen or Strakonice',
+'Kde trénujeme':'Where we train','Program kempu':'Camp schedule','Sraz':'Meet-up','Led':'Ice','Protažení':'Stretching','Ukončení kempu':'End of camp','Plzeň a Strakonice':'Pilsen and Strakonice','Plzeň':'Pilsen','Plzeň nebo Strakonice':'Pilsen or Strakonice',
 'Jsi z jiného města?':'From another town?',', odkud jsi, a domluvíme, co dává smysl.':' where you are from and we will work out what makes sense.',
 'Trénujeme v Plzni, kondiční přípravu i ve Strakonicích.':'We train in Pilsen, with conditioning also in Strakonice.',
 'Novinky':'News','Buď u toho jako první':'Be the first to know',
@@ -401,7 +409,7 @@ const EN={
 'Domluv si nezávaznou konzultaci s týmem Between The Pipes. Poptávka programu, kempu nebo jednotlivé služby pro hokejové brankáře.':'Book a free consultation with the Between The Pipes team. Enquire about a program, camp or individual service for ice hockey goaltenders.'
 };
 // části textů s cenou a datem (karty a výběr programu ve formuláři)
-const EN_RE=[[/ \/ měsíc/g,' / month'],[/^\/ měsíc$/,'/ month'],[/Kč/g,'CZK'],[/\(od dubna 2027\)/,'(from April 2027)'],[/spouštíme od dubna 2027/,'launching April 2027'],[/Off-season duben–srpen/,'Off-season April–August'],[/Sezóna září–březen/,'Season September–March'],[/^Vybrat (BTP .+)$/,'Choose $1'],[/^E-mail (\S+@\S+)$/,'E-mail $1']];
+const EN_RE=[[/ \/ měsíc/g,' / month'],[/^\/ měsíc$/,'/ month'],[/Kč/g,'CZK'],[/\(od dubna 2027\)/,'(from April 2027)'],[/spouštíme od dubna 2027/,'launching April 2027'],[/Off-season duben–srpen/,'Off-season April–August'],[/Sezóna září–březen/,'Season September–March'],[/^Vybrat (BTP .+)$/,'Choose $1'],[/^E-mail (\S+@\S+)$/,'E-mail $1'],[/^Jednodenní kemp · /,'One-day camp · '],[/^Vícedenní kemp · /,'Multi-day camp · '],[/kapacita (\d+) brankářů/,'capacity $1 goalies'],[/^otevřeno$/,'open'],[/^poslední místa$/,'last spots'],[/^obsazeno$/,'full']];
 if(LANG==='en'){
   document.documentElement.lang='en';
   const tr=s=>{const k=s.replace(/\s+/g,' ').trim();if(!/\p{L}/u.test(k))return s;let t=EN[k];if(t===undefined){t=k;for(const[r,x]of EN_RE)t=t.replace(r,x);if(t===k)return s}return s.match(/^\s*/)[0]+t+s.match(/\s*$/)[0]};
