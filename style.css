@@ -240,3 +240,12 @@ form.news{margin-top:20px}
 .consent .btns{gap:10px}
 .consent .btn{min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:900px){body.has-bar .consent{bottom:84px}}
+
+/* nejbližší akce (vyskakovací karta vlevo dole) */
+.akce{position:fixed;left:16px;bottom:16px;z-index:20;width:min(340px,calc(100% - 32px));background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:16px 18px;box-shadow:0 8px 28px rgba(0,0,0,.18);display:grid;gap:4px;animation:akce .4s ease-out}
+.akce .eyebrow{margin:0;font-size:12px}
+.akce .btn{margin-top:10px;min-height:42px;font-size:15px}
+.akce .x{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--mut)}
+@keyframes akce{from{transform:translateY(16px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.akce{animation:none}}
+@media(max-width:900px){body.has-bar .akce{bottom:84px}}
