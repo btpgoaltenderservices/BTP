@@ -37,7 +37,7 @@ const BTP={
   ],
 
   // Termíny kempů. Prázdné = zobrazí se registrace zájmu.
-  // program (nepovinné): [['čas','co se děje'],…] – zobrazí se na stránce Kempy místo ukázkového dne
+  // program (nepovinné): [['čas','co se děje'],…] – zobrazí se po rozkliknutí termínu; info (nepovinné): další text k termínu
   // {datum:'17. 1. 2027',typ:'Jednodenní',misto:'Praha',vek:'U11–U15',cena:1200,kapacita:8,stav:'otevřeno'|'poslední místa'|'obsazeno'}
   kempy:[
     {datum:'29. 12. 2026',typ:'Jednodenní',misto:'Ice Arena Plzeň',vek:'U9–U14',cena:1300,kapacita:9,stav:'otevřeno',
@@ -121,16 +121,22 @@ document.querySelectorAll('[data-refs]').forEach(el=>{
 
 /* ===== kempy ===== */
 document.querySelectorAll('[data-camps]').forEach(el=>{
-  el.innerHTML=BTP.kempy.length?`<div class="terms-list">${BTP.kempy.map(k=>{const full=k.stav==='obsazeno';return`<div class="term">
+  // termín se rozklikne: harmonogram, info a přihláška jen na tento kemp
+  el.innerHTML=BTP.kempy.length?`<div class="terms-list">${BTP.kempy.map((k,i)=>{const full=k.stav==='obsazeno';return`<details class="term-d" id="kemp-${i}"><summary class="term">
     <div class="d">${esc(k.datum)}</div>
     <div><b>${esc(k.typ)} kemp · ${esc(k.misto)}</b><br><span class="mut">${esc(k.vek)} · ${kc(k.cena)}${k.kapacita?' · kapacita '+k.kapacita+' brankářů':''}</span><br><span class="st">${esc(k.stav)}</span></div>
-    <a class="btn${full?'':' p'}" href="kontakt.html?p=Kemp&termin=${encodeURIComponent(k.datum+' '+k.misto)}">${full?'Zapsat jako náhradník':'Přihlásit se'}</a></div>`}).join('')}</div>`
+    <span class="btn${full?'':' p'}">${full?'Zapsat jako náhradník':'Přihlásit se'}</span></summary>
+    <div class="term-in"><div>
+      ${k.program&&k.program.length?`<h3>Harmonogram</h3><ol class="day">${k.program.map(([t,co])=>`<li><time>${esc(t)}</time><b>${esc(co)}</b></li>`).join('')}</ol>`:''}
+      ${k.info?`<p>${esc(k.info)}</p>`:''}
+      <p class="mut">Co si vzít s sebou najdeš <a href="#sebou">níže na stránce</a>.</p>
+    </div><div><h3>${full?'Zápis náhradníka':'Přihláška na kemp'}</h3><div data-form="Kemp" data-termin="${esc(k.datum+' '+k.misto)}"></div></div></div>
+  </details>`}).join('')}</div>`
   :`<div class="empty"><b>Nové termíny připravujeme</b><p>Nech nám kontakt a ozveme se ti, jakmile termíny vypíšeme. Registrace zájmu je nezávazná.</p><a class="btn p" href="kontakt.html?p=Kemp">Chci vědět o nových termínech</a></div>`;
 });
 
-// skutečný program nejbližšího kempu místo ukázkového dne
-{const k=BTP.kempy.find(k=>k.program&&k.program.length),box=document.getElementById('program');
-if(k&&box)box.innerHTML=`<h2>Program kempu</h2><p class="lead">${esc(k.datum)} · ${esc(k.misto)} · ${esc(k.vek)}</p><ol class="day">${k.program.map(([t,co])=>`<li><time>${esc(t)}</time><b>${esc(co)}</b></li>`).join('')}</ol>`}
+// odkaz kempy.html#kemp-0 rovnou rozklikne termín
+{const h=location.hash&&document.getElementById(location.hash.slice(1));if(h&&h.tagName==='DETAILS')h.open=true}
 
 /* ===== formulář (Web3Forms) ===== */
 const FORM_URL='https://api.web3forms.com/submit';
@@ -141,7 +147,7 @@ const KAT=['U11 a mladší','U12–U15','U16–U18','U19 a dospělí'],ADULT='U1
 const PROG=[['Nevím – chci poradit','Nevím – chci poradit'],...AKT.map(p=>['BTP '+p.id,'BTP '+p.id+' · '+kc(p.cena)+' / měsíc'+(BTP.programyOd?' (od '+BTP.programyOd+')':'')]),['Individuální program','Individuální program na míru'],...BTP.sluzby.map(s=>[s,s])];
 
 document.querySelectorAll('[data-form]').forEach(box=>{
-  const q=new URLSearchParams(location.search),termin=q.get('termin')||'';
+  const q=new URLSearchParams(location.search),termin=box.dataset.termin||q.get('termin')||'';
   box.innerHTML=`<form novalidate>
     <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <fieldset class="full"><legend>Kdo poptává</legend><div class="seg">${['Brankář','Rodič nebo zákonný zástupce','Klub'].map((t,i)=>`<label><input type="radio" name="typ" value="${t}"${i===1?' checked':''}>${t}</label>`).join('')}</div></fieldset>
@@ -149,7 +155,7 @@ document.querySelectorAll('[data-form]').forEach(box=>{
     <label>Věková kategorie brankáře<select name="kat" required><option value="">Vyber</option>${KAT.map(k=>`<option>${k}</option>`).join('')}</select></label>
     <label>E-mail<input name="mail" type="email" autocomplete="email" required maxlength="120"></label>
     <label>Telefon<span class="tel"><select name="telp" aria-label="Předvolba"><option>+420</option><option>+421</option></select><input name="tel" type="tel" autocomplete="tel-national" required></span></label>
-    <label class="full">O co máš zájem<select name="prog">${PROG.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>
+    ${box.dataset.termin?'<input type="hidden" name="prog" value="Kemp">':`<label class="full">O co máš zájem<select name="prog">${PROG.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>`}
     ${termin?`<input type="hidden" name="termin" value="${esc(termin)}"><p class="full small">Termín kempu: <b>${esc(termin)}</b></p>`:''}
     <label class="full">Co chceš zlepšit <span class="opt">(nepovinné)</span><textarea name="cile" maxlength="600" placeholder="Třeba pohyb v brankovišti, kondice před sezónou nebo výživa."></textarea></label>
     <p class="full small">Zdravotní údaje sem prosím nepiš, probereme je osobně. U brankářů do 18 let posílá poptávku rodič nebo zákonný zástupce. Údaje použijeme jen k tomu, abychom se ozvali.</p>
@@ -158,7 +164,7 @@ document.querySelectorAll('[data-form]').forEach(box=>{
   </form>`;
   const f=box.querySelector('form'),err=f.querySelector('.err'),btn=f.querySelector('[type=submit]'),v=n=>(f.elements[n].value||'').trim();
   const want=q.get('p')||box.dataset.form;
-  if(want){const o=[...f.elements.prog.options].find(o=>o.value===want||o.value==='BTP '+want);if(o)f.elements.prog.value=o.value}
+  if(want&&f.elements.prog.options){const o=[...f.elements.prog.options].find(o=>o.value===want||o.value==='BTP '+want);if(o)f.elements.prog.value=o.value}
   f.addEventListener('input',()=>err.textContent='');
   f.addEventListener('submit',async e=>{
     e.preventDefault();
@@ -242,7 +248,7 @@ if(PAGE==='home'&&/^#(kempy|objednavka|balicky)$/.test(location.hash))location.r
   const k=BTP.kempy.filter(k=>k.stav!=='obsazeno'&&dt(k.datum)>=dnes).sort((a,b)=>dt(a.datum)-dt(b.datum))[0];
   let byl=null;try{byl=sessionStorage.getItem('akce')}catch{}
   if(k&&!byl&&PAGE!=='kempy'&&PAGE!=='kontakt'&&!document.querySelector('.consent'))setTimeout(()=>{
-    document.body.insertAdjacentHTML('beforeend',`<aside class="akce" aria-label="Nejbližší akce"><button type="button" class="x" aria-label="Zavřít">×</button><span class="eyebrow">Nejbližší akce</span><b>${esc(k.typ)} kemp · ${esc(k.datum)}</b><span class="mut">${esc(k.misto)} · ${esc(k.vek)} · ${kc(k.cena)}</span><a class="btn p" href="kempy.html">Detail a přihláška</a></aside>`);
+    document.body.insertAdjacentHTML('beforeend',`<aside class="akce" aria-label="Nejbližší akce"><button type="button" class="x" aria-label="Zavřít">×</button><span class="eyebrow">Nejbližší akce</span><b>${esc(k.typ)} kemp · ${esc(k.datum)}</b><span class="mut">${esc(k.misto)} · ${esc(k.vek)} · ${kc(k.cena)}</span><a class="btn p" href="kempy.html#kemp-${BTP.kempy.indexOf(k)}">Detail a přihláška</a></aside>`);
     const el=document.body.lastElementChild;el.querySelector('.x').addEventListener('click',()=>el.remove());
     try{sessionStorage.setItem('akce','1')}catch{}
   },1500);
@@ -254,7 +260,7 @@ const EN={
 'Between The Pipes | Příprava hokejových brankářů v Plzni':'Between The Pipes | Ice hockey goaltender training in Pilsen',
 'Individuální příprava hokejových brankářů v Plzni: trénink na ledě, silově-kondiční příprava, výživa, videoanalýza a brankářské kempy v jednom týmu. Pro mládež, juniory i dospělé.':'Individual training for ice hockey goaltenders in Pilsen: on-ice training, strength and conditioning, nutrition, video analysis and goalie camps from one team. For youth, juniors and adults.',
 'Pro mládežnické, juniorské i dospělé brankáře. Trénujeme v Plzni.':'For youth, junior and adult goaltenders. We train in Pilsen.',
-'Kde trénujeme':'Where we train','Nejbližší akce':'Upcoming event','Zavřít':'Close','Detail a přihláška':'Details and sign-up','Program kempu':'Camp schedule','Sraz':'Meet-up','Led':'Ice','Protažení':'Stretching','Ukončení kempu':'End of camp','Plzeň a Strakonice':'Pilsen and Strakonice','Plzeň':'Pilsen','Plzeň nebo Strakonice':'Pilsen or Strakonice',
+'Kde trénujeme':'Where we train','Nejbližší akce':'Upcoming event','Harmonogram':'Schedule','Přihláška na kemp':'Camp registration','Zápis náhradníka':'Waiting list sign-up','Co si vzít s sebou najdeš':'You will find what to bring','níže na stránce':'further down the page','Zavřít':'Close','Detail a přihláška':'Details and sign-up','Program kempu':'Camp schedule','Sraz':'Meet-up','Led':'Ice','Protažení':'Stretching','Ukončení kempu':'End of camp','Plzeň a Strakonice':'Pilsen and Strakonice','Plzeň':'Pilsen','Plzeň nebo Strakonice':'Pilsen or Strakonice',
 'Jsi z jiného města?':'From another town?',', odkud jsi, a domluvíme, co dává smysl.':' where you are from and we will work out what makes sense.',
 'Trénujeme v Plzni, kondiční přípravu i ve Strakonicích.':'We train in Pilsen, with conditioning also in Strakonice.',
 'Novinky':'News','Buď u toho jako první':'Be the first to know',
