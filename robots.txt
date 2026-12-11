@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://btpgoaltenderservices.github.io/BTP/sitemap.xml
