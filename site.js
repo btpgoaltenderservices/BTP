@@ -39,6 +39,7 @@ const BTP={
   // Termíny kempů. Prázdné = zobrazí se registrace zájmu.
   // program (nepovinné): [['čas','co se děje'],…] – zobrazí se po rozkliknutí termínu; info (nepovinné): další text k termínu
   // {datum:'17. 1. 2027',typ:'Jednodenní',misto:'Praha',vek:'U11–U15',cena:1200,kapacita:8,stav:'otevřeno'|'poslední místa'|'obsazeno'}
+  // počet přihlášených je v prihlaseni.js (podle data kempu); web z něj dopočítá volná místa i stav (3 a méně = poslední místa, 0 = obsazeno)
   kempy:[
     {datum:'29. 12. 2026',typ:'Jednodenní',misto:'Ice Arena Plzeň',vek:'U9–U14',cena:1500,kapacita:9,stav:'otevřeno',
      program:[['11:00','Sraz'],['11:30','Off-ice trénink'],['13:00','Led'],['14:15','Protažení'],['14:45','Videoanalýza'],['15:00','Ukončení kempu']]}
@@ -120,11 +121,13 @@ document.querySelectorAll('[data-refs]').forEach(el=>{
 });
 
 /* ===== kempy ===== */
+BTP.kempy.forEach(k=>{const n=(window.PRIHLASENI||{})[k.datum];if(k.kapacita&&Number.isInteger(n)){k.volno=Math.min(k.kapacita,Math.max(0,k.kapacita-n));k.stav=k.volno===0?'obsazeno':k.volno<=3?'poslední místa':'otevřeno'}});
+const mista=k=>k.volno!=null?` · volná místa: ${k.volno} z ${k.kapacita}`:k.kapacita?` · kapacita ${k.kapacita} brankářů`:'';
 document.querySelectorAll('[data-camps]').forEach(el=>{
   // termín se rozklikne: harmonogram, info a přihláška jen na tento kemp
   el.innerHTML=BTP.kempy.length?`<div class="terms-list">${BTP.kempy.map((k,i)=>{const full=k.stav==='obsazeno';return`<details class="term-d" id="kemp-${i}"><summary class="term">
     <div class="d">${esc(k.datum)}</div>
-    <div><b>${esc(k.typ)} kemp · ${esc(k.misto)}</b><br><span class="mut">${esc(k.vek)} · ${kc(k.cena)}${k.kapacita?' · kapacita '+k.kapacita+' brankářů':''}</span><br><span class="st">${esc(k.stav)}</span></div>
+    <div><b>${esc(k.typ)} kemp · ${esc(k.misto)}</b><br><span class="mut">${esc(k.vek)} · ${kc(k.cena)}${mista(k)}</span><br><span class="st">${esc(k.stav)}</span></div>
     <span class="btn${full?'':' p'}">${full?'Zapsat jako náhradník':'Přihlásit se'}</span></summary>
     <div class="term-in"><div>
       ${k.program&&k.program.length?`<h3>Harmonogram</h3><ol class="day">${k.program.map(([t,co])=>`<li><time>${esc(t)}</time><b>${esc(co)}</b></li>`).join('')}</ol>`:''}
@@ -248,7 +251,7 @@ if(PAGE==='home'&&/^#(kempy|objednavka|balicky)$/.test(location.hash))location.r
   const k=BTP.kempy.filter(k=>k.stav!=='obsazeno'&&dt(k.datum)>=dnes).sort((a,b)=>dt(a.datum)-dt(b.datum))[0];
   let byl=null;try{byl=sessionStorage.getItem('akce')}catch{}
   if(k&&!byl&&PAGE!=='kempy'&&PAGE!=='kontakt'&&!document.querySelector('.consent'))setTimeout(()=>{
-    document.body.insertAdjacentHTML('beforeend',`<aside class="akce" aria-label="Nejbližší akce"><button type="button" class="x" aria-label="Zavřít">×</button><span class="eyebrow">Nejbližší akce</span><b>${esc(k.typ)} kemp · ${esc(k.datum)}</b><span class="mut">${esc(k.misto)} · ${esc(k.vek)} · ${kc(k.cena)}</span><a class="btn p" href="kempy.html#kemp-${BTP.kempy.indexOf(k)}">Detail a přihláška</a></aside>`);
+    document.body.insertAdjacentHTML('beforeend',`<aside class="akce" aria-label="Nejbližší akce"><button type="button" class="x" aria-label="Zavřít">×</button><span class="eyebrow">Nejbližší akce</span><b>${esc(k.typ)} kemp · ${esc(k.datum)}</b><span class="mut">${esc(k.misto)} · ${esc(k.vek)} · ${kc(k.cena)}${mista(k)}</span><a class="btn p" href="kempy.html#kemp-${BTP.kempy.indexOf(k)}">Detail a přihláška</a></aside>`);
     const el=document.body.lastElementChild;el.querySelector('.x').addEventListener('click',()=>el.remove());
     try{sessionStorage.setItem('akce','1')}catch{}
   },1500);
@@ -427,7 +430,7 @@ const EN={
 'Domluv si nezávaznou konzultaci s týmem Between The Pipes. Poptávka programu, kempu nebo jednotlivé služby pro hokejové brankáře.':'Book a free consultation with the Between The Pipes team. Enquire about a program, camp or individual service for ice hockey goaltenders.'
 };
 // části textů s cenou a datem (karty a výběr programu ve formuláři)
-const EN_RE=[[/ \/ měsíc/g,' / month'],[/^\/ měsíc$/,'/ month'],[/Kč/g,'CZK'],[/\(od dubna 2027\)/,'(from April 2027)'],[/spouštíme od dubna 2027/,'launching April 2027'],[/Off-season duben–srpen/,'Off-season April–August'],[/Sezóna září–březen/,'Season September–March'],[/^Vybrat (BTP .+)$/,'Choose $1'],[/^E-mail (\S+@\S+)$/,'E-mail $1'],[/^Jednodenní kemp · /,'One-day camp · '],[/^Vícedenní kemp · /,'Multi-day camp · '],[/kapacita (\d+) brankářů/,'capacity $1 goalies'],[/^otevřeno$/,'open'],[/^poslední místa$/,'last spots'],[/^obsazeno$/,'full']];
+const EN_RE=[[/ \/ měsíc/g,' / month'],[/^\/ měsíc$/,'/ month'],[/Kč/g,'CZK'],[/\(od dubna 2027\)/,'(from April 2027)'],[/spouštíme od dubna 2027/,'launching April 2027'],[/Off-season duben–srpen/,'Off-season April–August'],[/Sezóna září–březen/,'Season September–March'],[/^Vybrat (BTP .+)$/,'Choose $1'],[/^E-mail (\S+@\S+)$/,'E-mail $1'],[/^Jednodenní kemp · /,'One-day camp · '],[/^Vícedenní kemp · /,'Multi-day camp · '],[/volná místa: (\d+) z (\d+)/,'$1 of $2 spots left'],[/kapacita (\d+) brankářů/,'capacity $1 goalies'],[/^otevřeno$/,'open'],[/^poslední místa$/,'last spots'],[/^obsazeno$/,'full']];
 if(LANG==='en'){
   document.documentElement.lang='en';
   const tr=s=>{const k=s.replace(/\s+/g,' ').trim();if(!/\p{L}/u.test(k))return s;let t=EN[k];if(t===undefined){t=k;for(const[r,x]of EN_RE)t=t.replace(r,x);if(t===k)return s}return s.match(/^\s*/)[0]+t+s.match(/\s*$/)[0]};
