@@ -150,7 +150,7 @@ document.querySelectorAll('[data-form]').forEach(box=>{
   const q=new URLSearchParams(location.search),termin=box.dataset.termin||q.get('termin')||'';
   box.innerHTML=`<form novalidate>
     <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <fieldset class="full"><legend>Kdo poptává</legend><div class="seg">${['Brankář','Rodič nebo zákonný zástupce','Klub'].map((t,i)=>`<label><input type="radio" name="typ" value="${t}"${i===1?' checked':''}>${t}</label>`).join('')}</div></fieldset>
+    <fieldset class="full"><legend>Kdo poptává</legend><div class="seg">${['Brankář','Rodič nebo zákonný zástupce',...(box.dataset.termin?[]:['Klub'])].map((t,i)=>`<label><input type="radio" name="typ" value="${t}"${i===1?' checked':''}>${t}</label>`).join('')}</div></fieldset>
     <label>Jméno a příjmení<input name="jmeno" autocomplete="name" required maxlength="80"></label>
     <label>Věková kategorie brankáře<select name="kat" required><option value="">Vyber</option>${KAT.map(k=>`<option>${k}</option>`).join('')}</select></label>
     <label>E-mail<input name="mail" type="email" autocomplete="email" required maxlength="120"></label>
