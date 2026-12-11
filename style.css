@@ -249,3 +249,14 @@ form.news{margin-top:20px}
 @keyframes akce{from{transform:translateY(16px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.akce{animation:none}}
 @media(max-width:900px){body.has-bar .akce{bottom:84px}}
+
+/* rozkliknutelný termín kempu */
+summary.term{list-style:none;cursor:pointer;font-weight:400;font-size:inherit}
+.term-d>summary.term::after{content:none}
+summary.term::-webkit-details-marker{display:none}
+.term-d[open]>.term{border-radius:14px 14px 0 0;border-bottom-color:transparent}
+.term-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 40px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:4px 24px 24px}
+.term-in h3{margin:0 0 4px}
+.term-in .day{grid-template-columns:minmax(0,1fr);margin-top:8px}
+.term-in form{border:0;padding:0;margin-top:12px}
+@media(max-width:900px){.term-in{grid-template-columns:minmax(0,1fr);padding:4px 18px 20px}}
