@@ -42,7 +42,7 @@ const BTP={
   // počet přihlášených je v prihlaseni.js (podle data kempu); web z něj dopočítá volná místa i stav (3 a méně = poslední místa, 0 = obsazeno)
   kempy:[
     {datum:'29. 12. 2026',typ:'Jednodenní',misto:'Ice Arena Plzeň',vek:'U9–U14',cena:1500,kapacita:9,stav:'otevřeno',
-     program:[['11:00','Sraz'],['11:30','Off-ice trénink'],['13:00','Led'],['14:15','Protažení'],['14:45','Videoanalýza'],['15:00','Ukončení kempu']]}
+     program:[['6:30','Sraz'],['6:45–7:45','Led'],['8:15–9:15','Off-ice trénink'],['9:30','Videoanalýza'],['9:45','Protažení'],['10:00','Konec kempu']]}
   ],
 
   // Reference: zobrazí se, jen když nějaké jsou. {text:'…',autor:'Jméno, rodič brankáře U13'}
@@ -263,7 +263,7 @@ const EN={
 'Between The Pipes | Příprava hokejových brankářů v Plzni':'Between The Pipes | Ice hockey goaltender training in Pilsen',
 'Individuální příprava hokejových brankářů v Plzni: trénink na ledě, silově-kondiční příprava, výživa, videoanalýza a brankářské kempy v jednom týmu. Pro mládež, juniory i dospělé.':'Individual training for ice hockey goaltenders in Pilsen: on-ice training, strength and conditioning, nutrition, video analysis and goalie camps from one team. For youth, juniors and adults.',
 'Pro mládežnické, juniorské i dospělé brankáře. Trénujeme v Plzni.':'For youth, junior and adult goaltenders. We train in Pilsen.',
-'Kde trénujeme':'Where we train','Nejbližší akce':'Upcoming event','Harmonogram':'Schedule','Přihláška na kemp':'Camp registration','Zápis náhradníka':'Waiting list sign-up','Co si vzít s sebou najdeš':'You will find what to bring','níže na stránce':'further down the page','Zavřít':'Close','Detail a přihláška':'Details and sign-up','Program kempu':'Camp schedule','Sraz':'Meet-up','Led':'Ice','Protažení':'Stretching','Ukončení kempu':'End of camp','Plzeň a Strakonice':'Pilsen and Strakonice','Plzeň':'Pilsen','Plzeň nebo Strakonice':'Pilsen or Strakonice',
+'Kde trénujeme':'Where we train','Nejbližší akce':'Upcoming event','Harmonogram':'Schedule','Přihláška na kemp':'Camp registration','Zápis náhradníka':'Waiting list sign-up','Co si vzít s sebou najdeš':'You will find what to bring','níže na stránce':'further down the page','Zavřít':'Close','Detail a přihláška':'Details and sign-up','Program kempu':'Camp schedule','Sraz':'Meet-up','Led':'Ice','Protažení':'Stretching','Konec kempu':'End of camp','Plzeň a Strakonice':'Pilsen and Strakonice','Plzeň':'Pilsen','Plzeň nebo Strakonice':'Pilsen or Strakonice',
 'Jsi z jiného města?':'From another town?',', odkud jsi, a domluvíme, co dává smysl.':' where you are from and we will work out what makes sense.',
 'Trénujeme v Plzni, kondiční přípravu i ve Strakonicích.':'We train in Pilsen, with conditioning also in Strakonice.',
 'Novinky':'News','Buď u toho jako první':'Be the first to know',
