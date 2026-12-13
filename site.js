@@ -48,6 +48,16 @@ const BTP={
   // Reference: zobrazí se, jen když nějaké jsou. {text:'…',autor:'Jméno, rodič brankáře U13'}
   reference:[],
 
+  // Služby s cenou (stránka sluzby.html). cca:true = orientační cena; ceny:[[Kč,'za co']]
+  sluzbyInfo:[
+    {id:'led',nazev:'Trénink na ledě',popis:'Technika zákroků, pohyb v brankovišti, čtení hry a řešení herních situací.',misto:'Ice Arena Košutka, Plzeň',cca:true,ceny:[[900,'trénink']]},
+    {id:'kondice',nazev:'Silově-kondiční příprava',popis:'Síla, výbušnost, rychlost a pohybové schopnosti specifické pro brankáře.',misto:'Strakonice',ceny:[[500,'trénink']]},
+    {id:'kompenzace',nazev:'Kompenzační cvičení a regenerace',popis:'Péče o kyčle, třísla a záda a regenerace po zátěži.',misto:'Strakonice',ceny:[[500,'trénink']]},
+    {id:'vyziva',nazev:'Sportovní výživa',popis:'Individuální doporučení pro tréninkové a zápasové dny i regeneraci.',misto:'Online',cca:true,ceny:[[600,'online konzultace'],[5000,'jídelníček']]},
+    {id:'video',nazev:'Videoanalýza',popis:'Kompletní videorozbor zápasu: statistiky, analýza střel a jejich umístění.',misto:'',ceny:[[2000,'zápas']]},
+    {id:'vr',nazev:'VR trénink',popis:'Trénink ve virtuální realitě.',misto:'Plzeň nebo Strakonice, po domluvě',ceny:[[500,'hodina'],[300,'30 minut']]},
+    {id:'poradenstvi',nazev:'Poradenství',popis:'',misto:'',ceny:[]}
+  ],
   sluzby:['Trénink na ledě','Silově-kondiční příprava','Kompenzační cvičení a regenerace','Sportovní výživa','Videoanalýza','Kemp','VR trénink','Poradenství']
 };
 
@@ -64,7 +74,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 // jazyk: ?lang=en nebo ?lang=cs, web si volbu zapamatuje
 const LANG=(()=>{let q=new URLSearchParams(location.search).get('lang');if(q!=='en'&&q!=='cs')q=null;try{if(q)localStorage.setItem('lang',q);return q||localStorage.getItem('lang')||'cs'}catch{return q||'cs'}})();
 const LHREF=(()=>{const u=new URL(location.href);u.searchParams.set('lang',LANG==='en'?'cs':'en');return u.search+u.hash})();
-const NAV=[['index.html#jak','Jak to funguje','jak'],['programy.html','Programy','programy'],['tym.html','Náš tým','tym'],['kempy.html','Kempy','kempy'],['rodice.html','Pro rodiče','rodice'],['kontakt.html','Kontakt','kontakt']];
+const NAV=[['index.html#jak','Jak to funguje','jak'],['programy.html','Programy','programy'],['sluzby.html','Služby','sluzby'],['tym.html','Náš tým','tym'],['kempy.html','Kempy','kempy'],['rodice.html','Pro rodiče','rodice'],['kontakt.html','Kontakt','kontakt']];
 document.getElementById('nav').innerHTML=`<div class="wrap">
   <a class="logo" href="index.html"><img src="logo.png" alt="" width="44" height="44">Between The Pipes</a>
   <nav class="links" id="links" aria-label="Hlavní menu">${NAV.map(([h,t,k])=>`<a href="${h}"${k===PAGE?' aria-current="page"':''}>${t}</a>`).join('')}${BTP.appUrl?`<a class="app" href="${BTP.appUrl}">Přihlásit do aplikace</a>`:''}</nav>
@@ -102,6 +112,14 @@ const NOW=new Date(),M=NOW.getMonth()+1,LETO=(M>=4&&M<=8)||NOW<new Date(2027,8,1
 const AKT=LETO?BTP.offseason:BTP.programy;
 document.querySelectorAll('[data-plans]').forEach(el=>el.innerHTML=AKT.map(planCard).join(''));
 document.querySelectorAll('[data-plans-from]').forEach(el=>el.textContent=(LETO?'Off-season duben–srpen':'Sezóna září–březen')+(BTP.programyOd?' · spouštíme od '+BTP.programyOd:''));
+
+/* ===== služby ===== */
+document.querySelectorAll('[data-sluzby]').forEach(el=>el.innerHTML=BTP.sluzbyInfo.map(x=>`<article class="plan" id="${x.id}">
+  <h3>${esc(x.nazev)}</h3>${x.popis?`<p class="for">${esc(x.popis)}</p>`:''}
+  ${x.misto?`<p class="terms">Kde: <b>${esc(x.misto)}</b></p>`:''}
+  ${x.ceny.length?x.ceny.map(([c,za])=>`<div class="price">${x.cca?(LANG==='en'?'approx. ':'cca '):''}${kc(c)} <small>/ ${esc(za)}</small></div>`).join(''):'<div class="price"><small>Cena po domluvě</small></div>'}
+  <a class="btn p" href="kontakt.html?p=${encodeURIComponent(x.nazev)}">Objednat</a>
+</article>`).join(''));
 
 /* ===== tým ===== */
 const sil='<svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="38" r="22" fill="#3a3528"/><path d="M8 110 C10 78 30 66 50 66 C70 66 90 78 92 110Z" fill="#3a3528"/></svg>';
@@ -286,7 +304,7 @@ const EN={
 'Nabízíme už teď':'Available now','Služby, které si můžeš objednat hned':'Services you can book right now',
 'Každou oblast můžeš využít samostatně. Programy s celým týmem spouštíme v dubnu 2027.':'You can book each area on its own. Programs with the whole team launch in April 2027.',
 'Trénink na ledě':'On-ice training','Technika zákroků, pohyb v brankovišti, čtení hry a řešení herních situací.':'Save technique, crease movement, reading the game and handling game situations.',
-'Poptat →':'Enquire →','Silově-kondiční příprava':'Strength and conditioning',
+'Poptat →':'Enquire →','Služby':'Services','Kde:':'Where:','Objednat':'Order','Cena po domluvě':'Price on request','Více a ceny →':'Details & prices →','/ trénink':'/ session','/ online konzultace':'/ online consultation','/ jídelníček':'/ meal plan','/ zápas':'/ game','/ hodina':'/ hour','/ 30 minut':'/ 30 minutes','Ice Arena Košutka, Plzeň':'Ice Arena Košutka, Plzeň','Plzeň nebo Strakonice, po domluvě':'Plzeň or Strakonice, by arrangement','Kompletní videorozbor zápasu: statistiky, analýza střel a jejich umístění.':'Full video breakdown of a game: stats, shot analysis and shot placement.','Trénink ve virtuální realitě.':'Training in virtual reality.','Služby a ceny':'Services & prices','Co si můžeš objednat':'What you can book','Každou službu můžeš využít samostatně. Klikni na Objednat a ozveme se ti s termínem.':'Each service can be booked on its own. Click Order and we will get back to you with a date.','Ceny jsou za jednu jednotku uvedenou u ceny. Brankářské kempy najdeš na':'Prices are per the unit shown. Goalie camps are on the','stránce Kempy':'Camps page','Dále nabízíme VR trénink a poradenství.':'We also offer VR training and consulting.','Všechny služby a ceny':'All services and prices','Trénink na ledě · Silově-kondiční příprava · Kompenzační cvičení a regenerace · Sportovní výživa · Videoanalýza · VR trénink · Poradenství':'On-ice training · Strength and conditioning · Corrective exercise and recovery · Sports nutrition · Video analysis · VR training · Consulting','Silově-kondiční příprava':'Strength and conditioning',
 'Síla, výbušnost, rychlost a pohybové schopnosti specifické pro brankáře.':'Strength, explosiveness, speed and goalie-specific movement skills.',
 'Kompenzační cvičení a regenerace':'Corrective exercise and recovery','Péče o kyčle, třísla a záda a regenerace po zátěži.':'Care for hips, groin and back, and recovery after training load.',
 'Sportovní výživa':'Sports nutrition','Individuální doporučení pro tréninkové a zápasové dny i regeneraci.':'Individual advice for training days, game days and recovery.',
