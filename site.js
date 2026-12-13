@@ -93,7 +93,7 @@ if(PAGE!=='kontakt'){
   document.body.insertAdjacentHTML('beforeend','<div class="bar"><a class="btn p" href="kontakt.html">Domluvit nezávaznou konzultaci</a></div>');
 }
 document.getElementById('foot').innerHTML=`<div class="band"><div class="wrap">
-  <div><div class="fl"><img src="logo.png" alt="" width="52" height="52"><h3 style="margin:0">Between The Pipes</h3></div><p>Komplexní příprava hokejových brankářů. Trénink na ledě, kondice, výživa, videoanalýza a kempy v jednom týmu.</p><p>Trénujeme v Plzni, kondiční přípravu i ve Strakonicích.</p>
+  <div><div class="fl"><img src="logo.png" alt="" width="52" height="52"><h3 style="margin:0">Between The Pipes</h3></div><p>Komplexní příprava hokejových brankářů. Trénink na ledě, kondice, výživa, videoanalýza a kempy v jednom týmu.</p><p>Trénink na ledě v Plzni, kondiční příprava ve Strakonicích.</p>
     <div class="soc"><a href="${BTP.instagram}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="mailto:${BTP.email}" aria-label="E-mail ${BTP.email}" title="${BTP.email}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div></div>
 </div><div class="wrap copy">© ${new Date().getFullYear()} Between The Pipes</div></div>`;
 
@@ -283,14 +283,14 @@ const EN={
 'Pro mládežnické, juniorské i dospělé brankáře. Trénujeme v Plzni.':'For youth, junior and adult goaltenders. We train in Pilsen.',
 'Kde trénujeme':'Where we train','Nejbližší akce':'Upcoming event','Harmonogram':'Schedule','Přihláška na kemp':'Camp registration','Zápis náhradníka':'Waiting list sign-up','Co si vzít s sebou najdeš':'You will find what to bring','níže na stránce':'further down the page','Zavřít':'Close','Detail a přihláška':'Details and sign-up','Program kempu':'Camp schedule','Sraz':'Meet-up','Led':'Ice','Protažení':'Stretching','Konec kempu':'End of camp','Plzeň a Strakonice':'Pilsen and Strakonice','Plzeň':'Pilsen','Plzeň nebo Strakonice':'Pilsen or Strakonice',
 'Jsi z jiného města?':'From another town?',', odkud jsi, a domluvíme, co dává smysl.':' where you are from and we will work out what makes sense.',
-'Trénujeme v Plzni, kondiční přípravu i ve Strakonicích.':'We train in Pilsen, with conditioning also in Strakonice.',
+'Trénink na ledě v Plzni, kondiční příprava ve Strakonicích.':'On-ice training in Pilsen, conditioning in Strakonice.',
 'Novinky':'News','Buď u toho jako první':'Be the first to know',
 'Nech nám e-mail. Dáme ti vědět o nových termínech kempů a o spuštění aplikace BTP a občas pošleme brankářský tip.':'Leave us your e-mail. We will tell you about new camp dates and the BTP app launch, and send the occasional goalie tip.',
 'Tipy a novinky najdeš i na':'You will also find tips and news on','Instagramu @btp.goaltenderservices':'Instagram @btp.goaltenderservices',
 'Jsem':'I am','Rodič':'Parent','Trenér nebo klub':'Coach or club','Chci novinky':'Sign me up','Díky, máš to.':'Thanks, you are on the list.','Novinky pošleme na':'We will send news to',
 'Odesláním souhlasíš se zasíláním novinek od BTP. Odhlásit se můžeš kdykoli odpovědí na kterýkoli e-mail.':'By signing up you agree to receive news from BTP. You can unsubscribe at any time by replying to any e-mail.',
-'Kde trénujete?':'Where do you train?','Trénink na ledě je v Plzni, silově-kondiční příprava v Plzni nebo ve Strakonicích. Jsi z jiného města? Napiš nám a domluvíme, co dává smysl.':'On-ice training is in Pilsen, strength and conditioning in Pilsen or Strakonice. From another town? Write to us and we will work out what makes sense.',
-'Kde trénujeme:':'Where we train:','led v Plzni, kondice v Plzni nebo ve Strakonicích.':'ice in Pilsen, conditioning in Pilsen or Strakonice.',
+'Kde trénujete?':'Where do you train?','Trénink na ledě je v Plzni, silově-kondiční příprava ve Strakonicích. Jsi z jiného města? Napiš nám a domluvíme, co dává smysl.':'On-ice training is in Pilsen, strength and conditioning in Strakonice. From another town? Write to us and we will work out what makes sense.',
+'Kde trénujeme:':'Where we train:','led v Plzni, kondice ve Strakonicích.':'ice in Pilsen, conditioning in Strakonice.',
 'Souhlas s cookies':'Cookie consent','Používáme cookies k měření návštěvnosti a vyhodnocení reklamy. Souhlasíš?':'We use cookies to measure traffic and evaluate ads. Do you agree?','Souhlasím':'I agree','Jen nezbytné':'Necessary only',
 'Jak to funguje':'How it works','Programy':'Programs','Náš tým':'Our team','Kempy':'Camps','Pro rodiče':'For parents','Kontakt':'Contact',
 'Začít spolupráci':'Get started','Hlavní menu':'Main menu','Otevřít menu':'Open menu','Zavřít menu':'Close menu','Přihlásit do aplikace':'Log in to the app',
