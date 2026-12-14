@@ -356,3 +356,5 @@ footer .prov b{color:#b3ab9b}
 /* souhlas s fotkami v přihlášce */
 .chk{display:flex;flex-direction:row;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}
 .chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--gold)}
+
+.copy a{color:inherit;text-decoration:underline}
