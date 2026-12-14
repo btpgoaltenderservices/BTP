@@ -187,6 +187,7 @@ document.querySelectorAll('[data-form]').forEach(box=>{
     ${box.dataset.termin?'<input type="hidden" name="prog" value="Kemp">':`<label class="full">O co máš zájem<select name="prog">${PROG.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>`}
     ${termin?`<input type="hidden" name="termin" value="${esc(termin)}"><p class="full small">Termín kempu: <b>${esc(termin)}</b></p>`:''}
     <label class="full">Co chceš zlepšit <span class="opt">(nepovinné)</span><textarea name="cile" maxlength="600" placeholder="Třeba pohyb v brankovišti, kondice před sezónou nebo výživa."></textarea></label>
+    ${termin?`<label class="full chk"><input type="checkbox" name="foto"><span>Souhlasím se zveřejněním fotek a videí brankáře z kempu na Instagramu BTP. Souhlas je dobrovolný a lze ho kdykoli odvolat.</span></label>`:''}
     <p class="full small">Zdravotní údaje sem prosím nepiš, probereme je osobně. U brankářů do 18 let posílá poptávku rodič nebo zákonný zástupce. Údaje použijeme jen k tomu, abychom se ozvali.</p>
     <div class="full err" role="alert"></div>
     <div class="full"><button class="btn p" type="submit">Odeslat nezávaznou poptávku</button></div>
@@ -205,7 +206,7 @@ document.querySelectorAll('[data-form]').forEach(box=>{
       :!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('mail'))?['mail','Zkontroluj e-mail.']
       :!telOk(v('telp'),v('tel'))?['tel','Zkontroluj telefon.']:null;
     if(bad){err.textContent=bad[1];const el=f.elements[bad[0]];(el instanceof RadioNodeList?el[0]:el).focus();return}
-    const text=`Kdo poptává: ${typ}\nJméno: ${v('jmeno')}\nVěková kategorie: ${kat}\nZájem: ${v('prog')}${termin?'\nTermín kempu: '+termin:''}\nE-mail: ${v('mail')}\nTelefon: ${v('telp')} ${v('tel')}\nCíle: ${v('cile')||'–'}\nOdkud přišel: ${SRC}`;
+    const text=`Kdo poptává: ${typ}\nJméno: ${v('jmeno')}\nVěková kategorie: ${kat}\nZájem: ${v('prog')}${termin?'\nTermín kempu: '+termin+'\nSouhlas s fotkami na Instagram: '+(f.elements.foto.checked?'ANO':'NE'):''}\nE-mail: ${v('mail')}\nTelefon: ${v('telp')} ${v('tel')}\nCíle: ${v('cile')||'–'}\nOdkud přišel: ${SRC}`;
     btn.disabled=true;btn.textContent='Odesílám…';
     try{
       const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3_KEY,botcheck:f.elements.botcheck.checked,subject:`Poptávka z webu: ${v('prog')} (${typ})`,from_name:'Web BTP',email:v('mail'),replyto:v('mail'),zprava:text})});
@@ -422,7 +423,7 @@ const EN={
 'Láhev na pití':'Water bottle','Ručník a věci na převlečení':'Towel and a change of clothes','Kartičku pojišťovny':'Health insurance card','U dětí kontakt na rodiče':'For children, a parent\'s contact',
 'Brankářské kempy | Between The Pipes':'Goalie camps | Between The Pipes',
 'Jednodenní i vícedenní kempy pro hokejové brankáře: led, off-ice příprava, videoanalýza a individuální zpětná vazba.':'One-day and multi-day camps for ice hockey goaltenders: ice, off-ice training, video analysis and individual feedback.',
-'Zapsat jako náhradník':'Join the waiting list','Přihlásit se':'Sign up','Termín kempu:':'Camp date:',
+'Zapsat jako náhradník':'Join the waiting list','Přihlásit se':'Sign up','Termín kempu:':'Camp date:','Souhlasím se zveřejněním fotek a videí brankáře z kempu na Instagramu BTP. Souhlas je dobrovolný a lze ho kdykoli odvolat.':'I agree that photos and videos of the goalie from the camp may be published on the BTP Instagram. Consent is voluntary and can be withdrawn at any time.',
 // rodiče
 'Dopřejte svému dítěti kvalitní podmínky pro dlouhodobý hokejový rozvoj':'Give your child the right conditions for long-term hockey development',
 'Víme, že o přípravě dítěte rozhodujete vy. Proto chceme, abyste přesně věděli, co s brankářem děláme a proč.':'We know you decide about your child\'s training. That is why we want you to know exactly what we do with your goalie and why.',

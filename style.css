@@ -352,3 +352,7 @@ footer .prov b{color:#b3ab9b}
 .legal b{color:var(--ink)}
 .legal ul{padding-left:20px}
 .draft{display:inline-block;margin-top:16px;padding:8px 14px;border:2px dashed var(--gold);border-radius:8px;color:var(--gold);font-weight:700}
+
+/* souhlas s fotkami v přihlášce */
+.chk{display:flex;flex-direction:row;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}
+.chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--gold)}
