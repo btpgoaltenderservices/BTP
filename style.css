@@ -279,3 +279,26 @@ summary.term::-webkit-details-marker{display:none}
 .sl>.plan{scroll-margin-top:90px}
 .sl .price{font-size:clamp(22px,2vw,26px)}
 .sl .price small{white-space:nowrap}
+
+/* nový úvod (index-novy.html): tmavý hero ve stylu letáku, služby jako karty */
+.hero-x{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 85% 40%,rgba(201,150,31,.22),transparent 70%),var(--deep)}
+.hero-x .zl{color:var(--gold)}
+.hero-x .assure{color:var(--dmut)}
+.hero-x .hero-img{box-shadow:0 0 0 6px var(--gold),0 0 80px rgba(201,150,31,.35)}
+.pruh{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px 20px;align-items:center;margin-top:clamp(32px,5vw,56px);padding:18px 24px;border:1px solid rgba(201,150,31,.55);border-radius:14px;background:rgba(255,255,255,.04);color:#f3efe6;text-decoration:none}
+.hero-x .wrap[data-kemp-pruh]{display:block}
+.pruh b{white-space:nowrap}
+.pruh .eyebrow{margin:0}
+.pruh b{font:800 20px/1.2 Saira,sans-serif}
+.pruh>span:not(.eyebrow):not(.more){color:var(--dmut)}
+.pruh .more{color:var(--gold);font-weight:600}
+.pruh:hover{border-color:var(--gold);background:rgba(201,150,31,.08)}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:28px}
+.svc-i{display:flex;flex-direction:column;gap:6px;padding:20px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.svc-i h3{font-size:19px}
+.svc-i .mut{font-size:14px}
+.svc-i b{margin-top:auto;padding-top:8px;font:800 22px/1 Saira,sans-serif;color:var(--gtx)}
+.svc-i:hover,.dal a:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.08)}
+.dal a{text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+@media(max-width:900px){.pruh{grid-template-columns:minmax(0,1fr)}.hero-x .hero-img{max-width:180px}}
+@media(prefers-reduced-motion:reduce){.svc-i,.dal a{transition:none}}

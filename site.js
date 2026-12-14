@@ -121,6 +121,9 @@ document.querySelectorAll('[data-sluzby]').forEach(el=>el.innerHTML=BTP.sluzbyIn
   <a class="btn p" href="kontakt.html?p=${encodeURIComponent(x.nazev)}">Objednat</a>
 </article>`).join(''));
 
+/* ===== úvod: služby jako karty s cenou "od" ===== */
+document.querySelectorAll('[data-sluzby-mini]').forEach(el=>el.innerHTML=BTP.sluzbyInfo.map(x=>{const c=x.ceny.map(p=>p[0]);return `<a class="svc-i" href="sluzby.html#${x.id}"><h3>${esc(x.nazev)}</h3>${x.misto?`<span class="mut">${esc(x.misto)}</span>`:''}<b>${c.length?(c.length>1||x.cca?(LANG==='en'?'from ':'od '):'')+kc(Math.min(...c)):'Cena po domluvě'}</b></a>`}).join(''));
+
 /* ===== tým ===== */
 const sil='<svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="38" r="22" fill="#3a3528"/><path d="M8 110 C10 78 30 66 50 66 C70 66 90 78 92 110Z" fill="#3a3528"/></svg>';
 const list=(t,a)=>a.length?`<span class="lbl">${t}</span><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
@@ -267,6 +270,7 @@ if(PAGE==='home'&&/^#(kempy|objednavka|balicky)$/.test(location.hash))location.r
 {
   const dt=s=>{const[d,m,y]=s.split('.').map(x=>parseInt(x,10));return new Date(y,m-1,d)},dnes=new Date();dnes.setHours(0,0,0,0);
   const k=BTP.kempy.filter(k=>k.stav!=='obsazeno'&&dt(k.datum)>=dnes).sort((a,b)=>dt(a.datum)-dt(b.datum))[0];
+  document.querySelectorAll('[data-kemp-pruh]').forEach(el=>{if(k)el.innerHTML=`<a class="pruh" href="kempy.html#kemp-${BTP.kempy.indexOf(k)}"><span class="eyebrow">Nejbližší kemp</span><b>${esc(k.datum)} · ${esc(k.misto)}</b><span>${esc(k.vek)} · ${kc(k.cena)}${mista(k)}</span><span class="more">Detail a přihláška →</span></a>`});
   let byl=null;try{byl=sessionStorage.getItem('akce')}catch{}
   if(k&&!byl&&PAGE==='home'&&!document.querySelector('.consent'))setTimeout(()=>{
     const [d,m,y]=k.datum.split('.').map(x=>x.trim());
@@ -294,7 +298,7 @@ const EN={
 'Between The Pipes | Příprava hokejových brankářů v Plzni':'Between The Pipes | Ice hockey goaltender training in Pilsen',
 'Individuální příprava hokejových brankářů v Plzni: trénink na ledě, silově kondiční příprava, výživa, videoanalýza a brankářské kempy v jednom týmu. Pro mládež, juniory i dospělé.':'Individual training for ice hockey goaltenders in Pilsen: on-ice training, strength and conditioning, nutrition, video analysis and goalie camps from one team. For youth, juniors and adults.',
 'Pro mládežnické, juniorské i dospělé brankáře. Trénujeme v Plzni.':'For youth, junior and adult goaltenders. We train in Pilsen.',
-'Kde trénujeme':'Where we train','Nejbližší akce':'Upcoming event','Harmonogram':'Schedule','Přihláška na kemp':'Camp registration','Zápis náhradníka':'Waiting list sign-up','Co si vzít s sebou najdeš':'You will find what to bring','níže na stránce':'further down the page','Zavřít':'Close','Detail a přihláška':'Details and sign-up','Brankářský kemp':'Goalie camp','Program kempu':'Camp schedule','Sraz':'Meet-up','Led':'Ice','Protažení':'Stretching','Konec kempu':'End of camp','Plzeň a Strakonice':'Pilsen and Strakonice','Plzeň':'Pilsen','Plzeň nebo Strakonice':'Pilsen or Strakonice',
+'Kde trénujeme':'Where we train','Nejbližší akce':'Upcoming event','Harmonogram':'Schedule','Přihláška na kemp':'Camp registration','Zápis náhradníka':'Waiting list sign-up','Co si vzít s sebou najdeš':'You will find what to bring','níže na stránce':'further down the page','Zavřít':'Close','Detail a přihláška':'Details and sign-up','Nejbližší kemp':'Next camp','Detail a přihláška →':'Details and sign-up →','Dál na webu':'More on the site','Kempy, programy a info pro rodiče':'Camps, programs and info for parents','Dlouhodobá spolupráce s celým týmem. Spouštíme v dubnu 2027.':'Long-term work with the whole team. Launching in April 2027.','Informace pro rodiče →':'Information for parents →','Pro mládežnické, juniorské i dospělé brankáře. Led v Plzni, kondice ve Strakonicích.':'For youth, junior and adult goalies. Ice in Pilsen, conditioning in Strakonice.','Jeden plán.':'One plan.','Jeden brankář. Jeden tým.':'One goalie. One team.','Brankářský kemp':'Goalie camp','Program kempu':'Camp schedule','Sraz':'Meet-up','Led':'Ice','Protažení':'Stretching','Konec kempu':'End of camp','Plzeň a Strakonice':'Pilsen and Strakonice','Plzeň':'Pilsen','Plzeň nebo Strakonice':'Pilsen or Strakonice',
 'Jsi z jiného města?':'From another town?',', odkud jsi, a domluvíme, co dává smysl.':' where you are from and we will work out what makes sense.',
 'Trénink na ledě v Plzni, kondiční příprava ve Strakonicích.':'On-ice training in Pilsen, conditioning in Strakonice.',
 'Novinky':'News','Buď u toho jako první':'Be the first to know',
