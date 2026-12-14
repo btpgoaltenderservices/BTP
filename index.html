@@ -19,24 +19,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsOrganization","name":"Between The Pipes","alternateName":"BTP Goaltender Services","url":"https://btpgoaltenderservices.github.io/BTP/","sameAs":["https://www.instagram.com/btp.goaltenderservices/"],"logo":"https://btpgoaltenderservices.github.io/BTP/logo.png","email":"btp.goaltenderservices@gmail.com","sport":"Ice hockey","description":"Individuální příprava hokejových brankářů: trénink na ledě, silově kondiční příprava, výživa, videoanalýza a kempy.","address":{"@type":"PostalAddress","addressLocality":"Plzeň","addressCountry":"CZ"},"areaServed":[{"@type":"City","name":"Plzeň"},{"@type":"City","name":"Strakonice"},{"@type":"Country","name":"Česká republika"}]}</script>
 </head>
-<body data-page="home">
+<body data-page="home" class="v2">
 <header class="nav" id="nav"></header>
 <main>
 
-<section class="band hero">
+<section class="band deep hero hero-x">
   <div class="wrap">
     <div>
       <p class="eyebrow">Příprava hokejových brankářů</p>
-      <h1>Jeden brankář. Jeden tým. Jeden plán.</h1>
+      <h1>Jeden brankář. Jeden tým. <span class="zl">Jeden plán.</span></h1>
       <p class="lead">Komplexní individuální příprava hokejových brankářů. Propojujeme trénink na ledě, silově kondiční přípravu, regeneraci, výživu a videoanalýzu do jednoho systému, který tě posouvá dál.</p>
       <div class="btns"><a class="btn p" href="kontakt.html">Domluvit nezávaznou konzultaci</a><a class="btn" href="#system">Co nabízíme</a></div>
-      <p class="assure">Pro mládežnické, juniorské i dospělé brankáře. Trénujeme v Plzni.</p>
+      <p class="assure">Pro mládežnické, juniorské i dospělé brankáře. Led v Plzni, kondice ve Strakonicích.</p>
     </div>
     <div class="hero-img" role="img" aria-label="Logo Between The Pipes"></div>
   </div>
+  <div class="wrap" data-kemp-pruh></div>
 </section>
 
 <section class="band" id="system">
@@ -44,11 +45,9 @@
     <p class="eyebrow">Nabízíme už teď</p>
     <h2>Služby, které si můžeš objednat hned</h2>
     <p class="lead">Každou oblast můžeš využít samostatně. Programy s celým týmem spouštíme v dubnu 2027.</p>
-    <p class="mut">Trénink na ledě · Silově kondiční příprava · Kompenzační cvičení a regenerace · Sportovní výživa · Videoanalýza · VR trénink · Poradenství</p>
-    <div class="btns"><a class="btn p" href="sluzby.html">Služby a ceny</a><a class="btn" href="kempy.html">Brankářské kempy</a></div>
+    <div class="svc" data-sluzby-mini></div>
   </div>
 </section>
-
 
 <section class="band deep">
   <div class="wrap split">
@@ -80,29 +79,6 @@
   </div>
 </section>
 
-<section class="band deep" id="kde">
-  <div class="wrap split">
-    <div><p class="eyebrow">Kde trénujeme</p><h2>Plzeň a Strakonice</h2></div>
-    <div>
-      <ul class="check">
-        <li><b>Trénink na ledě</b><span>Plzeň</span></li>
-        <li><b>Silově kondiční příprava</b><span>Plzeň nebo Strakonice</span></li>
-      </ul>
-      <p class="mut" style="margin-top:20px">Jsi z jiného města? <a href="kontakt.html">Napiš nám</a>, odkud jsi, a domluvíme, co dává smysl.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band" style="background:#fff">
-  <div class="wrap">
-    <p class="eyebrow">Programy</p>
-    <h2>Dlouhodobá spolupráce s celým týmem</h2>
-    <p class="lead">Tři programy podle toho, jak velkou podporu chceš. <span class="soon" data-plans-from></span></p>
-    <div class="plans" data-plans></div>
-    <div class="btns" style="margin-top:20px"><a class="btn" href="programy.html">Detail programů</a></div>
-  </div>
-</section>
-
 <section class="band deep">
   <div class="wrap">
     <p class="eyebrow">Náš tým</p>
@@ -113,14 +89,19 @@
   </div>
 </section>
 
+<section class="band" style="padding-top:0"><div class="wrap"><h2>Co říkají brankáři a rodiče</h2><div class="grid g3" data-refs></div></div></section>
+
 <section class="band">
-  <div class="wrap split">
-    <div><p class="eyebrow">Pro rodiče</p><h2>Odborné vedení, které dává smysl i rodičům</h2></div>
-    <div><p class="lead">Zátěž přiměřená věku, spolupráce s klubem a pravidelná komunikace s rodiči.</p><a class="btn" href="rodice.html">Informace pro rodiče</a></div>
+  <div class="wrap">
+    <p class="eyebrow">Dál na webu</p>
+    <h2>Kempy, programy a info pro rodiče</h2>
+    <div class="grid g3 dal">
+      <a class="card area" href="kempy.html"><h3>Brankářské kempy</h3><p>Intenzivní dny na ledě i mimo něj s individuální zpětnou vazbou.</p><span class="more">Termíny kempů →</span></a>
+      <a class="card area" href="programy.html"><h3>Programy</h3><p>Dlouhodobá spolupráce s celým týmem. Spouštíme v dubnu 2027.</p><span class="more">Detail programů →</span></a>
+      <a class="card area" href="rodice.html"><h3>Pro rodiče</h3><p>Zátěž přiměřená věku, spolupráce s klubem a pravidelná komunikace s rodiči.</p><span class="more">Informace pro rodiče →</span></a>
+    </div>
   </div>
 </section>
-
-<section class="band" style="padding-top:0"><div class="wrap"><h2>Co říkají brankáři a rodiče</h2><div class="grid g3" data-refs></div></div></section>
 
 <section class="band deep" id="aplikace">
   <div class="wrap app">
@@ -150,7 +131,7 @@
   </div>
 </section>
 
-<section class="band cta">
+<section class="band cta deep">
   <div class="wrap">
     <h2>Udělej první krok</h2>
     <p class="lead">Na nezávazné konzultaci zjistíme, co potřebuješ, a doporučíme další postup.</p>

@@ -303,8 +303,9 @@ summary.term::-webkit-details-marker{display:none}
 @media(max-width:900px){.pruh{grid-template-columns:minmax(0,1fr)}.hero-x .hero-img{max-width:180px}}
 @media(prefers-reduced-motion:reduce){.svc-i,.dal a{transition:none}}
 
-/* ===== náhled v2 (jen index-novy.html, body.v2): celý tmavý ve stylu letáku ===== */
-.v2{background:#0d0d0d;color:#f3efe6}
+/* ===== tmavý vzhled ve stylu letáku (body.v2 na všech stránkách) ===== */
+.v2{--ink:#f3efe6;--bg:#0d0d0d;--card:#1b1813;--mut:#b3ab9b;--line:#2a261d;--gtx:#c9961f;background:#0d0d0d;color:#f3efe6}
+.v2 footer .soc a:hover{color:#0d0d0d}
 .v2 .nav{background:rgba(13,13,13,.88);border-bottom-color:#2a261d}
 .v2 .logo,.v2 .links a:hover,.v2 .links a[aria-current]{color:#fff}
 .v2 .links a{color:#b3ab9b}
