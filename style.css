@@ -242,13 +242,21 @@ form.news{margin-top:20px}
 @media(max-width:900px){body.has-bar .consent{bottom:84px}}
 
 /* nejbližší akce (vyskakovací karta vlevo dole) */
-.akce{position:fixed;left:16px;bottom:16px;z-index:20;width:min(340px,calc(100% - 32px));background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:16px 18px;box-shadow:0 8px 28px rgba(0,0,0,.18);display:grid;gap:4px;animation:akce .4s ease-out}
-.akce .eyebrow{margin:0;font-size:12px}
-.akce .btn{margin-top:10px;min-height:42px;font-size:15px}
-.akce .x{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--mut)}
-@keyframes akce{from{transform:translateY(16px);opacity:0}}
+.akce{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(13,13,13,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:akce .35s ease-out}
+.akce-in{position:relative;width:min(520px,100%);max-height:calc(100dvh - 40px);overflow:auto;text-align:center;color:#f3efe6;background:rgba(20,18,14,.55);border:1px solid rgba(201,150,31,.55);border-radius:20px;padding:clamp(28px,5vw,48px) clamp(20px,4vw,40px);display:grid;gap:10px;justify-items:center}
+.akce-in p{margin:0}
+.akce .eyebrow{margin:0;color:var(--gold)}
+.akce-typ{font:800 clamp(20px,3vw,26px)/1.1 Saira,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.04em}
+.akce-d{font:900 clamp(64px,14vw,120px)/.95 Saira,sans-serif;color:#fff}
+.akce-d small{display:block;font-size:.22em;letter-spacing:.1em;color:#d8d0c0;margin-top:6px}
+.akce-m{font:700 clamp(20px,3.4vw,28px)/1.2 Saira,sans-serif}
+.akce-info{color:#d8d0c0;font-size:16px}
+.akce .btn{margin-top:14px;min-width:240px}
+.akce .x{position:absolute;top:8px;right:8px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.08);font-size:30px;line-height:1;cursor:pointer;color:#fff}
+.akce .x:hover,.akce .x:focus-visible{background:rgba(255,255,255,.2)}
+@keyframes akce{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.akce{animation:none}}
-@media(max-width:900px){body.has-bar .akce{bottom:84px}}
+
 
 /* rozkliknutelný termín kempu */
 summary.term{list-style:none;cursor:pointer;font-weight:400;font-size:inherit}

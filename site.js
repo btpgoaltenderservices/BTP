@@ -51,14 +51,14 @@ const BTP={
   // Služby s cenou (stránka sluzby.html). cca:true = orientační cena; ceny:[[Kč,'za co']]
   sluzbyInfo:[
     {id:'led',nazev:'Trénink na ledě',popis:'Technika zákroků, pohyb v brankovišti, čtení hry a řešení herních situací.',misto:'Ice Arena Košutka, Plzeň',cca:true,ceny:[[900,'trénink']]},
-    {id:'kondice',nazev:'Silově-kondiční příprava',popis:'Síla, výbušnost, rychlost a pohybové schopnosti specifické pro brankáře.',misto:'Strakonice',ceny:[[500,'trénink']]},
+    {id:'kondice',nazev:'Silově kondiční příprava',popis:'Síla, výbušnost, rychlost a pohybové schopnosti specifické pro brankáře.',misto:'Strakonice',ceny:[[500,'trénink']]},
     {id:'kompenzace',nazev:'Kompenzační cvičení a regenerace',popis:'Péče o kyčle, třísla a záda a regenerace po zátěži.',misto:'Strakonice',ceny:[[500,'trénink']]},
     {id:'vyziva',nazev:'Sportovní výživa',popis:'Individuální doporučení pro tréninkové a zápasové dny i regeneraci.',misto:'Online',cca:true,ceny:[[600,'online konzultace'],[5000,'jídelníček']]},
     {id:'video',nazev:'Videoanalýza',popis:'Kompletní videorozbor zápasu: statistiky, analýza střel a jejich umístění.',misto:'',ceny:[[2000,'zápas']]},
     {id:'vr',nazev:'VR trénink',popis:'Trénink ve virtuální realitě.',misto:'Plzeň nebo Strakonice, po domluvě',ceny:[[500,'hodina'],[300,'30 minut']]},
     {id:'poradenstvi',nazev:'Poradenství',popis:'',misto:'',ceny:[]}
   ],
-  sluzby:['Trénink na ledě','Silově-kondiční příprava','Kompenzační cvičení a regenerace','Sportovní výživa','Videoanalýza','Kemp','VR trénink','Poradenství']
+  sluzby:['Trénink na ledě','Silově kondiční příprava','Kompenzační cvičení a regenerace','Sportovní výživa','Videoanalýza','Kemp','VR trénink','Poradenství']
 };
 
 /* ===== spol. části stránek ===== */
@@ -263,25 +263,38 @@ if(BTP.gaId||BTP.metaPixelId){
 /* staré odkazy na #kempy a #objednavka */
 if(PAGE==='home'&&/^#(kempy|objednavka|balicky)$/.test(location.hash))location.replace({'#kempy':'kempy.html','#objednavka':'kontakt.html','#balicky':'programy.html'}[location.hash]);
 
-/* ===== nejbližší akce: vyskočí jednou za návštěvu (ne na Kempech a v Kontaktu), bere se z BTP.kempy ===== */
+/* ===== nejbližší akce: přes celou obrazovku na úvodní stránce, jednou za návštěvu, bere se z BTP.kempy ===== */
 {
   const dt=s=>{const[d,m,y]=s.split('.').map(x=>parseInt(x,10));return new Date(y,m-1,d)},dnes=new Date();dnes.setHours(0,0,0,0);
   const k=BTP.kempy.filter(k=>k.stav!=='obsazeno'&&dt(k.datum)>=dnes).sort((a,b)=>dt(a.datum)-dt(b.datum))[0];
   let byl=null;try{byl=sessionStorage.getItem('akce')}catch{}
-  if(k&&!byl&&PAGE!=='kempy'&&PAGE!=='kontakt'&&!document.querySelector('.consent'))setTimeout(()=>{
-    document.body.insertAdjacentHTML('beforeend',`<aside class="akce" aria-label="Nejbližší akce"><button type="button" class="x" aria-label="Zavřít">×</button><span class="eyebrow">Nejbližší akce</span><b>${esc(k.typ)} kemp · ${esc(k.datum)}</b><span class="mut">${esc(k.misto)} · ${esc(k.vek)} · ${kc(k.cena)}${mista(k)}</span><a class="btn p" href="kempy.html#kemp-${BTP.kempy.indexOf(k)}">Detail a přihláška</a></aside>`);
-    const el=document.body.lastElementChild;el.querySelector('.x').addEventListener('click',()=>el.remove());
+  if(k&&!byl&&PAGE==='home'&&!document.querySelector('.consent'))setTimeout(()=>{
+    const [d,m,y]=k.datum.split('.').map(x=>x.trim());
+    document.body.insertAdjacentHTML('beforeend',`<div class="akce" role="dialog" aria-modal="true" aria-label="Nejbližší akce"><div class="akce-in">
+      <button type="button" class="x" aria-label="Zavřít">×</button>
+      <span class="eyebrow">Nejbližší akce</span>
+      <p class="akce-typ">Brankářský kemp</p>
+      <p class="akce-d">${esc(d)}. ${esc(m)}. <small>${esc(y)}</small></p>
+      <p class="akce-m">${esc(k.misto)}</p>
+      <p class="akce-info">${esc(k.typ)} kemp · ${esc(k.vek)} · ${kc(k.cena)}${mista(k)}</p>
+      <a class="btn p" href="kempy.html#kemp-${BTP.kempy.indexOf(k)}">Detail a přihláška</a>
+    </div></div>`);
+    const el=document.body.lastElementChild,zavri=()=>{el.remove();document.removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')zavri()};
+    el.querySelector('.x').addEventListener('click',zavri);
+    el.addEventListener('click',e=>{if(e.target===el)zavri()});
+    document.addEventListener('keydown',esc_);
+    el.querySelector('.x').focus();
     try{sessionStorage.setItem('akce','1')}catch{}
-  },1500);
+  },600);
 }
 
 /* ===== angličtina: ?lang=en nebo tlačítko EN v menu. Text, který tu chybí, zůstane česky. ===== */
 // shortcut: překlad se páruje podle přesného českého textu; když změníš český text, uprav i klíč tady
 const EN={
 'Between The Pipes | Příprava hokejových brankářů v Plzni':'Between The Pipes | Ice hockey goaltender training in Pilsen',
-'Individuální příprava hokejových brankářů v Plzni: trénink na ledě, silově-kondiční příprava, výživa, videoanalýza a brankářské kempy v jednom týmu. Pro mládež, juniory i dospělé.':'Individual training for ice hockey goaltenders in Pilsen: on-ice training, strength and conditioning, nutrition, video analysis and goalie camps from one team. For youth, juniors and adults.',
+'Individuální příprava hokejových brankářů v Plzni: trénink na ledě, silově kondiční příprava, výživa, videoanalýza a brankářské kempy v jednom týmu. Pro mládež, juniory i dospělé.':'Individual training for ice hockey goaltenders in Pilsen: on-ice training, strength and conditioning, nutrition, video analysis and goalie camps from one team. For youth, juniors and adults.',
 'Pro mládežnické, juniorské i dospělé brankáře. Trénujeme v Plzni.':'For youth, junior and adult goaltenders. We train in Pilsen.',
-'Kde trénujeme':'Where we train','Nejbližší akce':'Upcoming event','Harmonogram':'Schedule','Přihláška na kemp':'Camp registration','Zápis náhradníka':'Waiting list sign-up','Co si vzít s sebou najdeš':'You will find what to bring','níže na stránce':'further down the page','Zavřít':'Close','Detail a přihláška':'Details and sign-up','Program kempu':'Camp schedule','Sraz':'Meet-up','Led':'Ice','Protažení':'Stretching','Konec kempu':'End of camp','Plzeň a Strakonice':'Pilsen and Strakonice','Plzeň':'Pilsen','Plzeň nebo Strakonice':'Pilsen or Strakonice',
+'Kde trénujeme':'Where we train','Nejbližší akce':'Upcoming event','Harmonogram':'Schedule','Přihláška na kemp':'Camp registration','Zápis náhradníka':'Waiting list sign-up','Co si vzít s sebou najdeš':'You will find what to bring','níže na stránce':'further down the page','Zavřít':'Close','Detail a přihláška':'Details and sign-up','Brankářský kemp':'Goalie camp','Program kempu':'Camp schedule','Sraz':'Meet-up','Led':'Ice','Protažení':'Stretching','Konec kempu':'End of camp','Plzeň a Strakonice':'Pilsen and Strakonice','Plzeň':'Pilsen','Plzeň nebo Strakonice':'Pilsen or Strakonice',
 'Jsi z jiného města?':'From another town?',', odkud jsi, a domluvíme, co dává smysl.':' where you are from and we will work out what makes sense.',
 'Trénink na ledě v Plzni, kondiční příprava ve Strakonicích.':'On-ice training in Pilsen, conditioning in Strakonice.',
 'Novinky':'News','Buď u toho jako první':'Be the first to know',
@@ -289,7 +302,7 @@ const EN={
 'Tipy a novinky najdeš i na':'You will also find tips and news on','Instagramu @btp.goaltenderservices':'Instagram @btp.goaltenderservices',
 'Jsem':'I am','Rodič':'Parent','Trenér nebo klub':'Coach or club','Chci novinky':'Sign me up','Díky, máš to.':'Thanks, you are on the list.','Novinky pošleme na':'We will send news to',
 'Odesláním souhlasíš se zasíláním novinek od BTP. Odhlásit se můžeš kdykoli odpovědí na kterýkoli e-mail.':'By signing up you agree to receive news from BTP. You can unsubscribe at any time by replying to any e-mail.',
-'Kde trénujete?':'Where do you train?','Trénink na ledě je v Plzni, silově-kondiční příprava ve Strakonicích. Jsi z jiného města? Napiš nám a domluvíme, co dává smysl.':'On-ice training is in Pilsen, strength and conditioning in Strakonice. From another town? Write to us and we will work out what makes sense.',
+'Kde trénujete?':'Where do you train?','Trénink na ledě je v Plzni, silově kondiční příprava ve Strakonicích. Jsi z jiného města? Napiš nám a domluvíme, co dává smysl.':'On-ice training is in Pilsen, strength and conditioning in Strakonice. From another town? Write to us and we will work out what makes sense.',
 'Kde trénujeme:':'Where we train:','led v Plzni, kondice ve Strakonicích.':'ice in Pilsen, conditioning in Strakonice.',
 'Souhlas s cookies':'Cookie consent','Používáme cookies k měření návštěvnosti a vyhodnocení reklamy. Souhlasíš?':'We use cookies to measure traffic and evaluate ads. Do you agree?','Souhlasím':'I agree','Jen nezbytné':'Necessary only',
 'Jak to funguje':'How it works','Programy':'Programs','Náš tým':'Our team','Kempy':'Camps','Pro rodiče':'For parents','Kontakt':'Contact',
@@ -299,12 +312,12 @@ const EN={
 // index
 'Příprava hokejových brankářů':'Ice hockey goaltender training',
 'Jeden brankář. Jeden tým. Jeden plán.':'One goalie. One team. One plan.',
-'Komplexní individuální příprava hokejových brankářů. Propojujeme trénink na ledě, silově-kondiční přípravu, regeneraci, výživu a videoanalýzu do jednoho systému, který tě posouvá dál.':'Complete individual training for ice hockey goaltenders. We connect on-ice training, strength and conditioning, recovery, nutrition and video analysis into one system that moves you forward.',
+'Komplexní individuální příprava hokejových brankářů. Propojujeme trénink na ledě, silově kondiční přípravu, regeneraci, výživu a videoanalýzu do jednoho systému, který tě posouvá dál.':'Complete individual training for ice hockey goaltenders. We connect on-ice training, strength and conditioning, recovery, nutrition and video analysis into one system that moves you forward.',
 'Co nabízíme':'What we offer','Pro mládežnické, juniorské i dospělé brankáře.':'For youth, junior and adult goaltenders.',
 'Nabízíme už teď':'Available now','Služby, které si můžeš objednat hned':'Services you can book right now',
 'Každou oblast můžeš využít samostatně. Programy s celým týmem spouštíme v dubnu 2027.':'You can book each area on its own. Programs with the whole team launch in April 2027.',
 'Trénink na ledě':'On-ice training','Technika zákroků, pohyb v brankovišti, čtení hry a řešení herních situací.':'Save technique, crease movement, reading the game and handling game situations.',
-'Poptat →':'Enquire →','Služby':'Services','Kde:':'Where:','Objednat':'Order','Cena po domluvě':'Price on request','Více a ceny →':'Details & prices →','/ trénink':'/ session','/ online konzultace':'/ online consultation','/ jídelníček':'/ meal plan','/ zápas':'/ game','/ hodina':'/ hour','/ 30 minut':'/ 30 minutes','Ice Arena Košutka, Plzeň':'Ice Arena Košutka, Plzeň','Plzeň nebo Strakonice, po domluvě':'Plzeň or Strakonice, by arrangement','Kompletní videorozbor zápasu: statistiky, analýza střel a jejich umístění.':'Full video breakdown of a game: stats, shot analysis and shot placement.','Trénink ve virtuální realitě.':'Training in virtual reality.','Služby a ceny':'Services & prices','Co si můžeš objednat':'What you can book','Každou službu můžeš využít samostatně. Klikni na Objednat a ozveme se ti s termínem.':'Each service can be booked on its own. Click Order and we will get back to you with a date.','Ceny jsou za jednu jednotku uvedenou u ceny. Brankářské kempy najdeš na':'Prices are per the unit shown. Goalie camps are on the','stránce Kempy':'Camps page','Dále nabízíme VR trénink a poradenství.':'We also offer VR training and consulting.','Všechny služby a ceny':'All services and prices','Trénink na ledě · Silově-kondiční příprava · Kompenzační cvičení a regenerace · Sportovní výživa · Videoanalýza · VR trénink · Poradenství':'On-ice training · Strength and conditioning · Corrective exercise and recovery · Sports nutrition · Video analysis · VR training · Consulting','Silově-kondiční příprava':'Strength and conditioning',
+'Poptat →':'Enquire →','Služby':'Services','Kde:':'Where:','Objednat':'Order','Cena po domluvě':'Price on request','Více a ceny →':'Details & prices →','/ trénink':'/ session','/ online konzultace':'/ online consultation','/ jídelníček':'/ meal plan','/ zápas':'/ game','/ hodina':'/ hour','/ 30 minut':'/ 30 minutes','Ice Arena Košutka, Plzeň':'Ice Arena Košutka, Plzeň','Plzeň nebo Strakonice, po domluvě':'Plzeň or Strakonice, by arrangement','Kompletní videorozbor zápasu: statistiky, analýza střel a jejich umístění.':'Full video breakdown of a game: stats, shot analysis and shot placement.','Trénink ve virtuální realitě.':'Training in virtual reality.','Služby a ceny':'Services & prices','Co si můžeš objednat':'What you can book','Každou službu můžeš využít samostatně. Klikni na Objednat a ozveme se ti s termínem.':'Each service can be booked on its own. Click Order and we will get back to you with a date.','Ceny jsou za jednu jednotku uvedenou u ceny. Brankářské kempy najdeš na':'Prices are per the unit shown. Goalie camps are on the','stránce Kempy':'Camps page','Dále nabízíme VR trénink a poradenství.':'We also offer VR training and consulting.','Všechny služby a ceny':'All services and prices','Trénink na ledě · Silově kondiční příprava · Kompenzační cvičení a regenerace · Sportovní výživa · Videoanalýza · VR trénink · Poradenství':'On-ice training · Strength and conditioning · Corrective exercise and recovery · Sports nutrition · Video analysis · VR training · Consulting','Silově kondiční příprava':'Strength and conditioning',
 'Síla, výbušnost, rychlost a pohybové schopnosti specifické pro brankáře.':'Strength, explosiveness, speed and goalie-specific movement skills.',
 'Kompenzační cvičení a regenerace':'Corrective exercise and recovery','Péče o kyčle, třísla a záda a regenerace po zátěži.':'Care for hips, groin and back, and recovery after training load.',
 'Sportovní výživa':'Sports nutrition','Individuální doporučení pro tréninkové a zápasové dny i regeneraci.':'Individual advice for training days, game days and recovery.',
@@ -338,7 +351,7 @@ const EN={
 'Komunikace s týmem a přístup pro rodiče':'Team communication and parent access','Udělej první krok':'Take the first step',
 'Na nezávazné konzultaci zjistíme, co potřebuješ, a doporučíme další postup.':'In a free consultation we find out what you need and recommend the next steps.',
 'Between The Pipes | Komplexní příprava hokejových brankářů':'Between The Pipes | Complete ice hockey goaltender training',
-'Individuální příprava hokejových brankářů: trénink na ledě, silově-kondiční příprava, výživa, videoanalýza a brankářské kempy v jednom týmu. Pro mládež, juniory i dospělé.':'Individual training for ice hockey goaltenders: on-ice training, strength and conditioning, nutrition, video analysis and goalie camps from one team. For youth, juniors and adults.',
+'Individuální příprava hokejových brankářů: trénink na ledě, silově kondiční příprava, výživa, videoanalýza a brankářské kempy v jednom týmu. Pro mládež, juniory i dospělé.':'Individual training for ice hockey goaltenders: on-ice training, strength and conditioning, nutrition, video analysis and goalie camps from one team. For youth, juniors and adults.',
 // programy
 'Vybuduj pevné základy.':'Build a solid foundation.','Posuň svou přípravu dál.':'Take your training further.','Maximalizuj svou přípravu.':'Get the most out of your training.',
 'Pro brankáře, kteří chtějí začít s koordinovanou přípravou a vyzkoušet si spolupráci s týmem.':'For goalies who want to start coordinated training and try working with the team.',
@@ -353,7 +366,7 @@ const EN={
 'Vyber si, jak velkou podporu chceš':'Choose how much support you want',
 'Dlouhodobé programy spolupráce s celým týmem BTP. Platíš měsíčně, bez nutnosti platit celou spolupráci najednou.':'Long-term programs with the whole BTP team. You pay monthly, with no need to pay for the whole program at once.',
 'Do dubna: služby samostatně':'Until April: individual services',
-'Trénink na ledě, silově-kondiční příprava, kompenzační cvičení, výživa, videoanalýza, kempy, VR trénink nebo poradenství. Napiš nám, co tě zajímá.':'On-ice training, strength and conditioning, corrective exercise, nutrition, video analysis, camps, VR training or consulting. Tell us what you are interested in.',
+'Trénink na ledě, silově kondiční příprava, kompenzační cvičení, výživa, videoanalýza, kempy, VR trénink nebo poradenství. Napiš nám, co tě zajímá.':'On-ice training, strength and conditioning, corrective exercise, nutrition, video analysis, camps, VR training or consulting. Tell us what you are interested in.',
 'Poptat službu':'Enquire about a service','Termíny kempů':'Camp dates',
 'Přesný rozsah a frekvenci služeb v jednotlivých programech zveřejníme před spuštěním. Na úvodní konzultaci ti rádi vysvětlíme, co který program obsahuje.':'We will publish the exact scope and frequency of services in each program before launch. In the initial consultation we are happy to explain what each program includes.',
 'Zahrnuto v ceně':'Included in the price','Služby uvedené u programu.':'The services listed for the program.','Doplňkové služby':'Additional services',
