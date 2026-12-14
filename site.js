@@ -190,7 +190,7 @@ document.querySelectorAll('[data-form]').forEach(box=>{
     ${termin?`<label class="full chk"><input type="checkbox" name="foto"><span>Souhlasím se zveřejněním fotek a videí brankáře z kempu na Instagramu BTP. Souhlas je dobrovolný a lze ho kdykoli odvolat.</span></label>`:''}
     <p class="full small">Zdravotní údaje sem prosím nepiš, probereme je osobně. U brankářů do 18 let posílá poptávku rodič nebo zákonný zástupce. Údaje použijeme jen k tomu, abychom se ozvali.</p>
     <div class="full err" role="alert"></div>
-    <div class="full"><button class="btn p" type="submit">Odeslat nezávaznou poptávku</button></div>
+    <div class="full"><button class="btn p" type="submit">${termin?'Odeslat přihlášku':'Odeslat nezávaznou poptávku'}</button></div>
   </form>`;
   const f=box.querySelector('form'),err=f.querySelector('.err'),btn=f.querySelector('[type=submit]'),v=n=>(f.elements[n].value||'').trim();
   const want=q.get('p')||box.dataset.form;
@@ -212,12 +212,12 @@ document.querySelectorAll('[data-form]').forEach(box=>{
       const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3_KEY,botcheck:f.elements.botcheck.checked,subject:`Poptávka z webu: ${v('prog')} (${typ})`,from_name:'Web BTP',email:v('mail'),replyto:v('mail'),zprava:text})});
       const j=await r.json().catch(()=>({}));
       if(!r.ok||!j.success)throw 0;
-      box.innerHTML=`<div class="thanks" tabindex="-1"><h3>Děkujeme, poptávka je odeslaná.</h3><p>Ozveme se ti na <b>${esc(v('mail'))}</b>, obvykle do jednoho pracovního dne.</p><ol class="next"><li><b>Ozveme se ti</b><span>Domluvíme termín úvodní konzultace.</span></li><li><b>Úvodní konzultace</b><span>Probereme, kde jsi teď a čeho chceš dosáhnout.</span></li><li><b>Návrh spolupráce</b><span>Doporučíme program nebo služby, které ti dávají smysl.</span></li></ol></div>`;
+      box.innerHTML=termin?`<div class="thanks" tabindex="-1"><h3>Děkujeme, přihláška je odeslaná.</h3><p>Ozveme se ti na <b>${esc(v('mail'))}</b>, obvykle do jednoho pracovního dne.</p><ol class="next"><li><b>Potvrdíme přihlášku</b><span>Ověříme volné místo, nebo tě zapíšeme jako náhradníka.</span></li><li><b>Pošleme fakturu</b><span>Místo je rezervované po zaplacení.</span></li><li><b>Pokyny ke kempu</b><span>Před kempem pošleme, co si vzít s sebou.</span></li></ol></div>`:`<div class="thanks" tabindex="-1"><h3>Děkujeme, poptávka je odeslaná.</h3><p>Ozveme se ti na <b>${esc(v('mail'))}</b>, obvykle do jednoho pracovního dne.</p><ol class="next"><li><b>Ozveme se ti</b><span>Domluvíme termín úvodní konzultace.</span></li><li><b>Úvodní konzultace</b><span>Probereme, kde jsi teď a čeho chceš dosáhnout.</span></li><li><b>Návrh spolupráce</b><span>Doporučíme program nebo služby, které ti dávají smysl.</span></li></ol></div>`;
       track('generate_lead','Lead');
       box.firstElementChild.focus();
     }catch{
       err.innerHTML='Odeslání se nepovedlo. Zkus to prosím znovu, nebo nám napiš na <a href="mailto:'+BTP.email+'">'+BTP.email+'</a>.';
-      btn.disabled=false;btn.textContent='Odeslat nezávaznou poptávku';
+      btn.disabled=false;btn.textContent=termin?'Odeslat přihlášku':'Odeslat nezávaznou poptávku';
     }
   });
 });
@@ -450,7 +450,7 @@ const EN={
 'Individuální program na míru':'Custom individual program','Kemp':'Camp','VR trénink':'VR training','Poradenství':'Consulting',
 'Co chceš zlepšit':'What do you want to improve','(nepovinné)':'(optional)','Třeba pohyb v brankovišti, kondice před sezónou nebo výživa.':'For example crease movement, pre-season conditioning or nutrition.',
 'Zdravotní údaje sem prosím nepiš, probereme je osobně. U brankářů do 18 let posílá poptávku rodič nebo zákonný zástupce. Údaje použijeme jen k tomu, abychom se ozvali.':'Please do not write health information here; we will discuss it in person. For goalies under 18, the enquiry is sent by a parent or legal guardian. We use your details only to get back to you.',
-'Odeslat nezávaznou poptávku':'Send enquiry','Odesílám…':'Sending…',
+'Odeslat nezávaznou poptávku':'Send enquiry','Odeslat přihlášku':'Send registration','Děkujeme, přihláška je odeslaná.':'Thank you, your registration has been sent.','Potvrdíme přihlášku':'We confirm your registration','Ověříme volné místo, nebo tě zapíšeme jako náhradníka.':'We check for a free spot or add you to the waiting list.','Pošleme fakturu':'We send an invoice','Místo je rezervované po zaplacení.':'Your spot is reserved once paid.','Pokyny ke kempu':'Camp instructions','Před kempem pošleme, co si vzít s sebou.':'Before the camp we send you what to bring.','Odesílám…':'Sending…',
 'Doplň jméno a příjmení.':'Please enter your full name.','Vyber věkovou kategorii brankáře.':'Please select the goalie\'s age group.',
 'U brankářů do 18 let posílá poptávku rodič nebo zákonný zástupce. Přepni prosím „Kdo poptává“.':'For goalies under 18, the enquiry must be sent by a parent or legal guardian. Please change “Who is enquiring”.',
 'Zkontroluj e-mail.':'Please check your e-mail.','Zkontroluj telefon.':'Please check your phone number.',
