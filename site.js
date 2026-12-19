@@ -147,6 +147,8 @@ document.querySelectorAll('[data-refs]').forEach(el=>{
 });
 
 /* ===== kempy ===== */
+// proběhlé kempy se nezobrazují (od dalšího dne po termínu)
+{const t=new Date();t.setHours(0,0,0,0);BTP.kempy=BTP.kempy.filter(k=>{const[d,m,y]=k.datum.split('.').map(x=>parseInt(x,10));return new Date(y,m-1,d)>=t})}
 BTP.kempy.forEach(k=>{const n=(window.PRIHLASENI||{})[k.datum];if(k.kapacita&&Number.isInteger(n)){k.volno=Math.min(k.kapacita,Math.max(0,k.kapacita-n));k.stav=k.volno===0?'obsazeno':k.volno<=3?'poslední místa':'otevřeno'}});
 const mista=k=>k.volno!=null?` · volná místa: ${k.volno} z ${k.kapacita}`:k.kapacita?` · kapacita ${k.kapacita} brankářů`:'';
 document.querySelectorAll('[data-camps]').forEach(el=>{
