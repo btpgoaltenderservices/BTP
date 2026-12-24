@@ -4,10 +4,10 @@ window.KEMPY=[
   "datum": "29. 12. 2026",
   "typ": "Jednodenní",
   "misto": "Ice Arena Plzeň",
-  "vek": "U9–U14",
+  "vek": "",
   "cena": 1500,
   "stav": "otevřeno",
-  "kapacita": 9,
+  "kapacita": 6,
   "program": [
    [
     "6:30",
