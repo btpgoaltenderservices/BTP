@@ -6,7 +6,7 @@ window.KEMPY=[
   "misto": "Ice Arena Plzeň",
   "vek": "",
   "cena": 1500,
-  "stav": "otevřeno",
+  "stav": "obsazeno",
   "kapacita": 6,
   "program": [
    [
