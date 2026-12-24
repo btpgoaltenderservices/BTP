@@ -45,8 +45,8 @@ window.KEMPY=[
   "kapacita": 9,
   "program": [
    [
-    "7-8",
-    "led"
+    "7:00",
+    "- 8:00 led"
    ],
    [
     "8:15-9:15",
