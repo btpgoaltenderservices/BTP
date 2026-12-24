@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Správa kempů | BTP</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css?v=24">
+<style>
+main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+.adm-card{border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:18px;margin:0 0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.adm-card label{display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.adm-card .full{grid-column:1/-1}
+.adm-card input,.adm-card select,.adm-card textarea,#tok{width:100%;box-sizing:border-box;padding:8px;font:inherit}
+.adm-card textarea{min-height:120px}
+.adm-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+#msg{margin:12px 0;font-weight:600}
+#msg.err{color:#ff7a7a}
+</style>
+</head>
+<body>
+<main>
+<h1>Správa kempů</h1>
+
+<section id="login" hidden>
+  <p>Zadej GitHub token (jen pro repo BTP, oprávnění Contents: Read and write). Uloží se jen v tomto prohlížeči.</p>
+  <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
+  <div class="adm-bar"><button class="btn p" id="prihlasit">Přihlásit</button></div>
+</section>
+
+<section id="app" hidden>
+  <p class="small">Proběhlé kempy se na webu samy schovají den po termínu. Když vyplníš kapacitu i počet přihlášených, web sám ukáže volná místa a stav.</p>
+  <div id="seznam"></div>
+  <div class="adm-bar">
+    <button class="btn" id="pridat">+ Přidat kemp</button>
+    <button class="btn p" id="ulozit">Uložit na web</button>
+    <button class="btn" id="odhlasit">Odhlásit</button>
+  </div>
+</section>
+<p id="msg" role="status"></p>
+</main>
+
+<template id="tpl">
+<div class="adm-card">
+  <label>Datum<input type="date" data-k="datum" required></label>
+  <label>Typ<input data-k="typ" list="typy" placeholder="Jednodenní"></label>
+  <label>Místo<input data-k="misto" placeholder="Ice Arena Plzeň"></label>
+  <label>Věk<input data-k="vek" placeholder="U9–U14"></label>
+  <label>Cena (Kč)<input type="number" min="0" step="1" data-k="cena"></label>
+  <label>Kapacita<input type="number" min="0" step="1" data-k="kapacita"></label>
+  <label>Přihlášeno<input type="number" min="0" step="1" data-k="prihlaseno"></label>
+  <label>Stav (když není počet)<select data-k="stav"><option>otevřeno</option><option>poslední místa</option><option>obsazeno</option></select></label>
+  <label class="full">Harmonogram: každý řádek „čas popis“, např. 6:45–7:45 Led<textarea data-k="program"></textarea></label>
+  <label class="full">Poznámka (nepovinné)<textarea data-k="info" style="min-height:60px"></textarea></label>
+  <div class="full"><button class="btn" data-smazat>Smazat kemp</button></div>
+</div>
+</template>
+<datalist id="typy"><option value="Jednodenní"><option value="Vícedenní"></datalist>
+
+<script>
+const API='https://api.github.com/repos/btpgoaltenderservices/BTP/contents/';
+const $=id=>document.getElementById(id), msg=(t,err)=>{$('msg').textContent=t;$('msg').className=err?'err':''};
+let tok=localStorage.getItem('btp_gh_token')||'', sha={};
+
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64e=s=>{let r='';new TextEncoder().encode(s).forEach(b=>r+=String.fromCharCode(b));return btoa(r)};
+// '29. 12. 2026' <-> '2026-12-29'
+const toIso=d=>{const[a,b,c]=d.split('.').map(x=>parseInt(x,10));return c?`${c}-${String(b).padStart(2,'0')}-${String(a).padStart(2,'0')}`:''};
+const fromIso=s=>{const[y,m,d]=s.split('-').map(Number);return`${d}. ${m}. ${y}`};
+
+async function gh(path,body){
+  const r=await fetch(API+path,{method:body?'PUT':'GET',cache:'no-store',headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status===401?'Token neplatí nebo vypršel.':r.status===403||r.status===404?'Token nemá přístup k repu BTP (Contents: Read and write).':r.status===409?'Soubor mezitím změnil někdo jiný. Obnov stránku.':'GitHub chyba '+r.status);
+  return r.json();
+}
+
+function karta(k={}){
+  const el=$('tpl').content.firstElementChild.cloneNode(true),f=n=>el.querySelector(`[data-k="${n}"]`);
+  f('datum').value=k.datum?toIso(k.datum):'';
+  ['typ','misto','vek','info'].forEach(n=>f(n).value=k[n]||'');
+  f('cena').value=k.cena??'';f('kapacita').value=k.kapacita??'';f('prihlaseno').value=k.prihlaseno??'';
+  f('stav').value=k.stav||'otevřeno';
+  f('program').value=(k.program||[]).map(([t,co])=>t+' '+co).join('\n');
+  el.querySelector('[data-smazat]').onclick=()=>{if(confirm('Smazat tento kemp?'))el.remove()};
+  $('seznam').append(el);
+}
+
+async function nacti(){
+  msg('Načítám…');
+  const [k,p]=await Promise.all([gh('kempy.js'),gh('prihlaseni.js')]);
+  sha={kempy:k.sha,prihlaseni:p.sha};
+  const kempy=JSON.parse(b64d(k.content).match(/window\.KEMPY=([\s\S]*);/)[1]);
+  const pocty={};for(const m of b64d(p.content).matchAll(/['"]([^'"]+)['"]\s*:\s*(\d+)/g))pocty[m[1]]=+m[2];
+  $('seznam').innerHTML='';
+  kempy.forEach(k=>karta({...k,prihlaseno:pocty[k.datum]}));
+  $('login').hidden=true;$('app').hidden=false;msg('');
+}
+
+function sesbirej(){
+  const kempy=[],pocty={};
+  for(const el of $('seznam').children){
+    const v=n=>el.querySelector(`[data-k="${n}"]`).value.trim(),num=n=>v(n)===''?null:parseInt(v(n),10);
+    if(!v('datum'))throw new Error('Každý kemp musí mít datum.');
+    const datum=fromIso(v('datum'));
+    if(kempy.some(k=>k.datum===datum))throw new Error('Dva kempy mají stejné datum '+datum+'. Počty přihlášených se párují podle data.');
+    const k={datum,typ:v('typ'),misto:v('misto'),vek:v('vek'),cena:num('cena')??0,stav:v('stav')};
+    if(num('kapacita'))k.kapacita=num('kapacita');
+    k.program=v('program').split('\n').map(r=>r.trim()).filter(Boolean).map(r=>{const i=r.search(/\s/);return i<0?[r,'']:[r.slice(0,i),r.slice(i+1).trim()]});
+    if(v('info'))k.info=v('info');
+    kempy.push(k);
+    if(num('prihlaseno')!=null)pocty[datum]=num('prihlaseno');
+  }
+  kempy.sort((a,b)=>toIso(a.datum).localeCompare(toIso(b.datum)));
+  return {kempy,pocty};
+}
+
+$('prihlasit').onclick=async()=>{tok=$('tok').value.trim();try{await nacti();localStorage.setItem('btp_gh_token',tok)}catch(e){msg(e.message,1)}};
+$('odhlasit').onclick=()=>{localStorage.removeItem('btp_gh_token');location.reload()};
+$('pridat').onclick=()=>karta({typ:'Jednodenní'});
+$('ulozit').onclick=async()=>{
+  const btn=$('ulozit');
+  try{
+    const {kempy,pocty}=sesbirej();
+    btn.disabled=true;msg('Ukládám…');
+    const kTxt='// Kempy na webu. Upravuj přes admin.html. Ručně: měň jen hodnoty v uvozovkách a čísla.\nwindow.KEMPY='+JSON.stringify(kempy,null,1)+';\n';
+    const pTxt='// Počet přihlášených na kempy. Změň jen číslo za dvojtečkou a ulož přes „Commit changes“.\nwindow.PRIHLASENI={\n'+Object.entries(pocty).map(([d,n])=>`  '${d}': ${n},`).join('\n')+'\n};\n';
+    const r1=await gh('kempy.js',{message:'Kempy: úprava přes admin',content:b64e(kTxt),sha:sha.kempy,branch:'main'});
+    sha.kempy=r1.content.sha;
+    const r2=await gh('prihlaseni.js',{message:'Počty přihlášených: úprava přes admin',content:b64e(pTxt),sha:sha.prihlaseni,branch:'main'});
+    sha.prihlaseni=r2.content.sha;
+    msg('Uloženo. Na webu se změna objeví zhruba do 1–2 minut.');
+  }catch(e){msg(e.message,1)}finally{btn.disabled=false}
+};
+
+if(tok)nacti().catch(e=>{msg(e.message,1);$('login').hidden=false});else $('login').hidden=false;
+</script>
+</body>
+</html>

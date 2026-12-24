@@ -40,10 +40,7 @@ const BTP={
   // program (nepovinné): [['čas','co se děje'],…] – zobrazí se po rozkliknutí termínu; info (nepovinné): další text k termínu
   // {datum:'17. 1. 2027',typ:'Jednodenní',misto:'Praha',vek:'U11–U15',cena:1200,kapacita:8,stav:'otevřeno'|'poslední místa'|'obsazeno'}
   // počet přihlášených je v prihlaseni.js (podle data kempu); web z něj dopočítá volná místa i stav (3 a méně = poslední místa, 0 = obsazeno)
-  kempy:[
-    {datum:'29. 12. 2026',typ:'Jednodenní',misto:'Ice Arena Plzeň',vek:'U9–U14',cena:1500,kapacita:9,stav:'otevřeno',
-     program:[['6:30','Sraz'],['6:45–7:45','Led'],['8:15–9:15','Off-ice trénink'],['9:30','Videoanalýza'],['9:45','Protažení'],['10:00','Konec kempu']]}
-  ],
+  kempy:window.KEMPY||[], // data v kempy.js, upravuje se přes admin.html
 
   // Reference: zobrazí se, jen když nějaké jsou. {text:'…',autor:'Jméno, rodič brankáře U13'}
   reference:[],
