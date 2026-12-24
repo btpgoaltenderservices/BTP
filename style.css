@@ -98,7 +98,7 @@ img{max-width:100%;height:auto}
 .deep .steps span{color:var(--dmut)}
 
 /* programy */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px;align-items:start}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,2.6vw,30px);display:flex;flex-direction:column;gap:12px}
 .plan.rec{border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(201,150,31,.12)}
 .plan .tag{align-self:flex-start;background:var(--gold);color:#0d0d0d;font-weight:600;font-size:13px;padding:3px 12px;border-radius:20px}
@@ -113,6 +113,10 @@ img{max-width:100%;height:auto}
 .incl li{display:flex;gap:10px}
 .incl li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%230d0d0d' stroke-width='2.4'/%3E%3C/svg%3E") center/14px no-repeat}
 .plan .btn{margin-top:auto}
+.obsah{border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.obsah summary{font-size:16px;padding:12px 0}
+.obsah[open]{padding-bottom:8px}
+.obsah h4{font:800 14px/1.2 Saira,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--gtx);margin:14px 0 8px}
 .legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .legend div{border-left:4px solid var(--gold);padding:4px 0 4px 14px;font-size:15px;color:var(--mut)}
 .legend b{display:block;color:var(--ink);font-size:16px}
