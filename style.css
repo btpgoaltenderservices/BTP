@@ -148,13 +148,14 @@ img{max-width:100%;height:auto}
 .terms-list{display:grid;gap:14px;margin-top:28px}
 .term{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:8px 24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
 .term .d{font:800 20px/1.2 Saira,sans-serif}
+.term .cena{display:block;font:800 26px/1.2 Saira,sans-serif;color:var(--gtx);margin:4px 0 2px}
 .term .st{font-size:14px;font-weight:600}
 .empty{border:2px dashed var(--line);border-radius:14px;padding:clamp(24px,4vw,40px);text-align:center;margin-top:28px}
 .empty b{font:800 21px/1.3 Saira,sans-serif;display:block;margin-bottom:6px}
 .empty p{color:var(--mut);margin:0 auto 16px}
 .day{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-.day li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:2px 14px;padding:14px 0;border-top:1px solid var(--line)}
-.day time{font:800 18px/1.3 Saira,sans-serif;color:var(--gtx);grid-row:span 2}
+.day li{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:2px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.day time{white-space:nowrap;font:800 18px/1.3 Saira,sans-serif;color:var(--gtx);grid-row:span 2}
 .day span{color:var(--mut);font-size:15px}
 .bring{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
 .bring li{padding:10px 0;border-top:2px solid var(--gold);font-weight:500}

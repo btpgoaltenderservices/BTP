@@ -147,12 +147,13 @@ document.querySelectorAll('[data-refs]').forEach(el=>{
 // proběhlé kempy se nezobrazují (od dalšího dne po termínu)
 {const t=new Date();t.setHours(0,0,0,0);BTP.kempy=BTP.kempy.filter(k=>{const[d,m,y]=k.datum.split('.').map(x=>parseInt(x,10));return new Date(y,m-1,d)>=t})}
 BTP.kempy.forEach(k=>{const n=(window.PRIHLASENI||{})[k.datum];if(k.kapacita&&Number.isInteger(n)){k.volno=Math.min(k.kapacita,Math.max(0,k.kapacita-n));k.stav=k.volno===0?'obsazeno':k.volno<=3?'poslední místa':'otevřeno'}});
+const vek=k=>k.vek?esc(k.vek)+' · ':'';
 const mista=k=>k.volno!=null?` · volná místa: ${k.volno} z ${k.kapacita}`:k.kapacita?` · kapacita ${k.kapacita} brankářů`:'';
 document.querySelectorAll('[data-camps]').forEach(el=>{
   // termín se rozklikne: harmonogram, info a přihláška jen na tento kemp
   el.innerHTML=BTP.kempy.length?`<div class="terms-list">${BTP.kempy.map((k,i)=>{const full=k.stav==='obsazeno';return`<details class="term-d" id="kemp-${i}"><summary class="term">
     <div class="d">${esc(k.datum)}</div>
-    <div><b>${esc(k.typ)} kemp · ${esc(k.misto)}</b><br><span class="mut">${esc(k.vek)} · ${kc(k.cena)}${mista(k)}</span><br><span class="st">${esc(k.stav)}</span></div>
+    <div><b>${esc(k.typ)} kemp · ${esc(k.misto)}</b><br><span class="cena">${kc(k.cena)}</span><span class="mut">${vek(k)}${mista(k).replace(/^ · /,'')}</span><br><span class="st">${esc(k.stav)}</span></div>
     <span class="btn${full?'':' p'}">${full?'Zapsat jako náhradník':'Přihlásit se'}</span></summary>
     <div class="term-in"><div>
       ${k.program&&k.program.length?`<h3>Harmonogram</h3><ol class="day">${k.program.map(([t,co])=>`<li><time>${esc(t)}</time><b>${esc(co)}</b></li>`).join('')}</ol>`:''}
@@ -310,7 +311,7 @@ if(PAGE==='home'&&/^#(kempy|objednavka|balicky)$/.test(location.hash))location.r
 {
   const dt=s=>{const[d,m,y]=s.split('.').map(x=>parseInt(x,10));return new Date(y,m-1,d)},dnes=new Date();dnes.setHours(0,0,0,0);
   const k=BTP.kempy.filter(k=>k.stav!=='obsazeno'&&dt(k.datum)>=dnes).sort((a,b)=>dt(a.datum)-dt(b.datum))[0];
-  document.querySelectorAll('[data-kemp-pruh]').forEach(el=>{if(k)el.innerHTML=`<a class="pruh" href="kempy.html#kemp-${BTP.kempy.indexOf(k)}"><span class="eyebrow">Nejbližší kemp</span><b>${esc(k.datum)} · ${esc(k.misto)}</b><span>${esc(k.vek)} · ${kc(k.cena)}${mista(k)}</span><span class="more">Detail a přihláška →</span></a>`});
+  document.querySelectorAll('[data-kemp-pruh]').forEach(el=>{if(k)el.innerHTML=`<a class="pruh" href="kempy.html#kemp-${BTP.kempy.indexOf(k)}"><span class="eyebrow">Nejbližší kemp</span><b>${esc(k.datum)} · ${esc(k.misto)}</b><span>${vek(k)}${kc(k.cena)}${mista(k)}</span><span class="more">Detail a přihláška →</span></a>`});
   let byl=null;try{byl=sessionStorage.getItem('akce')}catch{}
   if(k&&!byl&&PAGE==='home'&&!document.querySelector('.consent'))setTimeout(()=>{
     const [d,m,y]=k.datum.split('.').map(x=>x.trim());
@@ -320,7 +321,7 @@ if(PAGE==='home'&&/^#(kempy|objednavka|balicky)$/.test(location.hash))location.r
       <p class="akce-typ">Brankářský kemp</p>
       <p class="akce-d">${esc(d)}. ${esc(m)}. <small>${esc(y)}</small></p>
       <p class="akce-m">${esc(k.misto)}</p>
-      <p class="akce-info">${esc(k.typ)} kemp · ${esc(k.vek)} · ${kc(k.cena)}${mista(k)}</p>
+      <p class="akce-info">${esc(k.typ)} kemp · ${vek(k)}<b>${kc(k.cena)}</b>${mista(k)}</p>
       <a class="btn p" href="kempy.html#kemp-${BTP.kempy.indexOf(k)}">Detail a přihláška</a>
     </div></div>`);
     const el=document.body.lastElementChild,zavri=()=>{el.remove();document.removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')zavri()};
