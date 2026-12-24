@@ -381,7 +381,7 @@ const EN={
 'Jak spolupráce funguje':'How working with us works','Od první konzultace k plánu, který se vyvíjí s tebou':'From the first consultation to a plan that grows with you',
 'Úvodní konzultace':'Initial consultation','Poznáme se a probereme, co od přípravy čekáš.':'We get to know each other and talk about what you expect from training.',
 'Zhodnocení stavu':'Assessment','Podíváme se, kde jsi teď na ledě i mimo něj.':'We look at where you are now, on and off the ice.',
-'Cíle a plán':'Goals and plan','Stanovíme cíle a připravíme individuální plán.':'We set goals and prepare an individual plan.',
+'Cíle a plán':'Goals and plan','Stanovíme cíle a připravíme plán přípravy podle zvoleného programu.':'We set goals and prepare a training plan based on your chosen program.',
 'Práce s týmem':'Working with the team','Specialisté pracují podle jednoho společného plánu.':'The specialists work from one shared plan.',
 'Vyhodnocení a úpravy':'Review and adjustments','Průběžně sledujeme posun a plán upravujeme.':'We track your progress and adjust the plan as we go.',
 'Konkrétní rozsah spolupráce závisí na zvoleném programu nebo službách.':'The exact scope depends on the program or services you choose.',
