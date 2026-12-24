@@ -41,7 +41,7 @@ window.KEMPY=[
   "misto": "Rychnov nad Kněžnou",
   "vek": "",
   "cena": 2000,
-  "stav": "otevřeno",
+  "stav": "poslední místa",
   "kapacita": 9,
   "program": [
    [
