@@ -3,9 +3,9 @@
   const API='https://eolksaupsjylbwylwqnr.supabase.co/rest/v1/rpc/',KEY='sb_publishable_aupmwbmNCBP40mw3KvKnog_Q-HVvMpq';
   const FOTO={'Josef':'josef.jpg','Vojtěch':'vojta.jpg','Jakub':'jakub.jpg'};
   const en=typeof LANG!=='undefined'&&LANG==='en';
-  const T=en?{open:'Message us',close:'Close',online:'We are online',later:'We will reply to your e-mail',hi:'Hi! Ask us anything about camps or training.',name:'Your name',mail:'Your e-mail',text:'Write a message…',send:'Send',err:'The message was not sent. Try again, or e-mail us.',
+  const T=en?{fresh:'New chat',sure:'Start a new chat? This conversation will disappear from this device.',open:'Message us',close:'Close',online:'We are online',later:'We will reply to your e-mail',hi:'Hi! Ask us anything about camps or training.',name:'Your name',mail:'Your e-mail',text:'Write a message…',send:'Send',err:'The message was not sent. Try again, or e-mail us.',
       legal:'We use your details only to reply. Please do not send health information. Under 18, write together with a parent.',gdpr:'Privacy policy',reply:'Replies appear here. If you leave, we can also answer by e-mail.'}
-    :{open:'Napiš nám',close:'Zavřít',online:'Jsme online',later:'Odpovíme ti na e-mail',hi:'Ahoj! Zeptej se nás na cokoli ke kempům a tréninkům.',name:'Jméno',mail:'E-mail',text:'Napiš zprávu…',send:'Odeslat',err:'Zpráva se neodeslala. Zkus to znovu, nebo nám napiš e-mail.',
+    :{fresh:'Nový chat',sure:'Začít nový chat? Tahle konverzace z tohoto zařízení zmizí.',open:'Napiš nám',close:'Zavřít',online:'Jsme online',later:'Odpovíme ti na e-mail',hi:'Ahoj! Zeptej se nás na cokoli ke kempům a tréninkům.',name:'Jméno',mail:'E-mail',text:'Napiš zprávu…',send:'Odeslat',err:'Zpráva se neodeslala. Zkus to znovu, nebo nám napiš e-mail.',
       legal:'Údaje použijeme jen k odpovědi. Zdravotní údaje sem nepiš. Do 18 let piš spolu s rodičem.',gdpr:'Ochrana údajů',reply:'Odpověď se ukáže tady. Když odejdeš, můžeme odepsat i na e-mail.'};
   const store={get:k=>{try{return localStorage.getItem(k)||''}catch{return ''}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
   let token=store.get('chat'),open=false,msgs=[],online=false,agent='',shown='';
@@ -21,6 +21,7 @@
 #chat .h{display:flex;gap:10px;align-items:center;background:#0d0d0d;color:#fff;padding:12px 14px}
 #chat .av{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#c9961f;color:#0d0d0d;display:grid;place-items:center;font-weight:800;flex:none}
 #chat .h b{display:block}#chat .h small{color:#b3ab9b}#chat .h .on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fbf5b;margin-right:6px}
+#chat .nc{margin-left:auto;background:none;border:1px solid #3a3528;border-radius:999px;color:#fff;font-size:12px;padding:4px 10px;flex:none}#chat .nc:not([hidden])+.x{margin-left:0}
 #chat .x{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;line-height:1;padding:4px 8px}
 #chat .m{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f7f7f7}
 #chat .b{max-width:85%;padding:9px 13px;border-radius:14px;background:#fff;border:1px solid #e2ded5;white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start}
@@ -37,7 +38,7 @@
   const box=document.createElement('div');box.id='chat';
   box.innerHTML=`<button type="button" class="o">${T.open}<span class="dot" hidden></span></button>
   <div class="w" role="dialog" aria-label="Chat" hidden>
-    <div class="h"><span class="av-w"></span><div><b></b><small></small></div><button type="button" class="x" aria-label="${T.close}">×</button></div>
+    <div class="h"><span class="av-w"></span><div><b></b><small></small></div><button type="button" class="nc" hidden>${T.fresh}</button><button type="button" class="x" aria-label="${T.close}">×</button></div>
     <div class="m" aria-live="polite"></div>
     <form novalidate>
       <input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-999em">
@@ -61,6 +62,7 @@
     $('.h b').textContent=last?last.author:'Between The Pipes';
     const s=$('.h small');s.textContent=online||agent?(agent?'Online':T.online):T.later;s.className=online||agent?'on':'';
     f.elements.name.hidden=f.elements.mail.hidden=!!token;
+    $('.nc').hidden=!token;
     const sig=JSON.stringify(msgs.map(m=>m.id));
     if(sig!==shown||!msgs.length){
       shown=sig;const list=$('.m');
@@ -70,11 +72,14 @@
     if(open)store.set('chatSeen',String(lastId()));
     $('.dot').hidden=open||lastId()<=+store.get('chatSeen');
   }
+  function reset(){token='';msgs=[];store.set('chat','');store.set('chatSeen','')}
   async function load(){
     try{
       const r=await rpc('btp_chat_get',{p_token:token});
       online=r.online;msgs=r.msgs;agent=r.agent||'';
-      if(token&&!r.found){token='';store.set('chat','')} // konverzaci tým smazal
+      // konverzaci tým smazal, nebo se v ní týden nic nedělo: začíná se nanovo (v aplikaci zůstává)
+      const posledni=msgs[msgs.length-1];
+      if(token&&(!r.found||posledni&&Date.now()-Date.parse(posledni.at)>7*864e5))reset();
     }catch{}
     draw();
   }
@@ -82,6 +87,7 @@
   const plan=()=>{clearTimeout(timer);timer=setTimeout(async()=>{if(!document.hidden&&(open||token))await load();plan()},open?5000:60000)};
   const toggle=v=>{open=v;$('.w').hidden=!v;$('.o').hidden=v;if(v){draw();load();f.elements[token?'text':'name'].focus()}else draw();plan()};
   $('.o').onclick=()=>toggle(true);$('.x').onclick=()=>toggle(false);
+  $('.nc').onclick=()=>{if(confirm(T.sure)){reset();draw();f.elements.name.focus()}};
   box.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
   f.elements.text.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(pointer:fine)').matches){e.preventDefault();f.requestSubmit()}});
   f.addEventListener('input',()=>$('.e').hidden=true);
