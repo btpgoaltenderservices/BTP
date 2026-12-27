@@ -8,7 +8,7 @@
     :{open:'Napiš nám',close:'Zavřít',online:'Jsme online',later:'Odpovíme do jednoho pracovního dne',hi:'Ahoj! Zeptej se nás na cokoli ke kempům a tréninkům.',name:'Jméno',mail:'E-mail',text:'Napiš zprávu…',send:'Odeslat',err:'Zpráva se neodeslala. Zkus to znovu, nebo nám napiš e-mail.',
       legal:'Údaje použijeme jen k odpovědi. Zdravotní údaje sem nepiš. Do 18 let piš spolu s rodičem.',gdpr:'Ochrana údajů',reply:'Odpověď se ukáže tady. Když odejdeš, můžeme odepsat i na e-mail.'};
   const store={get:k=>{try{return localStorage.getItem(k)||''}catch{return ''}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
-  let token=store.get('chat'),open=false,msgs=[],online=false,shown='';
+  let token=store.get('chat'),open=false,msgs=[],online=false,agent='',shown='';
   const rpc=async(f,body)=>{const r=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json()};
 
   const css=document.createElement('style');
@@ -54,11 +54,12 @@
   const lastId=()=>msgs.filter(m=>m.team).reduce((a,m)=>Math.max(a,m.id),0);
 
   function draw(){
-    const last=[...msgs].reverse().find(m=>m.team),foto=last?FOTO[last.author]:'logo.png';
+    // kdo má konverzaci právě otevřenou, jinak kdo odpověděl naposled
+    const reply=[...msgs].reverse().find(m=>m.team),last=agent?{author:agent}:reply,foto=last?FOTO[last.author]:'logo.png';
     const av=foto?Object.assign(el('img','av'),{src:foto,alt:''}):el('span','av',last.author.slice(0,1));
     $('.av-w').replaceChildren(av);
     $('.h b').textContent=last?last.author:'Between The Pipes';
-    const s=$('.h small');s.textContent=online?T.online:T.later;s.className=online?'on':'';
+    const s=$('.h small');s.textContent=online||agent?(agent?'Online':T.online):T.later;s.className=online||agent?'on':'';
     f.elements.name.hidden=f.elements.mail.hidden=!!token;
     const sig=JSON.stringify(msgs.map(m=>m.id));
     if(sig!==shown||!msgs.length){
@@ -72,7 +73,7 @@
   async function load(){
     try{
       const r=await rpc('btp_chat_get',{p_token:token});
-      online=r.online;msgs=r.msgs;
+      online=r.online;msgs=r.msgs;agent=r.agent||'';
       if(token&&!r.found){token='';store.set('chat','')} // konverzaci tým smazal
     }catch{}
     draw();
