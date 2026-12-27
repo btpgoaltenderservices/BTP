@@ -1,7 +1,7 @@
 // Chat na webu. Zprávy jdou do aplikace BTP (sekce „Chat z webu“). Načítá ho site.js.
 (()=>{
   const API='https://eolksaupsjylbwylwqnr.supabase.co/rest/v1/rpc/',KEY='sb_publishable_aupmwbmNCBP40mw3KvKnog_Q-HVvMpq';
-  const FOTO={'Josef':'josef.jpg?v=4','Vojtěch':'vojta.jpg?v=4','Jakub':'jakub.jpg?v=4'};
+  const FOTO={'Josef':'josef.jpg?v=5','Vojtěch':'vojta.jpg?v=5','Jakub':'jakub.jpg?v=5'};
   const en=typeof LANG!=='undefined'&&LANG==='en';
   const T=en?{fresh:'New chat',sure:'Start a new chat? This conversation will disappear from this device.',open:'Message us',close:'Close',online:'We are online',later:'We will reply to your e-mail',hi:'Hi! Ask us anything about camps or training.',name:'Your name',mail:'Your e-mail',text:'Write a message…',send:'Send',err:'The message was not sent. Try again, or e-mail us.',
       legal:'We use your details only to reply. Please do not send health information. Under 18, write together with a parent.',gdpr:'Privacy policy',reply:'Replies appear here. If you leave, we can also answer by e-mail.'}
