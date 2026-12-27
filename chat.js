@@ -77,9 +77,9 @@
     try{
       const r=await rpc('btp_chat_get',{p_token:token});
       online=r.online;msgs=r.msgs;agent=r.agent||'';
-      // konverzaci tým smazal, nebo se v ní týden nic nedělo: začíná se nanovo (v aplikaci zůstává)
+      // konverzaci tým smazal, nebo se v ní 24 hodin nic nedělo: začíná se nanovo (v aplikaci zůstává)
       const posledni=msgs[msgs.length-1];
-      if(token&&(!r.found||posledni&&Date.now()-Date.parse(posledni.at)>7*864e5))reset();
+      if(token&&(!r.found||posledni&&Date.now()-Date.parse(posledni.at)>864e5))reset();
     }catch{}
     draw();
   }
