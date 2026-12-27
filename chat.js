@@ -1,0 +1,105 @@
+// Chat na webu. Zprávy jdou do aplikace BTP (sekce „Chat z webu“). Načítá ho site.js.
+(()=>{
+  const API='https://eolksaupsjylbwylwqnr.supabase.co/rest/v1/rpc/',KEY='sb_publishable_aupmwbmNCBP40mw3KvKnog_Q-HVvMpq';
+  const FOTO={'Josef':'josef.jpg','Vojtěch':'vojta.jpg','Jakub':'jakub.jpg'};
+  const en=typeof LANG!=='undefined'&&LANG==='en';
+  const T=en?{open:'Message us',close:'Close',online:'We are online',later:'We reply within one business day',hi:'Hi! Ask us anything about camps or training.',name:'Your name',mail:'Your e-mail',text:'Write a message…',send:'Send',err:'The message was not sent. Try again, or e-mail us.',
+      legal:'We use your details only to reply. Please do not send health information. Under 18, write together with a parent.',gdpr:'Privacy policy',reply:'Replies appear here. If you leave, we can also answer by e-mail.'}
+    :{open:'Napiš nám',close:'Zavřít',online:'Jsme online',later:'Odpovíme do jednoho pracovního dne',hi:'Ahoj! Zeptej se nás na cokoli ke kempům a tréninkům.',name:'Jméno',mail:'E-mail',text:'Napiš zprávu…',send:'Odeslat',err:'Zpráva se neodeslala. Zkus to znovu, nebo nám napiš e-mail.',
+      legal:'Údaje použijeme jen k odpovědi. Zdravotní údaje sem nepiš. Do 18 let piš spolu s rodičem.',gdpr:'Ochrana údajů',reply:'Odpověď se ukáže tady. Když odejdeš, můžeme odepsat i na e-mail.'};
+  const store={get:k=>{try{return localStorage.getItem(k)||''}catch{return ''}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
+  let token=store.get('chat'),open=false,msgs=[],online=false,shown='';
+  const rpc=async(f,body)=>{const r=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json()};
+
+  const css=document.createElement('style');
+  css.textContent=`#chat{position:fixed;right:16px;bottom:16px;z-index:15;font:15px/1.45 Barlow,system-ui,sans-serif;color:#0d0d0d}
+#chat *{box-sizing:border-box}#chat [hidden]{display:none!important}
+#chat button{font:inherit;cursor:pointer}
+#chat .o{position:relative;background:#0d0d0d;color:#fff;border:1px solid #c9961f;border-radius:999px;padding:12px 20px;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#chat .dot{position:absolute;top:-2px;right:-2px;width:13px;height:13px;border-radius:50%;background:#d22;border:2px solid #fff}
+#chat .w{display:flex;flex-direction:column;width:min(360px,calc(100vw - 24px));height:min(540px,calc(100dvh - 120px));background:#fff;border:1px solid #e2ded5;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#chat .h{display:flex;gap:10px;align-items:center;background:#0d0d0d;color:#fff;padding:12px 14px}
+#chat .av{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#c9961f;color:#0d0d0d;display:grid;place-items:center;font-weight:800;flex:none}
+#chat .h b{display:block}#chat .h small{color:#b3ab9b}#chat .h .on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fbf5b;margin-right:6px}
+#chat .x{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;line-height:1;padding:4px 8px}
+#chat .m{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f7f7f7}
+#chat .b{max-width:85%;padding:9px 13px;border-radius:14px;background:#fff;border:1px solid #e2ded5;white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start}
+#chat .b.me{align-self:flex-end;background:#0d0d0d;color:#fff;border-color:#0d0d0d}
+#chat .b small{display:block;color:#8a6410;font-weight:700}
+#chat .n{color:#55524b;font-size:13px;text-align:center}
+#chat form{display:grid;grid-template-columns:1fr;gap:8px;margin:0;padding:10px 12px 12px;background:#fff;border:0;border-top:1px solid #e2ded5;border-radius:0;box-shadow:none}
+#chat input,#chat textarea{width:100%;font:16px Barlow,system-ui,sans-serif;padding:9px 11px;border:1px solid #cfcabd;border-radius:10px;background:#fff;color:#0d0d0d;resize:none}
+#chat form button{background:#c9961f;border:0;border-radius:10px;padding:10px;font-weight:700;color:#0d0d0d}
+#chat .l{font-size:12px;color:#55524b;margin:0}#chat .l a{color:#8a6410}#chat .e{color:#b00;font-size:13px;margin:0}
+@media(max-width:900px){body.has-bar #chat{bottom:84px}}`;
+  document.head.append(css);
+
+  const box=document.createElement('div');box.id='chat';
+  box.innerHTML=`<button type="button" class="o">${T.open}<span class="dot" hidden></span></button>
+  <div class="w" role="dialog" aria-label="Chat" hidden>
+    <div class="h"><span class="av-w"></span><div><b></b><small></small></div><button type="button" class="x" aria-label="${T.close}">×</button></div>
+    <div class="m" aria-live="polite"></div>
+    <form novalidate>
+      <input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-999em">
+      <input name="name" placeholder="${T.name}" aria-label="${T.name}" autocomplete="name" maxlength="80">
+      <input name="mail" type="email" placeholder="${T.mail}" aria-label="${T.mail}" autocomplete="email" maxlength="120">
+      <textarea name="text" rows="2" placeholder="${T.text}" aria-label="${T.text}" maxlength="1000"></textarea>
+      <p class="e" role="alert" hidden></p>
+      <button type="submit">${T.send}</button>
+      <p class="l">${T.legal} <a href="ochrana-udaju.html">${T.gdpr}</a></p>
+    </form>
+  </div>`;
+  document.documentElement.append(box); // mimo body, ať se zprávy nepřekládají
+  const $=s=>box.querySelector(s),f=$('form'),el=(tag,cls,txt)=>{const e=document.createElement(tag);e.className=cls;if(txt!=null)e.textContent=txt;return e};
+  const lastId=()=>msgs.filter(m=>m.team).reduce((a,m)=>Math.max(a,m.id),0);
+
+  function draw(){
+    const last=[...msgs].reverse().find(m=>m.team),foto=last?FOTO[last.author]:'logo.png';
+    const av=foto?Object.assign(el('img','av'),{src:foto,alt:''}):el('span','av',last.author.slice(0,1));
+    $('.av-w').replaceChildren(av);
+    $('.h b').textContent=last?last.author:'Between The Pipes';
+    const s=$('.h small');s.textContent=online?T.online:T.later;s.className=online?'on':'';
+    f.elements.name.hidden=f.elements.mail.hidden=!!token;
+    const sig=JSON.stringify(msgs.map(m=>m.id));
+    if(sig!==shown||!msgs.length){
+      shown=sig;const list=$('.m');
+      list.replaceChildren(el('div','b',T.hi),...msgs.map(m=>{const b=el('div',m.team?'b':'b me');if(m.team)b.append(el('small','',m.author));b.append(document.createTextNode(m.text));return b}),...(msgs.length&&!msgs[msgs.length-1].team?[el('div','n',T.reply)]:[]));
+      list.scrollTop=list.scrollHeight;
+    }
+    if(open)store.set('chatSeen',String(lastId()));
+    $('.dot').hidden=open||lastId()<=+store.get('chatSeen');
+  }
+  async function load(){
+    try{
+      const r=await rpc('btp_chat_get',{p_token:token});
+      online=r.online;msgs=r.msgs;
+      if(token&&!r.found){token='';store.set('chat','')} // konverzaci tým smazal
+    }catch{}
+    draw();
+  }
+  let timer;
+  const plan=()=>{clearTimeout(timer);timer=setTimeout(async()=>{if(!document.hidden&&(open||token))await load();plan()},open?5000:60000)};
+  const toggle=v=>{open=v;$('.w').hidden=!v;$('.o').hidden=v;if(v){draw();load();f.elements[token?'text':'name'].focus()}else draw();plan()};
+  $('.o').onclick=()=>toggle(true);$('.x').onclick=()=>toggle(false);
+  box.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+  f.elements.text.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(pointer:fine)').matches){e.preventDefault();f.requestSubmit()}});
+  f.addEventListener('input',()=>$('.e').hidden=true);
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const btn=f.querySelector('button'),v=n=>f.elements[n].value.trim();
+    if(btn.disabled||v('hp'))return;
+    const missing=!token&&!v('name')?'name':!token&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('mail'))?'mail':!v('text')?'text':'';
+    if(missing){f.elements[missing].focus();return}
+    btn.disabled=true;
+    try{
+      const nova=!token;
+      token=await rpc('btp_chat_send',{p:{token,name:v('name'),mail:v('mail'),text:v('text')}});
+      store.set('chat',token);
+      // záložní upozornění e-mailem na novou konverzaci
+      if(nova&&typeof FORM_URL!=='undefined')fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3_KEY,subject:`Nová zpráva v chatu: ${v('name')}`,from_name:'Web BTP',email:v('mail'),replyto:v('mail'),zprava:`${v('text')}\n\nOdpověz v aplikaci BTP v sekci „Chat z webu“.\nE-mail: ${v('mail')}`})}).catch(()=>{});
+      f.elements.text.value='';await load();
+    }catch{$('.e').textContent=T.err;$('.e').hidden=false}
+    finally{btn.disabled=false}
+  });
+  draw();if(token)load();plan();
+})();

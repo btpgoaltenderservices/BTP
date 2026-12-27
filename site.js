@@ -373,7 +373,7 @@ const EN={
 'Kompenzační cvičení a regenerace':'Corrective exercise and recovery','Péče o kyčle, třísla a záda a regenerace po zátěži.':'Care for hips, groin and back, and recovery after training load.',
 'Sportovní výživa':'Sports nutrition','Individuální doporučení pro tréninkové a zápasové dny i regeneraci.':'Individual advice for training days, game days and recovery.',
 'Videoanalýza':'Video analysis','Rozbor záznamů ze zápasů a tréninků s trenérem brankářů.':'Game and practice footage reviewed with a goalie coach.',
-'Brankářské kempy':'Goalie camps','Web si z ní také načítá termíny kempů a ukládá do ní poptávky a přihlášky z formulářů, přičemž se zpracují i technické údaje, např. IP adresa.':'The website also loads camp dates from it and stores form enquiries and camp registrations in it, which also involves processing technical data such as your IP address.','Intenzivní dny na ledě i mimo něj s individuální zpětnou vazbou.':'Intensive days on and off the ice with individual feedback.',
+'Brankářské kempy':'Goalie camps','Pokud použijete chat, uloží se i klíč vaší konverzace.':'If you use the chat, the key to your conversation is stored too.','Chat na webu':'Website chat','Web si z ní také načítá termíny kempů a ukládá do ní poptávky, přihlášky z formulářů a zprávy z chatu, přičemž se zpracují i technické údaje, např. IP adresa.':'The website also loads camp dates from it and stores form enquiries, camp registrations and chat messages in it, which also involves processing technical data such as your IP address.','Intenzivní dny na ledě i mimo něj s individuální zpětnou vazbou.':'Intensive days on and off the ice with individual feedback.',
 'Termíny kempů →':'Camp dates →','Dále nabízíme VR trénink a poradenství.':'We also offer VR training and consulting.',
 'Napiš nám':'Write to us',', co tě zajímá.':' about what you are interested in.',
 'Proč BTP':'Why BTP','Brankářský výkon není jen o tom, co děláš na ledě.':'Goaltending performance is not only about what you do on the ice.',
@@ -532,3 +532,6 @@ if(LANG==='en'){
   // texty, které formulář a menu mění až po načtení
   new MutationObserver(ms=>ms.forEach(m=>m.type==='childList'?m.addedNodes.forEach(walk):m.type==='characterData'?txt(m.target):el(m.target))).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
 }
+
+/* ===== chat s týmem ===== */
+{const s=document.createElement('script');s.src='chat.js?v=1';document.body.append(s)}
