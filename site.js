@@ -158,8 +158,7 @@ document.querySelectorAll('[data-camps]').forEach(el=>{
     <div class="d"><b>${esc(den)}.</b><span>${esc(mes)}. ${esc(rok)}</span></div>
     <div class="inf"><div class="top"><span class="typ">${esc(k.typ)} kemp</span><span class="st">${esc(k.stav)}</span></div>
       <h3>${esc(k.misto)}</h3>
-      <div class="meta">${vek(k)}${mista(k).replace(/^ · /,'')}</div>
-      ${k.volno!=null?`<div class="kapa" aria-hidden="true"><i style="width:${Math.round((k.kapacita-k.volno)/k.kapacita*100)}%"></i></div>`:''}</div>
+      <div class="meta">${vek(k)}${mista(k).replace(/^ · /,'')}</div></div>
     <div class="buy"><span class="cena">${kc(k.cena)}</span><span class="btn${full?'':' p'}">${full?'Zapsat jako náhradník':'Přihlásit se'}</span></div></summary>
     <div class="term-in"><div>
       ${k.program&&k.program.length?`<h3>Harmonogram</h3><ol class="day">${k.program.map(([t,co])=>`<li><time>${esc(t)}</time><b>${esc(co)}</b></li>`).join('')}</ol>`:''}

@@ -163,9 +163,6 @@ img{max-width:100%;height:auto}
 .term .meta{font-size:15px;color:var(--mut)}
 .term .st{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid}
 .term.open .st{color:#2f9e5b}.term.low .st{color:#d98a12}.term.full .st{color:#d9534f}
-.term .kapa{height:6px;max-width:280px;margin-top:10px;border-radius:99px;background:rgba(127,127,127,.22);overflow:hidden}
-.term .kapa i{display:block;height:100%;background:var(--gold)}
-.term.full .kapa i{background:#d9534f}
 .term .buy{display:grid;gap:10px;justify-items:end}
 .term .cena{font:800 28px/1 Saira,sans-serif;color:var(--gtx);white-space:nowrap}
 .empty{border:2px dashed var(--line);border-radius:14px;padding:clamp(24px,4vw,40px);text-align:center;margin-top:28px}
@@ -246,7 +243,7 @@ footer .fl img{width:52px;height:52px;border-radius:50%;background:#fff}
   .hero-img{max-width:200px;order:-1}
   .g3,.plans,.legend{grid-template-columns:minmax(0,1fr)}
   .plans{max-width:520px}
-  .term{grid-template-columns:76px minmax(0,1fr);padding:16px;gap:14px}.term .d{height:76px;align-self:start}.term .d b{font-size:30px}.term .d span{font-size:11px}.term .buy{grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center;justify-items:stretch;gap:14px;border-top:1px solid var(--line);padding-top:14px}.term .buy .btn{justify-content:center;text-align:center}
+  .term{grid-template-columns:76px minmax(0,1fr);padding:16px;gap:14px}.term .d{height:76px;align-self:start}.term .d b{font-size:30px}.term .d span{font-size:11px}.term .buy{grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center;justify-items:stretch;gap:14px}.term .buy .btn{justify-content:center;text-align:center}
   .day{grid-template-columns:minmax(0,1fr)}
   .bring{grid-template-columns:repeat(2,minmax(0,1fr))}
   /* fixní spodní CTA na mobilu */
