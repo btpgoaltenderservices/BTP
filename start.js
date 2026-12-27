@@ -1,10 +1,10 @@
 // Načte kempy z databáze (spravují se v aplikaci BTP) a pak spustí site.js.
 // Když databáze neodpoví, zůstane záložní seznam z kempy.js.
 (()=>{
-  const URL_='https://eolksaupsjylbwylwqnr.supabase.co/rest/v1/btp_camps?select=datum,typ,misto,vek,cena,kapacita,prihlaseno,stav,program,info&order=datum';
+  const URL_='https://eolksaupsjylbwylwqnr.supabase.co/rest/v1/btp_camps?select=id,datum,typ,misto,vek,cena,kapacita,prihlaseno,stav,program,info&order=datum';
   const KEY='sb_publishable_aupmwbmNCBP40mw3KvKnog_Q-HVvMpq'; // veřejný klíč, práva hlídá databáze
   const spust=()=>{
-    const s=document.createElement('script');s.src='site.js?v=66';
+    const s=document.createElement('script');s.src='site.js?v=67';
     s.onload=()=>{const el=location.hash&&document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()};
     document.body.append(s);
   };

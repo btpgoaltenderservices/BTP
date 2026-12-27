@@ -162,7 +162,7 @@ document.querySelectorAll('[data-camps]').forEach(el=>{
       ${k.program&&k.program.length?`<h3>Harmonogram</h3><ol class="day">${k.program.map(([t,co])=>`<li><time>${esc(t)}</time><b>${esc(co)}</b></li>`).join('')}</ol>`:''}
       ${k.info?`<p>${esc(k.info)}</p>`:''}
       <p class="mut">Co si vzít s sebou najdeš <a href="#sebou">níže na stránce</a>.</p>
-    </div><div><h3>${full?'Zápis náhradníka':'Přihláška na kemp'}</h3><div data-form="Kemp" data-termin="${esc(k.datum+' '+k.misto)}"></div></div></div>
+    </div><div><h3>${full?'Zápis náhradníka':'Přihláška na kemp'}</h3><div data-form="Kemp" data-termin="${esc(k.datum+' '+k.misto)}" data-camp="${esc(k.id||'')}"></div></div></div>
   </details>`}).join('')}</div>`
   :`<div class="empty"><b>Nové termíny připravujeme</b><p>Nech nám kontakt a ozveme se ti, jakmile termíny vypíšeme. Registrace zájmu je nezávazná.</p><a class="btn p" href="kontakt.html?p=Kemp">Chci vědět o nových termínech</a></div>`;
 });
@@ -172,6 +172,8 @@ document.querySelectorAll('[data-camps]').forEach(el=>{
 
 /* ===== formulář (Web3Forms) ===== */
 const FORM_URL='https://api.web3forms.com/submit';
+const LEAD_URL='https://eolksaupsjylbwylwqnr.supabase.co/rest/v1/rpc/btp_lead_send';
+const LEAD_KEY='sb_publishable_aupmwbmNCBP40mw3KvKnog_Q-HVvMpq'; // veřejný klíč: smí jen odeslat formulář
 const W3_KEY='e5b19679-61e1-4b6e-8081-e3d69b4a5f18'; // veřejný klíč Web3Forms: umí jen poslat zprávu na náš e-mail
 // CZ a SK mají 9 číslic, ostatní země 6–12; mezery a pomlčky se ignorují
 const telOk=(p,s)=>{const n=s.replace(/[\s-]/g,'');return /^\d{9}$/.test(n)};
@@ -213,9 +215,10 @@ document.querySelectorAll('[data-form]').forEach(box=>{
     const text=`Kdo poptává: ${typ}\nJméno: ${v('jmeno')}\nVěková kategorie: ${kat}\nZájem: ${v('prog')}${termin?'\nTermín kempu: '+termin+'\nSouhlas s fotkami na Instagram: '+(f.elements.foto.checked?'ANO':'NE'):''}\nE-mail: ${v('mail')}\nTelefon: ${v('telp')} ${v('tel')}\nCíle: ${v('cile')||'–'}\nOdkud přišel: ${SRC}`;
     btn.disabled=true;btn.textContent='Odesílám…';
     try{
-      const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3_KEY,botcheck:f.elements.botcheck.checked,subject:`Poptávka z webu: ${v('prog')} (${typ})`,from_name:'Web BTP',email:v('mail'),replyto:v('mail'),zprava:text})});
-      const j=await r.json().catch(()=>({}));
-      if(!r.ok||!j.success)throw 0;
+      // do aplikace BTP i e-mailem; stačí, když projde jedna cesta
+      const doAplikace=f.elements.botcheck.checked?Promise.reject():fetch(LEAD_URL,{method:'POST',headers:{apikey:LEAD_KEY,'Content-Type':'application/json'},body:JSON.stringify({p:{typ,jmeno:v('jmeno'),kat,mail:v('mail'),tel:v('telp')+' '+v('tel'),prog:v('prog'),termin,camp_id:box.dataset.camp||'',foto:!!f.elements.foto?.checked,cile:v('cile'),src:SRC}})}).then(r=>{if(!r.ok)throw 0});
+      const emailem=fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3_KEY,botcheck:f.elements.botcheck.checked,subject:`Poptávka z webu: ${v('prog')} (${typ})`,from_name:'Web BTP',email:v('mail'),replyto:v('mail'),zprava:text})}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw 0});
+      await Promise.any([doAplikace,emailem]);
       box.innerHTML=termin?`<div class="thanks" tabindex="-1"><h3>Děkujeme, přihláška je odeslaná.</h3><p>Ozveme se ti na <b>${esc(v('mail'))}</b>, obvykle do jednoho pracovního dne.</p><ol class="next"><li><b>Potvrdíme přihlášku</b><span>Ověříme volné místo, nebo tě zapíšeme jako náhradníka.</span></li><li><b>Pošleme fakturu</b><span>Místo je rezervované po zaplacení.</span></li><li><b>Pokyny ke kempu</b><span>Před kempem pošleme, co si vzít s sebou.</span></li></ol></div>`:`<div class="thanks" tabindex="-1"><h3>Děkujeme, poptávka je odeslaná.</h3><p>Ozveme se ti na <b>${esc(v('mail'))}</b>, obvykle do jednoho pracovního dne.</p><ol class="next"><li><b>Ozveme se ti</b><span>Domluvíme termín úvodní konzultace.</span></li><li><b>Úvodní konzultace</b><span>Probereme, kde jsi teď a čeho chceš dosáhnout.</span></li><li><b>Návrh spolupráce</b><span>Doporučíme program nebo služby, které ti dávají smysl.</span></li></ol></div>`;
       track('generate_lead','Lead');
       box.firstElementChild.focus();
@@ -370,7 +373,7 @@ const EN={
 'Kompenzační cvičení a regenerace':'Corrective exercise and recovery','Péče o kyčle, třísla a záda a regenerace po zátěži.':'Care for hips, groin and back, and recovery after training load.',
 'Sportovní výživa':'Sports nutrition','Individuální doporučení pro tréninkové a zápasové dny i regeneraci.':'Individual advice for training days, game days and recovery.',
 'Videoanalýza':'Video analysis','Rozbor záznamů ze zápasů a tréninků s trenérem brankářů.':'Game and practice footage reviewed with a goalie coach.',
-'Brankářské kempy':'Goalie camps','Web si z ní také načítá termíny kempů, přičemž se zpracují technické údaje, např. IP adresa.':'The website also loads camp dates from it, which involves processing technical data such as your IP address.','Intenzivní dny na ledě i mimo něj s individuální zpětnou vazbou.':'Intensive days on and off the ice with individual feedback.',
+'Brankářské kempy':'Goalie camps','Web si z ní také načítá termíny kempů a ukládá do ní poptávky a přihlášky z formulářů, přičemž se zpracují i technické údaje, např. IP adresa.':'The website also loads camp dates from it and stores form enquiries and camp registrations in it, which also involves processing technical data such as your IP address.','Intenzivní dny na ledě i mimo něj s individuální zpětnou vazbou.':'Intensive days on and off the ice with individual feedback.',
 'Termíny kempů →':'Camp dates →','Dále nabízíme VR trénink a poradenství.':'We also offer VR training and consulting.',
 'Napiš nám':'Write to us',', co tě zajímá.':' about what you are interested in.',
 'Proč BTP':'Why BTP','Brankářský výkon není jen o tom, co děláš na ledě.':'Goaltending performance is not only about what you do on the ice.',
