@@ -29,10 +29,10 @@ const BTP={
 
   // foto: 'foto/josef.webp' (poměr 4:5); bio, zkusenosti a certifikaty se zobrazí, jen když jsou vyplněné
   tym:[
-    {jmeno:'Josef Ešler',spec:'Spoluzakladatel · trenér brankářů · videoanalýza',role:'Vede tréninky na ledě a rozebírá s brankáři video ze zápasů i tréninků.',bio:'Brankáře trénuje třetím rokem, od kategorie U9 po U20. Zaměřuje se na techniku bruslení a klade důraz na detail. Práce s brankáři ho baví.',zkusenosti:['Litvínov – mládež do U17 a U20','Graz 99ers – U20 a ICEHL','Amarillo Wranglers – NAHL (USA)','Trenér brankářů U9–U20'],certifikaty:['Trenérská licence B (hráčská)','Trenérská licence C (brankářská)','Střední škola – sportovní management'],foto:'josef.jpg?v=5'},
+    {jmeno:'Josef Ešler',spec:'Spoluzakladatel · trenér brankářů · videoanalýza',role:'Vede tréninky na ledě a rozebírá s brankáři video ze zápasů i tréninků.',bio:'Brankáře trénuje třetím rokem, od kategorie U9 po U20. Zaměřuje se na techniku bruslení a klade důraz na detail. Práce s brankáři ho baví.',zkusenosti:['Litvínov – mládež do U17 a U20','Graz 99ers – U20 a ICEHL','Amarillo Wranglers – NAHL (USA)','Trenér brankářů U9–U20'],certifikaty:['Trenérská licence B (hráčská)','Trenérská licence C (brankářská)','Střední škola – sportovní management'],foto:'josef.jpg?v=6'},
     {jmeno:'Filip Krasanovský',spec:'Spoluzakladatel · trenér brankářů · videoanalýza',role:'Vede tréninky na ledě a rozebírá s brankáři video ze zápasů i tréninků.',bio:'Hokejové působení v českých i zahraničních klubech. Zkušenosti z USA, Ruska, Polska, Slovenska a Česka. V současnosti se věnuje trenérství brankářů a videoanalýze.',zkusenosti:['Pilsen Wolves – trenér brankářů U15, U16 a U18 (2026/27)','HC Plzeň – mládež U16–U20, mistr ČR U20 (2016/17)','El Paso Rhinos – WSHL (USA), mistr ligy','KRS Heilongjiang – MHL','Tsen Tou Jilin – VHL','HK 32 Liptovský Mikuláš – slovenská extraliga','HK Martin, HK Levice – 1. liga','HC 19 Humenné – vítěz slovenské 1. ligy (2022/23)','Cracovia Kraków – polská extraliga (2023/24)','SHKM Baník Hodonín – 2. liga (2025/26)'],certifikaty:['Trenérská licence C – brankářská','Trenérská licence C – mládež','Střední škola – sportovní manager'],foto:''},
-    {jmeno:'Vojtěch Ešler',spec:'Silově kondiční trenér',role:'Zodpovídá za silově kondiční přípravu brankářů s důrazem na rozvoj sportovní výkonnosti a prevenci zranění.',bio:'Silově kondičním trenérem je třetím rokem, pracuje s amatéry i profesionály. Deset let sám hrál hokej. Vzdělává se u zahraničních trenérů, kteří připravují hráče NHL.',zkusenosti:['FBC Strakonice – silově kondiční trenér','Individuální příprava amatérů i profesionálů','10 let v ledním hokeji'],certifikaty:['Westside Barbell – Personal Training & Athletic Coaching','Westside Barbell – Coaching Foundations | Level 1 Conjugate Pathway','Absolute Sport Science – Programming Strategist'],foto:'vojta.jpg?v=5'},
-    {jmeno:'Jakub Vajdečka',spec:'Výživový poradce',role:'Připravuje výživová doporučení pro tréninkové a zápasové dny i pro regeneraci.',bio:'Výživě se věnuje několik let a z původního nadšení se mu stala profese. Sám hraje fotbal, běhá a věnuje se silovému tréninku, proto má ke sportovní výživě blízko. Propojuje osobní zkušenosti s poznatky z vědeckých studií a odborné literatury a přednáší o racionální a sportovní výživě.',zkusenosti:[],certifikaty:['Profesní kvalifikace Výživový poradce – Fitness Institut','Autorizovaná osoba pro profesní kvalifikaci Výživový poradce – Ministerstvo zdravotnictví','Osobní trenér ve fitness – Trenérská škola Vajner'],foto:'jakub.jpg?v=5'}
+    {jmeno:'Vojtěch Ešler',spec:'Silově kondiční trenér',role:'Zodpovídá za silově kondiční přípravu brankářů s důrazem na rozvoj sportovní výkonnosti a prevenci zranění.',bio:'Silově kondičním trenérem je třetím rokem, pracuje s amatéry i profesionály. Deset let sám hrál hokej. Vzdělává se u zahraničních trenérů, kteří připravují hráče NHL.',zkusenosti:['FBC Strakonice – silově kondiční trenér','Individuální příprava amatérů i profesionálů','10 let v ledním hokeji'],certifikaty:['Westside Barbell – Personal Training & Athletic Coaching','Westside Barbell – Coaching Foundations | Level 1 Conjugate Pathway','Absolute Sport Science – Programming Strategist'],foto:'vojta.jpg?v=6'},
+    {jmeno:'Jakub Vajdečka',spec:'Výživový poradce',role:'Připravuje výživová doporučení pro tréninkové a zápasové dny i pro regeneraci.',bio:'Výživě se věnuje několik let a z původního nadšení se mu stala profese. Sám hraje fotbal, běhá a věnuje se silovému tréninku, proto má ke sportovní výživě blízko. Propojuje osobní zkušenosti s poznatky z vědeckých studií a odborné literatury a přednáší o racionální a sportovní výživě.',zkusenosti:[],certifikaty:['Profesní kvalifikace Výživový poradce – Fitness Institut','Autorizovaná osoba pro profesní kvalifikaci Výživový poradce – Ministerstvo zdravotnictví','Osobní trenér ve fitness – Trenérská škola Vajner'],foto:'jakub.jpg?v=6'}
     // {jmeno:'…',spec:'Fyzioterapeut',role:'…',bio:'',zkusenosti:[],certifikaty:[],foto:''}
   ],
 
@@ -154,10 +154,13 @@ const vek=k=>k.vek?esc(k.vek)+' · ':'';
 const mista=k=>k.volno!=null?` · volná místa: ${k.volno} z ${k.kapacita}`:k.kapacita?` · kapacita ${k.kapacita} brankářů`:'';
 document.querySelectorAll('[data-camps]').forEach(el=>{
   // termín se rozklikne: harmonogram, info a přihláška jen na tento kemp
-  el.innerHTML=BTP.kempy.length?`<div class="terms-list">${BTP.kempy.map((k,i)=>{const full=k.stav==='obsazeno';return`<details class="term-d" id="kemp-${i}"><summary class="term">
-    <div class="d">${esc(k.datum)}</div>
-    <div><b>${esc(k.typ)} kemp · ${esc(k.misto)}</b><br><span class="cena">${kc(k.cena)}</span><span class="mut">${vek(k)}${mista(k).replace(/^ · /,'')}</span><br><span class="st">${esc(k.stav)}</span></div>
-    <span class="btn${full?'':' p'}">${full?'Zapsat jako náhradník':'Přihlásit se'}</span></summary>
+  el.innerHTML=BTP.kempy.length?`<div class="terms-list">${BTP.kempy.map((k,i)=>{const full=k.stav==='obsazeno',[den,mes,rok]=k.datum.split('.').map(x=>x.trim()),stav=full?'full':k.stav==='poslední místa'?'low':'open';return`<details class="term-d" id="kemp-${i}"><summary class="term ${stav}">
+    <div class="d"><b>${esc(den)}.</b><span>${esc(mes)}. ${esc(rok)}</span></div>
+    <div class="inf"><div class="top"><span class="typ">${esc(k.typ)} kemp</span><span class="st">${esc(k.stav)}</span></div>
+      <h3>${esc(k.misto)}</h3>
+      <div class="meta">${vek(k)}${mista(k).replace(/^ · /,'')}</div>
+      ${k.volno!=null?`<div class="kapa" aria-hidden="true"><i style="width:${Math.round((k.kapacita-k.volno)/k.kapacita*100)}%"></i></div>`:''}</div>
+    <div class="buy"><span class="cena">${kc(k.cena)}</span><span class="btn${full?'':' p'}">${full?'Zapsat jako náhradník':'Přihlásit se'}</span></div></summary>
     <div class="term-in"><div>
       ${k.program&&k.program.length?`<h3>Harmonogram</h3><ol class="day">${k.program.map(([t,co])=>`<li><time>${esc(t)}</time><b>${esc(co)}</b></li>`).join('')}</ol>`:''}
       ${k.info?`<p>${esc(k.info)}</p>`:''}
@@ -534,4 +537,4 @@ if(LANG==='en'){
 }
 
 /* ===== chat s týmem ===== */
-{const s=document.createElement('script');s.src='chat.js?v=8';document.body.append(s)}
+{const s=document.createElement('script');s.src='chat.js?v=9';document.body.append(s)}
