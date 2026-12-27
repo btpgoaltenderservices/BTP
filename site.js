@@ -40,7 +40,7 @@ const BTP={
   // program (nepovinné): [['čas','co se děje'],…] – zobrazí se po rozkliknutí termínu; info (nepovinné): další text k termínu
   // {datum:'17. 1. 2027',typ:'Jednodenní',misto:'Praha',vek:'U11–U15',cena:1200,kapacita:8,stav:'otevřeno'|'poslední místa'|'obsazeno'}
   // počet přihlášených je v prihlaseni.js (podle data kempu); web z něj dopočítá volná místa i stav (3 a méně = poslední místa, 0 = obsazeno)
-  kempy:window.KEMPY||[], // data v kempy.js, upravuje se přes admin.html
+  kempy:window.KEMPY||[], // z databáze (start.js), spravuje se v aplikaci BTP; kempy.js je jen záloha
 
   // Reference: zobrazí se, jen když nějaké jsou. {text:'…',autor:'Jméno, rodič brankáře U13'}
   reference:[],
@@ -149,7 +149,7 @@ document.querySelectorAll('[data-refs]').forEach(el=>{
 /* ===== kempy ===== */
 // proběhlé kempy se nezobrazují (od dalšího dne po termínu)
 {const t=new Date();t.setHours(0,0,0,0);BTP.kempy=BTP.kempy.filter(k=>{const[d,m,y]=k.datum.split('.').map(x=>parseInt(x,10));return new Date(y,m-1,d)>=t})}
-BTP.kempy.forEach(k=>{const n=(window.PRIHLASENI||{})[k.datum];if(k.kapacita&&Number.isInteger(n)){k.volno=Math.min(k.kapacita,Math.max(0,k.kapacita-n));k.stav=k.volno===0?'obsazeno':k.volno<=3?'poslední místa':'otevřeno'}});
+BTP.kempy.forEach(k=>{const n=k.prihlaseno??(window.PRIHLASENI||{})[k.datum];if(k.kapacita&&Number.isInteger(n)){k.volno=Math.min(k.kapacita,Math.max(0,k.kapacita-n));k.stav=k.volno===0?'obsazeno':k.volno<=3?'poslední místa':'otevřeno'}});
 const vek=k=>k.vek?esc(k.vek)+' · ':'';
 const mista=k=>k.volno!=null?` · volná místa: ${k.volno} z ${k.kapacita}`:k.kapacita?` · kapacita ${k.kapacita} brankářů`:'';
 document.querySelectorAll('[data-camps]').forEach(el=>{
@@ -370,7 +370,7 @@ const EN={
 'Kompenzační cvičení a regenerace':'Corrective exercise and recovery','Péče o kyčle, třísla a záda a regenerace po zátěži.':'Care for hips, groin and back, and recovery after training load.',
 'Sportovní výživa':'Sports nutrition','Individuální doporučení pro tréninkové a zápasové dny i regeneraci.':'Individual advice for training days, game days and recovery.',
 'Videoanalýza':'Video analysis','Rozbor záznamů ze zápasů a tréninků s trenérem brankářů.':'Game and practice footage reviewed with a goalie coach.',
-'Brankářské kempy':'Goalie camps','Intenzivní dny na ledě i mimo něj s individuální zpětnou vazbou.':'Intensive days on and off the ice with individual feedback.',
+'Brankářské kempy':'Goalie camps','Web si z ní také načítá termíny kempů, přičemž se zpracují technické údaje, např. IP adresa.':'The website also loads camp dates from it, which involves processing technical data such as your IP address.','Intenzivní dny na ledě i mimo něj s individuální zpětnou vazbou.':'Intensive days on and off the ice with individual feedback.',
 'Termíny kempů →':'Camp dates →','Dále nabízíme VR trénink a poradenství.':'We also offer VR training and consulting.',
 'Napiš nám':'Write to us',', co tě zajímá.':' about what you are interested in.',
 'Proč BTP':'Why BTP','Brankářský výkon není jen o tom, co děláš na ledě.':'Goaltending performance is not only about what you do on the ice.',
