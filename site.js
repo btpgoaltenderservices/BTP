@@ -538,4 +538,4 @@ if(LANG==='en'){
 }
 
 /* ===== chat s týmem ===== */
-{const s=document.createElement('script');s.src='chat.js?v=10';document.body.append(s)}
+{const s=document.createElement('script');s.src='chat.js?v=11';document.body.append(s)}
