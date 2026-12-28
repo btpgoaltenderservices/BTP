@@ -40,6 +40,9 @@ img{max-width:100%;height:auto}
 .btn:hover{filter:brightness(1.08)}
 .btn[disabled]{opacity:.6;cursor:wait}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--gold);color:#0d0d0d;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .soon{display:inline-block;padding:4px 12px;border:1px solid var(--gtx);border-radius:999px;color:var(--gtx);font:700 13px/1.3 Saira,sans-serif;letter-spacing:.05em;text-transform:uppercase}
 .deep .soon{border-color:var(--gold);color:var(--gold)}
