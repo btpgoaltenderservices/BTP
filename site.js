@@ -29,10 +29,10 @@ const BTP={
 
   // foto: 'foto/josef.webp' (poměr 4:5); bio, zkusenosti a certifikaty se zobrazí, jen když jsou vyplněné
   tym:[
-    {jmeno:'Josef Ešler',spec:'Spoluzakladatel · trenér brankářů · videoanalýza',role:'Vede tréninky na ledě a rozebírá s brankáři video ze zápasů i tréninků.',bio:'Brankáře trénuje třetím rokem, od kategorie U9 po U20. Zaměřuje se na techniku bruslení a klade důraz na detail. Práce s brankáři ho baví.',zkusenosti:['Litvínov – mládež do U17 a U20','Graz 99ers – U20 a ICEHL','Amarillo Wranglers – NAHL (USA)','Trenér brankářů U9–U20'],certifikaty:['Trenérská licence B (hráčská)','Trenérská licence C (brankářská)','Střední škola – sportovní management'],foto:'josef.jpg?v=2'},
+    {jmeno:'Josef Ešler',spec:'Spoluzakladatel · trenér brankářů · videoanalýza',role:'Vede tréninky na ledě a rozebírá s brankáři video ze zápasů i tréninků.',bio:'Brankáře trénuje třetím rokem, od kategorie U9 po U20. Zaměřuje se na techniku bruslení a klade důraz na detail. Práce s brankáři ho baví.',zkusenosti:['Litvínov – mládež do U17 a U20','Graz 99ers – U20 a ICEHL','Amarillo Wranglers – NAHL (USA)','Trenér brankářů U9–U20'],certifikaty:['Trenérská licence B (hráčská)','Trenérská licence C (brankářská)','Střední škola – sportovní management'],foto:'josef.jpg?v=6'},
     {jmeno:'Filip Krasanovský',spec:'Spoluzakladatel · trenér brankářů · videoanalýza',role:'Vede tréninky na ledě a rozebírá s brankáři video ze zápasů i tréninků.',bio:'Hokejové působení v českých i zahraničních klubech. Zkušenosti z USA, Ruska, Polska, Slovenska a Česka. V současnosti se věnuje trenérství brankářů a videoanalýze.',zkusenosti:['Pilsen Wolves – trenér brankářů U15, U16 a U18 (2026/27)','HC Plzeň – mládež U16–U20, mistr ČR U20 (2016/17)','El Paso Rhinos – WSHL (USA), mistr ligy','KRS Heilongjiang – MHL','Tsen Tou Jilin – VHL','HK 32 Liptovský Mikuláš – slovenská extraliga','HK Martin, HK Levice – 1. liga','HC 19 Humenné – vítěz slovenské 1. ligy (2022/23)','Cracovia Kraków – polská extraliga (2023/24)','SHKM Baník Hodonín – 2. liga (2025/26)'],certifikaty:['Trenérská licence C – brankářská','Trenérská licence C – mládež','Střední škola – sportovní manager'],foto:''},
-    {jmeno:'Vojtěch Ešler',spec:'Silově kondiční trenér',role:'Zodpovídá za silově kondiční přípravu brankářů s důrazem na rozvoj sportovní výkonnosti a prevenci zranění.',bio:'Silově kondičním trenérem je třetím rokem, pracuje s amatéry i profesionály. Deset let sám hrál hokej. Vzdělává se u zahraničních trenérů, kteří připravují hráče NHL.',zkusenosti:['FBC Strakonice – silově kondiční trenér','Individuální příprava amatérů i profesionálů','10 let v ledním hokeji'],certifikaty:['Westside Barbell – Personal Training & Athletic Coaching','Westside Barbell – Coaching Foundations | Level 1 Conjugate Pathway','Absolute Sport Science – Programming Strategist'],foto:'vojta.jpg'},
-    {jmeno:'Jakub Vajdečka',spec:'Výživový poradce',role:'Připravuje výživová doporučení pro tréninkové a zápasové dny i pro regeneraci.',bio:'Výživě se věnuje několik let a z původního nadšení se mu stala profese. Sám hraje fotbal, běhá a věnuje se silovému tréninku, proto má ke sportovní výživě blízko. Propojuje osobní zkušenosti s poznatky z vědeckých studií a odborné literatury a přednáší o racionální a sportovní výživě.',zkusenosti:[],certifikaty:['Profesní kvalifikace Výživový poradce – Fitness Institut','Autorizovaná osoba pro profesní kvalifikaci Výživový poradce – Ministerstvo zdravotnictví','Osobní trenér ve fitness – Trenérská škola Vajner'],foto:'jakub.jpg'}
+    {jmeno:'Vojtěch Ešler',spec:'Silově kondiční trenér',role:'Zodpovídá za silově kondiční přípravu brankářů s důrazem na rozvoj sportovní výkonnosti a prevenci zranění.',bio:'Silově kondičním trenérem je třetím rokem, pracuje s amatéry i profesionály. Deset let sám hrál hokej. Vzdělává se u zahraničních trenérů, kteří připravují hráče NHL.',zkusenosti:['FBC Strakonice – silově kondiční trenér','Individuální příprava amatérů i profesionálů','10 let v ledním hokeji'],certifikaty:['Westside Barbell – Personal Training & Athletic Coaching','Westside Barbell – Coaching Foundations | Level 1 Conjugate Pathway','Absolute Sport Science – Programming Strategist'],foto:'vojta.jpg?v=6'},
+    {jmeno:'Jakub Vajdečka',spec:'Výživový poradce',role:'Připravuje výživová doporučení pro tréninkové a zápasové dny i pro regeneraci.',bio:'Výživě se věnuje několik let a z původního nadšení se mu stala profese. Sám hraje fotbal, běhá a věnuje se silovému tréninku, proto má ke sportovní výživě blízko. Propojuje osobní zkušenosti s poznatky z vědeckých studií a odborné literatury a přednáší o racionální a sportovní výživě.',zkusenosti:[],certifikaty:['Profesní kvalifikace Výživový poradce – Fitness Institut','Autorizovaná osoba pro profesní kvalifikaci Výživový poradce – Ministerstvo zdravotnictví','Osobní trenér ve fitness – Trenérská škola Vajner'],foto:'jakub.jpg?v=6'}
     // {jmeno:'…',spec:'Fyzioterapeut',role:'…',bio:'',zkusenosti:[],certifikaty:[],foto:''}
   ],
 
@@ -40,7 +40,7 @@ const BTP={
   // program (nepovinné): [['čas','co se děje'],…] – zobrazí se po rozkliknutí termínu; info (nepovinné): další text k termínu
   // {datum:'17. 1. 2027',typ:'Jednodenní',misto:'Praha',vek:'U11–U15',cena:1200,kapacita:8,stav:'otevřeno'|'poslední místa'|'obsazeno'}
   // počet přihlášených je v prihlaseni.js (podle data kempu); web z něj dopočítá volná místa i stav (3 a méně = poslední místa, 0 = obsazeno)
-  kempy:window.KEMPY||[], // data v kempy.js, upravuje se přes admin.html
+  kempy:window.KEMPY||[], // z databáze (start.js), spravuje se v aplikaci BTP; kempy.js je jen záloha
 
   // Reference: zobrazí se, jen když nějaké jsou. {text:'…',autor:'Jméno, rodič brankáře U13'}
   reference:[],
@@ -151,20 +151,22 @@ document.querySelectorAll('[data-refs]').forEach(el=>{
 /* ===== kempy ===== */
 // proběhlé kempy se nezobrazují (od dalšího dne po termínu)
 {const t=new Date();t.setHours(0,0,0,0);BTP.kempy=BTP.kempy.filter(k=>{const[d,m,y]=k.datum.split('.').map(x=>parseInt(x,10));return new Date(y,m-1,d)>=t})}
-BTP.kempy.forEach(k=>{const n=(window.PRIHLASENI||{})[k.datum];if(k.kapacita&&Number.isInteger(n)){k.volno=Math.min(k.kapacita,Math.max(0,k.kapacita-n));k.stav=k.volno===0?'obsazeno':k.volno<=3?'poslední místa':'otevřeno'}});
+BTP.kempy.forEach(k=>{const n=k.prihlaseno??(window.PRIHLASENI||{})[k.datum];if(k.kapacita&&Number.isInteger(n)){k.volno=Math.min(k.kapacita,Math.max(0,k.kapacita-n));k.stav=k.volno===0?'obsazeno':k.volno<=3?'poslední místa':'otevřeno'}});
 const vek=k=>k.vek?esc(k.vek)+' · ':'';
 const mista=k=>k.volno!=null?` · volná místa: ${k.volno} z ${k.kapacita}`:k.kapacita?` · kapacita ${k.kapacita} brankářů`:'';
 document.querySelectorAll('[data-camps]').forEach(el=>{
   // termín se rozklikne: harmonogram, info a přihláška jen na tento kemp
-  el.innerHTML=BTP.kempy.length?`<div class="terms-list">${BTP.kempy.map((k,i)=>{const full=k.stav==='obsazeno';return`<details class="term-d" id="kemp-${i}"><summary class="term">
-    <div class="d">${esc(k.datum)}</div>
-    <div><b>${esc(k.typ)} kemp · ${esc(k.misto)}</b><br><span class="cena">${kc(k.cena)}</span><span class="mut">${vek(k)}${mista(k).replace(/^ · /,'')}</span><br><span class="st">${esc(k.stav)}</span></div>
-    <span class="btn${full?'':' p'}">${full?'Zapsat jako náhradník':'Přihlásit se'}</span></summary>
+  el.innerHTML=BTP.kempy.length?`<div class="terms-list">${BTP.kempy.map((k,i)=>{const full=k.stav==='obsazeno',[den,mes,rok]=k.datum.split('.').map(x=>x.trim()),stav=full?'full':k.stav==='poslední místa'?'low':'open';return`<details class="term-d" id="kemp-${i}"><summary class="term ${stav}">
+    <div class="d"><b>${esc(den)}.</b><span>${esc(mes)}. ${esc(rok)}</span></div>
+    <div class="inf"><div class="top"><span class="typ">${esc(k.typ)} kemp</span><span class="st">${esc(k.stav)}</span></div>
+      <h3>${esc(k.misto)}</h3>
+      <div class="meta">${vek(k)}${mista(k).replace(/^ · /,'')}</div></div>
+    <div class="buy"><span class="cena">${kc(k.cena)}</span><span class="btn${full?'':' p'}">${full?'Zapsat jako náhradník':'Přihlásit se'}</span></div></summary>
     <div class="term-in"><div>
       ${k.program&&k.program.length?`<h3>Harmonogram</h3><ol class="day">${k.program.map(([t,co])=>`<li><time>${esc(t)}</time><b>${esc(co)}</b></li>`).join('')}</ol>`:''}
       ${k.info?`<p>${esc(k.info)}</p>`:''}
       <p class="mut">Co si vzít s sebou najdeš <a href="#sebou">níže na stránce</a>.</p>
-    </div><div><h3>${full?'Zápis náhradníka':'Přihláška na kemp'}</h3><div data-form="Kemp" data-termin="${esc(k.datum+' '+k.misto)}"></div></div></div>
+    </div><div><h3>${full?'Zápis náhradníka':'Přihláška na kemp'}</h3><div data-form="Kemp" data-termin="${esc(k.datum+' '+k.misto)}" data-camp="${esc(k.id||'')}"></div></div></div>
   </details>`}).join('')}</div>`
   :`<div class="empty"><b>Nové termíny připravujeme</b><p>Nech nám kontakt a ozveme se ti, jakmile termíny vypíšeme. Registrace zájmu je nezávazná.</p><a class="btn p" href="kontakt.html?p=Kemp">Chci vědět o nových termínech</a></div>`;
 });
@@ -174,6 +176,8 @@ document.querySelectorAll('[data-camps]').forEach(el=>{
 
 /* ===== formulář (Web3Forms) ===== */
 const FORM_URL='https://api.web3forms.com/submit';
+const LEAD_URL='https://eolksaupsjylbwylwqnr.supabase.co/rest/v1/rpc/btp_lead_send';
+const LEAD_KEY='sb_publishable_aupmwbmNCBP40mw3KvKnog_Q-HVvMpq'; // veřejný klíč: smí jen odeslat formulář
 const W3_KEY='e5b19679-61e1-4b6e-8081-e3d69b4a5f18'; // veřejný klíč Web3Forms: umí jen poslat zprávu na náš e-mail
 // CZ a SK mají 9 číslic, ostatní země 6–12; mezery a pomlčky se ignorují
 const telOk=(p,s)=>{const n=s.replace(/[\s-]/g,'');return /^\d{9}$/.test(n)};
@@ -215,9 +219,10 @@ document.querySelectorAll('[data-form]').forEach(box=>{
     const text=`Kdo poptává: ${typ}\nJméno: ${v('jmeno')}\nVěková kategorie: ${kat}\nZájem: ${v('prog')}${termin?'\nTermín kempu: '+termin+'\nSouhlas s fotkami na Instagram: '+(f.elements.foto.checked?'ANO':'NE'):''}\nE-mail: ${v('mail')}\nTelefon: ${v('telp')} ${v('tel')}\nCíle: ${v('cile')||'–'}\nOdkud přišel: ${SRC}`;
     btn.disabled=true;btn.textContent='Odesílám…';
     try{
-      const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3_KEY,botcheck:f.elements.botcheck.checked,subject:`Poptávka z webu: ${v('prog')} (${typ})`,from_name:'Web BTP',email:v('mail'),replyto:v('mail'),zprava:text})});
-      const j=await r.json().catch(()=>({}));
-      if(!r.ok||!j.success)throw 0;
+      // do aplikace BTP i e-mailem; stačí, když projde jedna cesta
+      const doAplikace=f.elements.botcheck.checked?Promise.reject():fetch(LEAD_URL,{method:'POST',headers:{apikey:LEAD_KEY,'Content-Type':'application/json'},body:JSON.stringify({p:{typ,jmeno:v('jmeno'),kat,mail:v('mail'),tel:v('telp')+' '+v('tel'),prog:v('prog'),termin,camp_id:box.dataset.camp||'',foto:!!f.elements.foto?.checked,cile:v('cile'),src:SRC}})}).then(r=>{if(!r.ok)throw 0});
+      const emailem=fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3_KEY,botcheck:f.elements.botcheck.checked,subject:`Poptávka z webu: ${v('prog')} (${typ})`,from_name:'Web BTP',email:v('mail'),replyto:v('mail'),zprava:text})}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw 0});
+      await Promise.any([doAplikace,emailem]);
       box.innerHTML=termin?`<div class="thanks" tabindex="-1"><h3>Děkujeme, přihláška je odeslaná.</h3><p>Ozveme se ti na <b>${esc(v('mail'))}</b>, obvykle do jednoho pracovního dne.</p><ol class="next"><li><b>Potvrdíme přihlášku</b><span>Ověříme volné místo, nebo tě zapíšeme jako náhradníka.</span></li><li><b>Pošleme fakturu</b><span>Místo je rezervované po zaplacení.</span></li><li><b>Pokyny ke kempu</b><span>Před kempem pošleme, co si vzít s sebou.</span></li></ol></div>`:`<div class="thanks" tabindex="-1"><h3>Děkujeme, poptávka je odeslaná.</h3><p>Ozveme se ti na <b>${esc(v('mail'))}</b>, obvykle do jednoho pracovního dne.</p><ol class="next"><li><b>Ozveme se ti</b><span>Domluvíme termín úvodní konzultace.</span></li><li><b>Úvodní konzultace</b><span>Probereme, kde jsi teď a čeho chceš dosáhnout.</span></li><li><b>Návrh spolupráce</b><span>Doporučíme program nebo služby, které ti dávají smysl.</span></li></ol></div>`;
       track('generate_lead','Lead');
       box.firstElementChild.focus();
@@ -372,7 +377,7 @@ const EN={
 'Kompenzační cvičení a regenerace':'Corrective exercise and recovery','Péče o kyčle, třísla a záda a regenerace po zátěži.':'Care for hips, groin and back, and recovery after training load.',
 'Sportovní výživa':'Sports nutrition','Individuální doporučení pro tréninkové a zápasové dny i regeneraci.':'Individual advice for training days, game days and recovery.',
 'Videoanalýza':'Video analysis','Rozbor záznamů ze zápasů a tréninků s trenérem brankářů.':'Game and practice footage reviewed with a goalie coach.',
-'Brankářské kempy':'Goalie camps','Intenzivní dny na ledě i mimo něj s individuální zpětnou vazbou.':'Intensive days on and off the ice with individual feedback.',
+'Brankářské kempy':'Goalie camps','Pokud použijete chat, uloží se i klíč vaší konverzace.':'If you use the chat, the key to your conversation is stored too.','Chat na webu':'Website chat','Web si z ní také načítá termíny kempů a ukládá do ní poptávky, přihlášky z formulářů a zprávy z chatu, přičemž se zpracují i technické údaje, např. IP adresa.':'The website also loads camp dates from it and stores form enquiries, camp registrations and chat messages in it, which also involves processing technical data such as your IP address.','Intenzivní dny na ledě i mimo něj s individuální zpětnou vazbou.':'Intensive days on and off the ice with individual feedback.',
 'Termíny kempů →':'Camp dates →','Dále nabízíme VR trénink a poradenství.':'We also offer VR training and consulting.',
 'Napiš nám':'Write to us',', co tě zajímá.':' about what you are interested in.',
 'Proč BTP':'Why BTP','Brankářský výkon není jen o tom, co děláš na ledě.':'Goaltending performance is not only about what you do on the ice.',
@@ -531,3 +536,6 @@ if(LANG==='en'){
   // texty, které formulář a menu mění až po načtení
   new MutationObserver(ms=>ms.forEach(m=>m.type==='childList'?m.addedNodes.forEach(walk):m.type==='characterData'?txt(m.target):el(m.target))).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
 }
+
+/* ===== chat s týmem ===== */
+{const s=document.createElement('script');s.src='chat.js?v=9';document.body.append(s)}
