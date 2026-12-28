@@ -4,9 +4,23 @@
   const FOTO={'Josef':'josef.jpg?v=6','Vojtěch':'vojta.jpg?v=6','Jakub':'jakub.jpg?v=6'};
   const en=typeof LANG!=='undefined'&&LANG==='en';
   const T=en?{fresh:'New chat',sure:'Start a new chat? This conversation will disappear from this device.',open:'Message us',close:'Close',online:'We are online',later:'We will reply to your e-mail',hi:'Hi! Ask us anything about camps or training.',name:'Your name',mail:'Your e-mail',text:'Write a message…',send:'Send',err:'The message was not sent. Try again, or e-mail us.',
-      legal:'We use your details only to reply. Please do not send health information. Under 18, write together with a parent.',gdpr:'Privacy policy',reply:'Replies appear here. If you leave, we can also answer by e-mail.'}
+      legal:'We use your details only to reply. Please do not send health information. Under 18, write together with a parent.',gdpr:'Privacy policy',reply:'Replies appear here. If you leave, we can also answer by e-mail.',pick:'Quick answers:',more:'Anything else? Pick a question or write to us below.'}
     :{fresh:'Nový chat',sure:'Začít nový chat? Tahle konverzace z tohoto zařízení zmizí.',open:'Napiš nám',close:'Zavřít',online:'Jsme online',later:'Odpovíme ti na e-mail',hi:'Ahoj! Zeptej se nás na cokoli ke kempům a tréninkům.',name:'Jméno',mail:'E-mail',text:'Napiš zprávu…',send:'Odeslat',err:'Zpráva se neodeslala. Zkus to znovu, nebo nám napiš e-mail.',
-      legal:'Údaje použijeme jen k odpovědi. Zdravotní údaje sem nepiš. Do 18 let piš spolu s rodičem.',gdpr:'Ochrana údajů',reply:'Odpověď se ukáže tady. Když odejdeš, můžeme odepsat i na e-mail.'};
+      legal:'Údaje použijeme jen k odpovědi. Zdravotní údaje sem nepiš. Do 18 let piš spolu s rodičem.',gdpr:'Ochrana údajů',reply:'Odpověď se ukáže tady. Když odejdeš, můžeme odepsat i na e-mail.',pick:'Rychlé odpovědi:',more:'Ještě něco? Vyber otázku, nebo nám napiš níže.'};
+  // rychlé odpovědi: počítají se z dat webu (ceny, kempy, programy), nic se neodesílá
+  const tr=t=>en&&typeof EN!=='undefined'&&EN[t]||t;
+  const dnes=new Date();dnes.setHours(0,0,0,0);
+  const QA=typeof BTP==='undefined'?[]:[
+    [en?'How much does training cost?':'Kolik stojí trénink?',()=>[BTP.sluzbyInfo.filter(x=>x.ceny.length).map(x=>tr(x.nazev)+': '+odCena(x)).join('\n'),'sluzby.html',en?'All services and prices':'Všechny služby a ceny']],
+    [en?'When is the next camp?':'Kdy je další kemp?',()=>{const k=BTP.kempy.filter(k=>{const[d,m,y]=k.datum.split('.').map(x=>parseInt(x,10));return new Date(y,m-1,d)>=dnes&&k.stav!=='obsazeno'})[0];
+      return k?[(en?'Next camp: ':'Nejbližší kemp: ')+k.datum+', '+k.misto+'\n'+kc(k.cena)+(k.volno!=null?(en?' · places left: ':' · volná místa: ')+k.volno+(en?' of ':' z ')+k.kapacita:''),'kempy.html',en?'Details and sign-up':'Detail a přihláška']
+        :[en?'No camp is open for sign-up right now. Leave us your contact and we will let you know about new dates.':'Teď nemáme vypsaný volný kemp. Nech nám kontakt a dáme ti vědět o nových termínech.','kontakt.html?p=Kemp',en?'Let me know about new dates':'Chci vědět o nových termínech']}],
+    [en?'What programs do you offer?':'Jaké máte programy?',()=>[AKT.map(p=>'BTP '+p.id+': '+kc(p.cena)+(en?' / month':' / měsíc')).join('\n')+(BTP.programyOd?(en?'\nStarting ':'\nSpouštíme od ')+(en?BTP.programyOd.replace(/^\S+/,m=>({ledna:"January",února:"February",března:"March",dubna:"April",května:"May",června:"June",července:"July",srpna:"August",září:"September",října:"October",listopadu:"November",prosince:"December"})[m]||m):BTP.programyOd)+'.':''),'programy.html',en?'What each program includes':'Co programy obsahují']],
+    [en?'Where do you train?':'Kde trénujete?',()=>[BTP.sluzbyInfo.filter(x=>x.misto).map(x=>tr(x.nazev)+': '+tr(x.misto)).join('\n'),'sluzby.html',en?'Services':'Služby']],
+    [en?'How do I sign up?':'Jak se přihlásit?',()=>[en?'For a camp, sign up at the date on the Camps page. For training or a program, send us an enquiry and we will usually reply within one working day.':'Na kemp se přihlásíš u termínu na stránce Kempy. Na trénink nebo program nám pošli nezávaznou poptávku, ozveme se obvykle do jednoho pracovního dne.','kontakt.html',en?'Send an enquiry':'Poslat poptávku']],
+    [en?'How do I pay?':'Jak se platí?',()=>[en?'In advance by invoice, due within 7 days of issue and no later than the start of the training or camp.':'Předem na fakturu se splatností 7 dní od vystavení, nejpozději do začátku tréninku nebo kempu.','podminky.html',en?'Terms and conditions':'Obchodní podmínky']]
+  ];
+  let qa=[]; // otázky a odpovědi jen v tomto okně
   const store={get:k=>{try{return localStorage.getItem(k)||''}catch{return ''}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
   let token=store.get('chat'),open=false,msgs=[],online=false,agent='',shown='';
   const rpc=async(f,body)=>{const r=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json()};
@@ -28,6 +42,10 @@
 #chat .b.me{align-self:flex-end;background:#0d0d0d;color:#fff;border-color:#0d0d0d}
 #chat .b small{display:block;color:#8a6410;font-weight:700}
 #chat .n{color:#55524b;font-size:13px;text-align:center}
+#chat .qs{display:flex;flex-wrap:wrap;gap:6px}
+#chat .q{background:#fff;border:1px solid #c9961f;color:#0d0d0d;border-radius:999px;padding:6px 12px;font-size:14px;text-align:left}
+#chat .q:hover{background:#c9961f}
+#chat .b a{color:#8a6410;font-weight:700}
 #chat form{display:grid;grid-template-columns:1fr;gap:8px;margin:0;padding:10px 12px 12px;background:#fff;border:0;border-top:1px solid #e2ded5;border-radius:0;box-shadow:none}
 #chat input,#chat textarea{width:100%;font:16px Barlow,system-ui,sans-serif;padding:9px 11px;border:1px solid #cfcabd;border-radius:10px;background:#fff;color:#0d0d0d;resize:none}
 #chat form button{background:#c9961f;border:0;border-radius:10px;padding:10px;font-weight:700;color:#0d0d0d}
@@ -63,10 +81,13 @@
     const s=$('.h small');s.textContent=online||agent?(agent?'Online':T.online):T.later;s.className=online||agent?'on':'';
     f.elements.name.hidden=f.elements.mail.hidden=!!token;
     $('.nc').hidden=!token;
-    const sig=JSON.stringify(msgs.map(m=>m.id));
+    const sig=JSON.stringify(msgs.map(m=>m.id))+qa.length+!!token;
     if(sig!==shown||!msgs.length){
       shown=sig;const list=$('.m');
-      list.replaceChildren(el('div','b',T.hi),...msgs.map(m=>{const b=el('div',m.team?'b':'b me');if(m.team)b.append(el('small','',m.author));b.append(document.createTextNode(m.text));return b}),...(msgs.length&&!msgs[msgs.length-1].team?[el('div','n',T.reply)]:[]));
+      const qaB=qa.flatMap(([q,[t,href,lab]])=>{const a=el('div','b',t+'\n');a.append(Object.assign(el('a','',lab+' →'),{href}));return[el('div','b me',q),a]});
+      const chips=!token&&QA.length?[el('div','n',qa.length?T.more:T.pick),Object.assign(el('div','qs'),{}),]:[];
+      if(chips.length)chips[1].append(...QA.filter(([q])=>!qa.some(x=>x[0]===q)).map(([q,fn])=>{const b=el('button','q',q);b.type='button';b.onclick=()=>{qa.push([q,fn()]);draw()};return b}));
+      list.replaceChildren(el('div','b',T.hi),...qaB,...chips,...msgs.map(m=>{const b=el('div',m.team?'b':'b me');if(m.team)b.append(el('small','',m.author));b.append(document.createTextNode(m.text));return b}),...(msgs.length&&!msgs[msgs.length-1].team?[el('div','n',T.reply)]:[]));
       list.scrollTop=list.scrollHeight;
     }
     if(open)store.set('chatSeen',String(lastId()));
