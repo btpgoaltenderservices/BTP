@@ -393,7 +393,7 @@ const EN={
 'Vyhodnocení a úpravy':'Review and adjustments','Průběžně sledujeme posun a plán upravujeme.':'We track your progress and adjust the plan as we go.',
 'Konkrétní rozsah spolupráce závisí na zvoleném programu nebo službách.':'The exact scope depends on the program or services you choose.',
 'Dlouhodobá spolupráce s celým týmem':'Long-term work with the whole team','Tři programy podle toho, jak velkou podporu chceš.':'Three programs, depending on how much support you want.',
-'Detail programů':'Program details','Za každým brankářem stojí celý tým':'Behind every goalie stands a whole team',
+'Detail programů':'Program details','Detail programů →':'Program details →','Kdy a jak lze od smlouvy odstoupit, najdeš v':'When and how you can withdraw from a contract is explained in the','obchodních podmínkách':'terms and conditions','. Od kempů a tréninků s pevně daným termínem nelze odstoupit ve 14denní lhůtě, platí pro ně pravidla zrušení.':'. Camps and sessions with a fixed date cannot be withdrawn from within 14 days; the cancellation rules apply to them.','Za každým brankářem stojí celý tým':'Behind every goalie stands a whole team',
 'BTP založili Josef Ešler a Filip Krasanovský, trenéři brankářů. Kolem sebe postavili tým specialistů na kondici a výživu.':'BTP was founded by goalie coaches Josef Ešler and Filip Krasanovský. They built a team of conditioning and nutrition advisors around them.',
 'Poznat tým':'Meet the team','Odborné vedení, které dává smysl i rodičům':'Expert guidance that makes sense to parents too',
 'Zátěž přiměřená věku, spolupráce s klubem a pravidelná komunikace s rodiči.':'Age-appropriate training load, cooperation with the club and regular communication with parents.',
@@ -538,4 +538,4 @@ if(LANG==='en'){
 }
 
 /* ===== chat s týmem ===== */
-{const s=document.createElement('script');s.src='chat.js?v=11';document.body.append(s)}
+{const s=document.createElement('script');s.src='chat.js?v=12';document.body.append(s)}

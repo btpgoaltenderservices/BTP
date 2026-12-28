@@ -51,7 +51,7 @@
 #chat input,#chat textarea{width:100%;font:16px Barlow,system-ui,sans-serif;padding:9px 11px;border:1px solid #cfcabd;border-radius:10px;background:#fff;color:#0d0d0d;resize:none}
 #chat form button{background:#c9961f;border:0;border-radius:10px;padding:10px;font-weight:700;color:#0d0d0d}
 #chat .l{font-size:12px;color:#55524b;margin:0}#chat .l a{color:#8a6410}#chat .e{color:#b00;font-size:13px;margin:0}
-@media(max-width:900px){body.has-bar #chat{bottom:84px}}`;
+@media(max-width:900px){body.has-bar~#chat{bottom:84px}}`;
   document.head.append(css);
 
   const box=document.createElement('div');box.id='chat';
