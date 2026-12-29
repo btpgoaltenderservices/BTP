@@ -77,9 +77,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const LANG=(()=>{let q=new URLSearchParams(location.search).get('lang');if(q!=='en'&&q!=='cs')q=null;try{if(q)localStorage.setItem('lang',q);return q||localStorage.getItem('lang')||'cs'}catch{return q||'cs'}})();
 const LHREF=(()=>{const u=new URL(location.href);u.searchParams.set('lang',LANG==='en'?'cs':'en');return u.search+u.hash})();
 {const m=document.querySelector('main');if(m){m.id=m.id||'obsah';m.tabIndex=-1;document.body.insertAdjacentHTML('afterbegin',`<a class="skip" href="#${m.id}">Přeskočit na obsah</a>`)}}
-const NAV=[['index.html#jak','Jak to funguje','jak'],['programy.html','Programy','programy'],['sluzby.html','Služby','sluzby'],['tym.html','Náš tým','tym'],['kempy.html','Kempy','kempy'],['rodice.html','Pro rodiče','rodice'],['kontakt.html','Kontakt','kontakt']];
+const NAV=[['/#jak','Jak to funguje','jak'],['programy.html','Programy','programy'],['sluzby.html','Služby','sluzby'],['tym.html','Náš tým','tym'],['kempy.html','Kempy','kempy'],['rodice.html','Pro rodiče','rodice'],['kontakt.html','Kontakt','kontakt']];
 document.getElementById('nav').innerHTML=`<div class="wrap">
-  <a class="logo" href="index.html"><img src="logo-web.png" alt="" width="44" height="44">Between The Pipes</a>
+  <a class="logo" href="/"><img src="logo-web.png" alt="" width="44" height="44">Between The Pipes</a>
   <nav class="links" id="links" aria-label="Hlavní menu">${NAV.map(([h,t,k])=>`<a href="${h}"${k===PAGE?' aria-current="page"':''}>${t}</a>`).join('')}${BTP.appUrl?`<a class="app" href="${BTP.appUrl}">Přihlásit do aplikace</a>`:''}</nav>
   <a class="lang" href="${LHREF}" lang="${LANG==='en'?'cs':'en'}" aria-label="${LANG==='en'?'Česky':'English'}">${LANG==='en'?'CZ':'EN'}</a>
   <a class="btn p" href="kontakt.html">Začít spolupráci</a>
