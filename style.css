@@ -384,10 +384,3 @@ footer .prov b{color:var(--ink)}
 .bk-r{display:flex;gap:10px;flex-wrap:wrap}
 .bk-z{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}
 .bk-l{margin-top:24px}
-
-/* úvod: fotka z tréninku jako pozadí */
-.hero-bg{background:linear-gradient(90deg,rgba(8,8,8,.9) 0%,rgba(8,8,8,.72) 45%,rgba(8,8,8,.3) 100%),url(hero.jpg) 70% 40%/cover no-repeat;color:#fff}
-.hero-bg h1,.hero-bg .lead{color:#fff}.hero-bg .lead{opacity:.9}
-.hero-bg .eyebrow,.hero-bg .zl{color:#e3b95c}.hero-bg .assure{color:rgba(255,255,255,.75)}
-.hero-bg .btn:not(.p){border-color:#fff;color:#fff}
-@media(max-width:900px){.hero-bg{background:linear-gradient(rgba(8,8,8,.82),rgba(8,8,8,.82)),url(hero.jpg) 60% 40%/cover no-repeat}}
