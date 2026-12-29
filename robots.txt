@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://btpgoaltenderservices.github.io/BTP/sitemap.xml
+Sitemap: https://btp-goalie.cz/sitemap.xml
