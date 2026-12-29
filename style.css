@@ -137,6 +137,7 @@ main:focus{outline:none}
 .member .ph img{width:100%;height:100%;object-fit:cover}
 .member .tx{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px}
 .member h3{font-size:19px;color:#fff}
+.member .mail{display:block;margin-top:4px;font-size:14px;color:var(--mut);overflow-wrap:anywhere}
 .member .spec{color:var(--gold);font-weight:600;font-size:14px;line-height:1.35}
 .member p{color:var(--dmut);font-size:15px;margin:0}
 .member ul{margin:4px 0 0;padding-left:18px;color:#d8d0c0;font-size:14px}
