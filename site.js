@@ -79,7 +79,7 @@ const LHREF=(()=>{const u=new URL(location.href);u.searchParams.set('lang',LANG=
 {const m=document.querySelector('main');if(m){m.id=m.id||'obsah';m.tabIndex=-1;document.body.insertAdjacentHTML('afterbegin',`<a class="skip" href="#${m.id}">Přeskočit na obsah</a>`)}}
 const NAV=[['index.html#jak','Jak to funguje','jak'],['programy.html','Programy','programy'],['sluzby.html','Služby','sluzby'],['tym.html','Náš tým','tym'],['kempy.html','Kempy','kempy'],['rodice.html','Pro rodiče','rodice'],['kontakt.html','Kontakt','kontakt']];
 document.getElementById('nav').innerHTML=`<div class="wrap">
-  <a class="logo" href="index.html"><img src="logo.png" alt="" width="44" height="44">Between The Pipes</a>
+  <a class="logo" href="index.html"><img src="logo-web.png" alt="" width="44" height="44">Between The Pipes</a>
   <nav class="links" id="links" aria-label="Hlavní menu">${NAV.map(([h,t,k])=>`<a href="${h}"${k===PAGE?' aria-current="page"':''}>${t}</a>`).join('')}${BTP.appUrl?`<a class="app" href="${BTP.appUrl}">Přihlásit do aplikace</a>`:''}</nav>
   <a class="lang" href="${LHREF}" lang="${LANG==='en'?'cs':'en'}" aria-label="${LANG==='en'?'Česky':'English'}">${LANG==='en'?'CZ':'EN'}</a>
   <a class="btn p" href="kontakt.html">Začít spolupráci</a>
@@ -96,7 +96,7 @@ if(PAGE!=='kontakt'){
   document.body.insertAdjacentHTML('beforeend','<div class="bar"><a class="btn p" href="kontakt.html">Domluvit nezávaznou konzultaci</a></div>');
 }
 document.getElementById('foot').innerHTML=`<div class="band"><div class="wrap">
-  <div><div class="fl"><img src="logo.png" alt="" width="52" height="52"><h2 class="h3" style="margin:0">Between The Pipes</h2></div><p>Komplexní příprava hokejových brankářů. Trénink na ledě, kondice, výživa, videoanalýza a kempy v jednom týmu.</p><p>Trénink na ledě v Plzni, kondiční příprava ve Strakonicích.</p>
+  <div><div class="fl"><img src="logo-web.png" alt="" width="52" height="52"><h2 class="h3" style="margin:0">Between The Pipes</h2></div><p>Komplexní příprava hokejových brankářů. Trénink na ledě, kondice, výživa, videoanalýza a kempy v jednom týmu.</p><p>Trénink na ledě v Plzni, kondiční příprava ve Strakonicích.</p>
     <div class="soc"><a href="${BTP.instagram}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="mailto:${BTP.email}" aria-label="E-mail ${BTP.email}" title="${BTP.email}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div></div>
 </div><div class="wrap copy"><p class="prov"><b>Provozovatelé:</b> ${BTP.provozovatele.map(p=>`${esc(p.jmeno)}, IČO ${esc(p.ico)}, ${esc(p.sidlo)}`).join(' · ')}<br><span>Oba jsme podnikatelé zapsaní v živnostenském rejstříku. Službu poskytuje a fakturuje ten z nás, který je uvedený v potvrzení objednávky nebo na faktuře. Nejsme plátci DPH.</span></p>© ${new Date().getFullYear()} Between The Pipes · <a href="ochrana-udaju.html">Ochrana osobních údajů</a> · <a href="podminky.html">Obchodní podmínky</a><br><a class="btn odst" href="odstoupeni.html">Odstoupit od smlouvy</a></div></div>`;
 
