@@ -98,7 +98,7 @@ if(PAGE!=='kontakt'){
 document.getElementById('foot').innerHTML=`<div class="band"><div class="wrap">
   <div><div class="fl"><img src="logo-web.png" alt="" width="52" height="52"><h2 class="h3" style="margin:0">Between The Pipes</h2></div><p>Komplexní příprava hokejových brankářů. Trénink na ledě, kondice, výživa, videoanalýza a kempy v jednom týmu.</p><p>Trénink na ledě v Plzni, kondiční příprava ve Strakonicích.</p>
     <div class="soc"><a href="${BTP.instagram}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="mailto:${BTP.email}" aria-label="E-mail ${BTP.email}" title="${BTP.email}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></div></div>
-</div><div class="wrap copy"><p class="prov"><b>Provozovatelé:</b> ${BTP.provozovatele.map(p=>`${esc(p.jmeno)}, IČO ${esc(p.ico)}, ${esc(p.sidlo)}`).join(' · ')}<br><span>Oba jsme podnikatelé zapsaní v živnostenském rejstříku. Službu poskytuje a fakturuje ten z nás, který je uvedený v potvrzení objednávky nebo na faktuře. Nejsme plátci DPH.</span></p>© ${new Date().getFullYear()} Between The Pipes · <a href="ochrana-udaju.html">Ochrana osobních údajů</a> · <a href="podminky.html">Obchodní podmínky</a><br><a class="btn odst" href="odstoupeni.html">Odstoupit od smlouvy</a></div></div>`;
+</div><div class="wrap copy"><p class="prov"><b>Provozovatelé:</b> ${BTP.provozovatele.map(p=>`${esc(p.jmeno)}, IČO ${esc(p.ico)}, ${esc(p.sidlo)}`).join(' · ')}<br><span>Oba jsme podnikatelé zapsaní v živnostenském rejstříku. Službu poskytuje a fakturuje ten z nás, který je uvedený v potvrzení objednávky nebo na faktuře. Nejsme plátci DPH.</span></p>© ${new Date().getFullYear()} Between The Pipes · <a href="ochrana-udaju.html">Ochrana osobních údajů</a> · <a href="podminky.html">Obchodní podmínky</a> · <a href="zrusit-termin.html">Zrušit termín</a><br><a class="btn odst" href="odstoupeni.html">Odstoupit od smlouvy</a></div></div>`;
 
 /* ===== programy ===== */
 const planCard=p=>`<article class="plan${p.rec?' rec':''}">
@@ -126,11 +126,11 @@ document.querySelectorAll('[data-sluzby]').forEach(el=>el.innerHTML=BTP.sluzbyIn
   <div class="sv-in">${x.popis?`<p class="for">${esc(x.popis)}</p>`:''}
   ${x.misto?`<p class="terms">Kde: <b>${esc(x.misto)}</b></p>`:''}
   ${x.ceny.length?x.ceny.map(([c,za])=>`<div class="price">${x.cca?(LANG==='en'?'approx. ':'cca '):''}${kc(c)} <small>/ ${esc(za)}</small></div>`).join(''):'<div class="price"><small>Cena po domluvě</small></div>'}
-  <a class="btn p" href="kontakt.html?p=${encodeURIComponent(x.nazev)}">Objednat</a></div>
+  <a class="btn p" href="kontakt.html?p=${encodeURIComponent(x.nazev)}" data-sl="${esc(x.nazev)}">Objednat</a></div>
 </details>`).join(''));
 
 /* ===== úvod: služby jako karty s cenou "od" ===== */
-document.querySelectorAll('[data-sluzby-mini]').forEach(el=>el.innerHTML=BTP.sluzbyInfo.map(x=>{return `<a class="svc-i" href="sluzby.html#${x.id}"><h3>${esc(x.nazev)}</h3>${x.misto?`<span class="mut">${esc(x.misto)}</span>`:''}<b>${odCena(x)}</b></a>`}).join(''));
+document.querySelectorAll('[data-sluzby-mini]').forEach(el=>el.innerHTML=BTP.sluzbyInfo.map(x=>{return `<a class="svc-i" href="sluzby.html#${x.id}" data-sl="${esc(x.nazev)}"><h3>${esc(x.nazev)}</h3>${x.misto?`<span class="mut">${esc(x.misto)}</span>`:''}<b>${odCena(x)}</b></a>`}).join(''));
 
 /* ===== tým ===== */
 const sil='<svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="38" r="22" fill="#3a3528"/><path d="M8 110 C10 78 30 66 50 66 C70 66 90 78 92 110Z" fill="#3a3528"/></svg>';
@@ -438,7 +438,7 @@ const EN={
 'Co balíček obsahuje':'What the package includes','Základ':'Basics','Strava':'Nutrition','Off-ice trénink':'Off-ice training','Přístup na Herohero zdarma':'Free Herohero access','Všeobecná brožura':'General booklet','Úvodní konzultace':'Initial consultation','Online konzultace 1× měsíčně':'Online consultation once a month','Recepty':'Recipes','Kalorické tabulky':'Calorie tables','Doporučené off-ice cviky a zásady, jak často trénovat':'Recommended off-ice exercises and how often to train','Doporučení k protažení a regeneraci po tréninku':'Advice on stretching and recovery after training','Individuální doporučení stravy pro tréninkové a zápasové dny':'Individual nutrition advice for training and game days','Struktura tréninku a týdenní plán':'Training structure and weekly plan','Konzultace 1× měsíčně':'Consultation once a month','Plán na měsíc':'Monthly plan','Online podpora a průběžné konzultace':'Online support and ongoing consultations','Týdenní plán':'Weekly plan','Online konzultace':'Online consultation','Měsíční plán zaměřený na konkrétní problém':'Monthly plan targeting a specific problem','Online diagnostika':'Online assessment','Průběžná konzultace':'Ongoing consultation',
 'Rozbor 1 zápasu měsíčně':'Breakdown of 1 game a month','Rozbor 2 zápasů měsíčně':'Breakdown of 2 games a month','Rozbor 4 zápasů měsíčně':'Breakdown of 4 games a month','Doporučení, na čem pracovat':'Advice on what to work on',
 'Doporučené cviky na trénink očí a reakce':'Recommended eye and reaction training exercises','Osobní test reakce a očí a doporučení, na čem pracovat':'In-person reaction and eye test with advice on what to work on','Osobní test reakce a očí a měsíční plán postavený na jeho výsledcích':'In-person reaction and eye test and a monthly plan built on the results',
-'Přeskočit na obsah':'Skip to content','Členové týmu':'Team members','Telefonní číslo':'Phone number','Výživový poradce':'Nutrition advisor','Výživě se věnuje několik let a z původního nadšení se mu stala profese. Sám hraje fotbal, běhá a věnuje se silovému tréninku, proto má ke sportovní výživě blízko. Propojuje osobní zkušenosti s poznatky z vědeckých studií a odborné literatury a přednáší o racionální a sportovní výživě.':'He has worked in nutrition for several years and turned his passion into a profession. He plays football, runs and does strength training himself, so sports nutrition is close to him. He combines personal experience with findings from scientific studies and professional literature, and gives talks on sensible and sports nutrition.','Profesní kvalifikace Výživový poradce – Fitness Institut':'Professional qualification Nutrition Advisor – Fitness Institut','Autorizovaná osoba pro profesní kvalifikaci Výživový poradce – Ministerstvo zdravotnictví':'Authorised person for the Nutrition Advisor professional qualification – Ministry of Health','Osobní trenér ve fitness – Trenérská škola Vajner':'Personal fitness trainer – Trenérská škola Vajner',
+'Objednat termín →':'Book a session →','Vybrat termín':'Pick a time','Objednat termín':'Book a session','Předchozí měsíc':'Previous month','Další měsíc':'Next month','Dny se zlatou tečkou mají volné termíny. Vyber den.':'Days with a gold dot have free times. Pick a day.','Jméno a příjmení brankáře':'Goalie\'s full name','Telefon':'Phone','Poznámka (nepovinné)':'Note (optional)','Rezervovat termín':'Book this time','Jiný termín':'Other time','Termín je rezervovaný':'Your time is booked','Hotovo':'Done','Zrušit termín':'Cancel a booking','E-mail z objednávky':'E-mail used for booking','Telefon z objednávky':'Phone used for booking','Najít moje termíny':'Find my bookings','Objednané termíny':'Booked sessions','Opravdu zrušit tento termín?':'Really cancel this booking?','Žádný budoucí objednaný termín jsme nenašli. Zkontroluj e-mail a telefon.':'No upcoming booking found. Check your e-mail and phone.','Méně než 48 hodin předem. Napiš nám nebo zavolej.':'Less than 48 hours ahead. Please message or call us.','Termín je zrušený. Děkujeme, že ses ozval včas.':'Your booking is cancelled. Thanks for letting us know in time.','Zavřít':'Close','Přeskočit na obsah':'Skip to content','Členové týmu':'Team members','Telefonní číslo':'Phone number','Výživový poradce':'Nutrition advisor','Výživě se věnuje několik let a z původního nadšení se mu stala profese. Sám hraje fotbal, běhá a věnuje se silovému tréninku, proto má ke sportovní výživě blízko. Propojuje osobní zkušenosti s poznatky z vědeckých studií a odborné literatury a přednáší o racionální a sportovní výživě.':'He has worked in nutrition for several years and turned his passion into a profession. He plays football, runs and does strength training himself, so sports nutrition is close to him. He combines personal experience with findings from scientific studies and professional literature, and gives talks on sensible and sports nutrition.','Profesní kvalifikace Výživový poradce – Fitness Institut':'Professional qualification Nutrition Advisor – Fitness Institut','Autorizovaná osoba pro profesní kvalifikaci Výživový poradce – Ministerstvo zdravotnictví':'Authorised person for the Nutrition Advisor professional qualification – Ministry of Health','Osobní trenér ve fitness – Trenérská škola Vajner':'Personal fitness trainer – Trenérská škola Vajner',
 'Specialisté, kteří o sobě vědí':'Specialists who work together',
 'BTP založili Josef Ešler a Filip Krasanovský, trenéři brankářů. Chtěli, aby brankář měl všechno na jednom místě, a tak kolem sebe postavili tým specialistů. Každý má svoji oblast a všichni pracují podle jednoho plánu.':'BTP was founded by goalie coaches Josef Ešler and Filip Krasanovský. They wanted goalies to have everything in one place, so they built a team of specialists around them. Each has their own area and everyone works from one plan.',
 'Vede tréninky na ledě a rozebírá s brankáři video ze zápasů i tréninků.':'Runs on-ice sessions and reviews game and practice video with goalies.',
@@ -536,6 +536,83 @@ if(LANG==='en'){
   walk(document.body);
   // texty, které formulář a menu mění až po načtení
   new MutationObserver(ms=>ms.forEach(m=>m.type==='childList'?m.addedNodes.forEach(walk):m.type==='characterData'?txt(m.target):el(m.target))).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
+}
+
+/* ===== objednání termínu: volné termíny vypisují specialisté v aplikaci BTP (Moje termíny) ===== */
+{
+const rpc=(fn,p)=>fetch('https://eolksaupsjylbwylwqnr.supabase.co/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:LEAD_KEY,'Content-Type':'application/json'},body:JSON.stringify(p||{})}).then(async r=>{const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.message||'Nepodařilo se spojit. Zkus to prosím znovu.');return j});
+const LOC=LANG==='en'?'en-GB':'cs-CZ',TZ={timeZone:'Europe/Prague'};
+const fD=d=>new Date(d).toLocaleDateString(LOC,{...TZ,weekday:'long',day:'numeric',month:'numeric'}),fT=d=>new Date(d).toLocaleTimeString(LOC,{...TZ,hour:'2-digit',minute:'2-digit'});
+const dk=d=>new Date(d).toLocaleDateString('en-CA',TZ); // YYYY-MM-DD v pražském čase
+const sel=document.querySelectorAll('[data-sl]');
+if(sel.length)rpc('btp_slots_free').then(all=>{
+  const by={};all.forEach(x=>(by[x.sluzba]??=[]).push(x));
+  sel.forEach(a=>{const xs=by[a.dataset.sl];if(!xs)return;
+    if(a.classList.contains('svc-i'))a.insertAdjacentHTML('beforeend','<span class="bk-o">Objednat termín →</span>');else a.textContent='Vybrat termín';
+    a.addEventListener('click',e=>{e.preventDefault();otevri(a.dataset.sl,xs,a)})});
+}).catch(()=>{});
+
+let dlg,back;
+const zavri=()=>{if(!dlg)return;dlg.remove();dlg=null;document.removeEventListener('keydown',esc_);back&&back.focus()};
+const esc_=e=>{if(e.key==='Escape')zavri()};
+function otevri(sl,xs,from){
+  back=from;let y,m,den=null;
+  const prvni=new Date(xs[0].starts_at);[y,m]=dk(prvni).split('-').map(Number);
+  dlg=document.createElement('div');dlg.className='bk';dlg.innerHTML='<div role="dialog" aria-modal="true" aria-labelledby="bk-h"><button class="bk-x" type="button" aria-label="Zavřít">×</button><div class="bk-in"></div></div>';
+  document.body.append(dlg);document.addEventListener('keydown',esc_);
+  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.bk-x'))zavri()});
+  const IN=dlg.querySelector('.bk-in');
+  const kal=()=>{
+    const dny=new Set(xs.map(x=>dk(x.starts_at)));
+    const pocet=new Date(y,m,0).getDate(),odsaz=(new Date(y,m-1,1).getDay()+6)%7,p2=n=>String(n).padStart(2,'0');
+    let g=(LANG==='en'?['Mo','Tu','We','Th','Fr','Sa','Su']:['po','út','st','čt','pá','so','ne']).map(h=>`<span class="bk-h">${h}</span>`).join('')+'<span></span>'.repeat(odsaz);
+    for(let i=1;i<=pocet;i++){const k=`${y}-${p2(m)}-${p2(i)}`,ok=dny.has(k);g+=`<button type="button" ${ok?`data-k="${k}" aria-pressed="${den===k}"`:'disabled'} aria-label="${fD(k+'T12:00')}${ok?' – volné termíny':''}">${i}</button>`}
+    const casy=den?xs.filter(x=>dk(x.starts_at)===den):[];
+    const mesic=new Date(y,m-1,1).toLocaleDateString(LOC,{month:'long',year:'numeric'});
+    IN.innerHTML=`<p class="eyebrow" style="margin:0">Objednat termín</p><h2 id="bk-h" class="h3" style="margin:4px 0 0">${esc(sl)}</h2>
+    <div class="bk-m"><button type="button" data-m="-1" aria-label="Předchozí měsíc">‹</button><b>${mesic}</b><button type="button" data-m="1" aria-label="Další měsíc">›</button></div>
+    <div class="bk-k">${g}</div>
+    ${den?`<h3 class="bk-d">${fD(den+'T12:00')}</h3><div class="bk-c">${casy.map(x=>`<button type="button" data-id="${x.id}">${fT(x.starts_at)}<small>${esc(x.kdo)} · ${x.minuty} min</small></button>`).join('')}</div>`:`<p class="mut" style="margin-top:14px">Dny se zlatou tečkou mají volné termíny. Vyber den.</p>`}`;
+  };
+  const form=x=>{
+    IN.innerHTML=`<div class="bk-s"><b>${esc(x.sluzba)}</b><br><span class="bk-cap">${fD(x.starts_at)}</span> · ${fT(x.starts_at)} · ${x.minuty} min<br><span class="mut">${esc(x.kdo)}${x.misto?' · '+esc(x.misto):''}</span></div>
+    <form class="bk-f" novalidate><label>Jméno a příjmení brankáře<input name="jmeno" required autocomplete="name" maxlength="80"></label><label>E-mail<input name="mail" type="email" required autocomplete="email" maxlength="120"></label><label>Telefon<input name="tel" type="tel" required autocomplete="tel" maxlength="30" placeholder="+420 777 123 456"></label><label>Poznámka (nepovinné)<textarea name="pozn" rows="2" maxlength="600"></textarea></label>
+    <label class="chk"><input type="checkbox" name="ok" required><span>Souhlasím s <a href="podminky.html" target="_blank">obchodními podmínkami</a> a beru na vědomí <a href="ochrana-udaju.html" target="_blank">zpracování osobních údajů</a>.</span></label>
+    <p class="err" role="alert"></p><div class="bk-r"><button class="btn p">Rezervovat termín</button><button class="btn" type="button" data-zpet>Jiný termín</button></div></form>`;
+    const f=IN.querySelector('form'),er=f.querySelector('.err');f.jmeno.focus();
+    f.onsubmit=async e=>{e.preventDefault();er.textContent='';
+      const v=k=>f.elements[k].value.trim();
+      if(v('jmeno').length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('mail'))||v('tel').replace(/\D/g,'').length<9){er.textContent='Vyplň jméno, platný e-mail a telefon.';return}
+      if(!f.ok.checked){er.textContent='Potvrď souhlas s obchodními podmínkami.';return}
+      const b=f.querySelector('.btn.p');b.disabled=true;b.textContent='Odesílám…';
+      try{const r=await rpc('btp_slot_book',{p:{id:x.id,jmeno:v('jmeno'),mail:v('mail'),tel:v('tel'),pozn:v('pozn'),src:SRC}});
+        xs.splice(xs.indexOf(x),1);track('generate_lead','Lead');
+        fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3_KEY,subject:`Rezervace: ${r.sluzba} ${fD(r.starts_at)} ${fT(r.starts_at)}`,from_name:'Web BTP',email:v('mail'),replyto:v('mail'),zprava:`Rezervace termínu\nSlužba: ${r.sluzba}\nTermín: ${fD(r.starts_at)} ${fT(r.starts_at)} (${r.minuty} min)\nSpecialista: ${r.kdo}\nMísto: ${r.misto}\nJméno: ${v('jmeno')}\nE-mail: ${v('mail')}\nTelefon: ${v('tel')}\nPoznámka: ${v('pozn')}`})}).catch(()=>{});
+        IN.innerHTML=`<div class="thanks"><h2 class="h3" style="margin-top:0">Termín je rezervovaný</h2><p>${esc(r.sluzba)}, <span class="bk-cap">${fD(r.starts_at)}</span> v ${fT(r.starts_at)}. ${esc(r.kdo)} dostal upozornění a ozve se ti s potvrzením a cenou.</p><p class="mut">Zrušit ho můžeš nejpozději 48 hodin předem na stránce <a href="zrusit-termin.html">Zrušit termín</a> (odkaz najdeš i v patičce webu).</p><button class="btn" type="button" data-zavri>Hotovo</button></div>`;
+        IN.querySelector('[data-zavri]').focus();
+      }catch(err){er.textContent=err.message;b.disabled=false;b.textContent='Rezervovat termín';if(/není volný/.test(err.message)){const i=xs.indexOf(x);if(i>=0)xs.splice(i,1)}}
+    };
+  };
+  IN.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.dataset.m){m+=+t.dataset.m;if(m<1){m=12;y--}if(m>12){m=1;y++}den=null;kal()}
+    else if(t.dataset.k){den=t.dataset.k;kal();IN.querySelector('.bk-c button')?.focus()}
+    else if(t.dataset.id)form(xs.find(x=>x.id===t.dataset.id));
+    else if('zpet' in t.dataset)kal();
+    else if('zavri' in t.dataset)zavri();
+  });
+  kal();dlg.querySelector('.bk-x').focus();
+}
+
+/* zrušení objednaného termínu klientem (nejpozději 48 h předem) */
+document.querySelectorAll('[data-zrusit]').forEach(box=>{
+  box.innerHTML=`<form class="bk-f" novalidate style="max-width:520px"><label>E-mail z objednávky<input name="mail" type="email" required autocomplete="email"></label><label>Telefon z objednávky<input name="tel" type="tel" required autocomplete="tel"></label><p class="err" role="alert"></p><button class="btn p">Najít moje termíny</button></form><div class="bk-l" aria-live="polite"></div>`;
+  const f=box.querySelector('form'),er=f.querySelector('.err'),L=box.querySelector('.bk-l');
+  const najdi=async()=>{const r=await rpc('btp_slot_mine',{p_mail:f.mail.value.trim(),p_tel:f.tel.value.trim()});
+    L.innerHTML=r.length?r.map(x=>`<div class="bk-z"><div><b>${esc(x.sluzba)}</b><br><span class="bk-cap">${fD(x.starts_at)}</span> · ${fT(x.starts_at)} · ${esc(x.kdo)}</div>${x.lze_zrusit?`<button class="btn" type="button" data-z="${x.id}">Zrušit termín</button>`:'<span class="mut">Méně než 48 hodin předem. Napiš nám nebo zavolej.</span>'}</div>`).join(''):'<p class="mut">Žádný budoucí objednaný termín jsme nenašli. Zkontroluj e-mail a telefon.</p>'};
+  f.onsubmit=async e=>{e.preventDefault();er.textContent='';try{await najdi()}catch(err){er.textContent=err.message}};
+  L.addEventListener('click',async e=>{const t=e.target.closest('[data-z]');if(!t||!confirm('Opravdu zrušit tento termín?'))return;t.disabled=true;
+    try{await rpc('btp_slot_cancel',{p_id:t.dataset.z,p_mail:f.mail.value.trim(),p_tel:f.tel.value.trim()});await najdi();L.insertAdjacentHTML('afterbegin','<p class="thanks" style="padding:14px 18px">Termín je zrušený. Děkujeme, že ses ozval včas.</p>')}catch(err){t.disabled=false;er.textContent=err.message}});
+});
 }
 
 /* ===== chat s týmem ===== */

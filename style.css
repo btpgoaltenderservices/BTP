@@ -356,3 +356,31 @@ footer .prov b{color:var(--ink)}
 
 /* tlačítko Odstoupit od smlouvy v patičce (§ 1830a OZ) */
 .copy .btn.odst{margin-top:12px;min-height:40px;padding:0 16px;font-size:14px;text-decoration:none;border:1px solid var(--gold);color:var(--ink)}
+
+/* objednání termínu (kalendář volných termínů) a zrušení */
+.svc-i .bk-o{font-size:14px;font-weight:700;color:var(--gtx)}
+.bk{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(13,13,13,.55)}
+.bk>div{position:relative;width:min(600px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);border-radius:16px;padding:clamp(18px,3vw,30px)}
+.bk-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:var(--card);font-size:26px;line-height:1;cursor:pointer;color:var(--ink)}
+.bk-m{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+.bk-m b{font:800 18px Saira,sans-serif;text-transform:capitalize}
+.bk-m button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;color:var(--ink)}
+.bk-k{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.bk-h{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase}
+.bk-k button{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);font:700 16px Barlow,sans-serif;cursor:pointer;color:var(--ink);position:relative}
+.bk-k button:disabled{background:none;border-color:transparent;color:#8a8273;cursor:default;font-weight:400}
+.bk-k button:not(:disabled)::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--gold)}
+.bk-k button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bk-d{margin:18px 0 0;font-size:17px;text-transform:capitalize}
+.bk-c{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bk-c button{padding:8px 16px;border-radius:10px;border:1.5px solid var(--gold);background:var(--card);font:700 17px Barlow,sans-serif;cursor:pointer;min-height:44px;color:var(--ink);text-align:left}
+.bk-c small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.bk-s{background:var(--deep);border-radius:10px;padding:14px 16px;margin:0 0 18px}
+.bk-cap{text-transform:capitalize}
+.bk-f{grid-template-columns:minmax(0,1fr);gap:14px}
+.bk .bk-f{background:none;border:0;padding:0}
+.bk-f label{display:grid;gap:6px;font-weight:600}
+.bk-f label.chk{display:flex;font-weight:400}
+.bk-r{display:flex;gap:10px;flex-wrap:wrap}
+.bk-z{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}
+.bk-l{margin-top:24px}
