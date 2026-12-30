@@ -143,12 +143,6 @@ document.querySelectorAll('[data-team]').forEach(el=>{
   </div></article>`).join('');
 });
 
-/* ===== reference (jen když existují) ===== */
-document.querySelectorAll('[data-refs]').forEach(el=>{
-  if(!BTP.reference.length){el.closest('section').hidden=true;return}
-  el.innerHTML=BTP.reference.map(r=>`<figure class="card"><blockquote style="margin:0">„${esc(r.text)}“</blockquote><figcaption class="mut">${esc(r.autor)}</figcaption></figure>`).join('');
-});
-
 /* ===== kempy ===== */
 // proběhlé kempy se nezobrazují (od dalšího dne po termínu)
 {const t=new Date();t.setHours(0,0,0,0);BTP.kempy=BTP.kempy.filter(k=>{const[d,m,y]=k.datum.split('.').map(x=>parseInt(x,10));return new Date(y,m-1,d)>=t})}
@@ -438,7 +432,7 @@ const EN={
 'Co balíček obsahuje':'What the package includes','Základ':'Basics','Strava':'Nutrition','Off-ice trénink':'Off-ice training','Přístup na Herohero zdarma':'Free Herohero access','Všeobecná brožura':'General booklet','Úvodní konzultace':'Initial consultation','Online konzultace 1× měsíčně':'Online consultation once a month','Recepty':'Recipes','Kalorické tabulky':'Calorie tables','Doporučené off-ice cviky a zásady, jak často trénovat':'Recommended off-ice exercises and how often to train','Doporučení k protažení a regeneraci po tréninku':'Advice on stretching and recovery after training','Individuální doporučení stravy pro tréninkové a zápasové dny':'Individual nutrition advice for training and game days','Struktura tréninku a týdenní plán':'Training structure and weekly plan','Konzultace 1× měsíčně':'Consultation once a month','Plán na měsíc':'Monthly plan','Online podpora a průběžné konzultace':'Online support and ongoing consultations','Týdenní plán':'Weekly plan','Online konzultace':'Online consultation','Měsíční plán zaměřený na konkrétní problém':'Monthly plan targeting a specific problem','Online diagnostika':'Online assessment','Průběžná konzultace':'Ongoing consultation',
 'Rozbor 1 zápasu měsíčně':'Breakdown of 1 game a month','Rozbor 2 zápasů měsíčně':'Breakdown of 2 games a month','Rozbor 4 zápasů měsíčně':'Breakdown of 4 games a month','Doporučení, na čem pracovat':'Advice on what to work on',
 'Doporučené cviky na trénink očí a reakce':'Recommended eye and reaction training exercises','Osobní test reakce a očí a doporučení, na čem pracovat':'In-person reaction and eye test with advice on what to work on','Osobní test reakce a očí a měsíční plán postavený na jeho výsledcích':'In-person reaction and eye test and a monthly plan built on the results',
-'Objednat termín →':'Book a session →','Vybrat termín':'Pick a time','Objednat termín':'Book a session','Předchozí měsíc':'Previous month','Další měsíc':'Next month','Dny se zlatou tečkou mají volné termíny. Vyber den.':'Days with a gold dot have free times. Pick a day.','Jméno a příjmení brankáře':'Goalie\'s full name','Telefon':'Phone','Poznámka (nepovinné)':'Note (optional)','Rezervovat termín':'Book this time','Jiný termín':'Other time','Termín je rezervovaný':'Your time is booked','Hotovo':'Done','Zrušit termín':'Cancel a booking','E-mail z objednávky':'E-mail used for booking','Telefon z objednávky':'Phone used for booking','Najít moje termíny':'Find my bookings','Objednané termíny':'Booked sessions','Opravdu zrušit tento termín?':'Really cancel this booking?','Žádný budoucí objednaný termín jsme nenašli. Zkontroluj e-mail a telefon.':'No upcoming booking found. Check your e-mail and phone.','Méně než 48 hodin předem. Napiš nám nebo zavolej.':'Less than 48 hours ahead. Please message or call us.','Termín je zrušený. Děkujeme, že ses ozval včas.':'Your booking is cancelled. Thanks for letting us know in time.','Zavřít':'Close','Přeskočit na obsah':'Skip to content','Členové týmu':'Team members','Telefonní číslo':'Phone number','Výživový poradce':'Nutrition advisor','Výživě se věnuje několik let a z původního nadšení se mu stala profese. Sám hraje fotbal, běhá a věnuje se silovému tréninku, proto má ke sportovní výživě blízko. Propojuje osobní zkušenosti s poznatky z vědeckých studií a odborné literatury a přednáší o racionální a sportovní výživě.':'He has worked in nutrition for several years and turned his passion into a profession. He plays football, runs and does strength training himself, so sports nutrition is close to him. He combines personal experience with findings from scientific studies and professional literature, and gives talks on sensible and sports nutrition.','Profesní kvalifikace Výživový poradce – Fitness Institut':'Professional qualification Nutrition Advisor – Fitness Institut','Autorizovaná osoba pro profesní kvalifikaci Výživový poradce – Ministerstvo zdravotnictví':'Authorised person for the Nutrition Advisor professional qualification – Ministry of Health','Osobní trenér ve fitness – Trenérská škola Vajner':'Personal fitness trainer – Trenérská škola Vajner',
+'Napsat referenci':'Write a review','Tvoje zkušenost s BTP':'Your experience with BTP','Podpis na webu':'Signature shown on the website','E-mail (nezveřejníme)':'E-mail (not published)','Souhlasím se zveřejněním textu a podpisu na webu BTP. Za brankáře do 18 let píše rodič.':'I agree to publishing the text and signature on the BTP website. For goalies under 18, a parent writes it.','Referenci zveřejníme po schválení. Smazání si můžeš kdykoli vyžádat.':'We publish reviews after approval. You can ask us to delete it at any time.','Odeslat referenci':'Send review','Děkujeme! Referenci jsme dostali a po schválení ji zveřejníme.':'Thank you! We received your review and will publish it after approval.','Napiš prosím aspoň jednu větu.':'Please write at least one sentence.','Vyplň prosím podpis.':'Please fill in the signature.','Potvrď prosím souhlas se zveřejněním.':'Please confirm consent to publishing.','Objednat termín →':'Book a session →','Vybrat termín':'Pick a time','Objednat termín':'Book a session','Předchozí měsíc':'Previous month','Další měsíc':'Next month','Dny se zlatou tečkou mají volné termíny. Vyber den.':'Days with a gold dot have free times. Pick a day.','Jméno a příjmení brankáře':'Goalie\'s full name','Telefon':'Phone','Poznámka (nepovinné)':'Note (optional)','Rezervovat termín':'Book this time','Jiný termín':'Other time','Termín je rezervovaný':'Your time is booked','Hotovo':'Done','Zrušit termín':'Cancel a booking','E-mail z objednávky':'E-mail used for booking','Telefon z objednávky':'Phone used for booking','Najít moje termíny':'Find my bookings','Objednané termíny':'Booked sessions','Opravdu zrušit tento termín?':'Really cancel this booking?','Žádný budoucí objednaný termín jsme nenašli. Zkontroluj e-mail a telefon.':'No upcoming booking found. Check your e-mail and phone.','Méně než 48 hodin předem. Napiš nám nebo zavolej.':'Less than 48 hours ahead. Please message or call us.','Termín je zrušený. Děkujeme, že ses ozval včas.':'Your booking is cancelled. Thanks for letting us know in time.','Zavřít':'Close','Přeskočit na obsah':'Skip to content','Členové týmu':'Team members','Telefonní číslo':'Phone number','Výživový poradce':'Nutrition advisor','Výživě se věnuje několik let a z původního nadšení se mu stala profese. Sám hraje fotbal, běhá a věnuje se silovému tréninku, proto má ke sportovní výživě blízko. Propojuje osobní zkušenosti s poznatky z vědeckých studií a odborné literatury a přednáší o racionální a sportovní výživě.':'He has worked in nutrition for several years and turned his passion into a profession. He plays football, runs and does strength training himself, so sports nutrition is close to him. He combines personal experience with findings from scientific studies and professional literature, and gives talks on sensible and sports nutrition.','Profesní kvalifikace Výživový poradce – Fitness Institut':'Professional qualification Nutrition Advisor – Fitness Institut','Autorizovaná osoba pro profesní kvalifikaci Výživový poradce – Ministerstvo zdravotnictví':'Authorised person for the Nutrition Advisor professional qualification – Ministry of Health','Osobní trenér ve fitness – Trenérská škola Vajner':'Personal fitness trainer – Trenérská škola Vajner',
 'Specialisté, kteří o sobě vědí':'Specialists who work together',
 'BTP založili Josef Ešler a Filip Krasanovský, trenéři brankářů. Chtěli, aby brankář měl všechno na jednom místě, a tak kolem sebe postavili tým specialistů. Každý má svoji oblast a všichni pracují podle jednoho plánu.':'BTP was founded by goalie coaches Josef Ešler and Filip Krasanovský. They wanted goalies to have everything in one place, so they built a team of specialists around them. Each has their own area and everyone works from one plan.',
 'Vede tréninky na ledě a rozebírá s brankáři video ze zápasů i tréninků.':'Runs on-ice sessions and reviews game and practice video with goalies.',
@@ -539,8 +533,8 @@ if(LANG==='en'){
 }
 
 /* ===== objednání termínu: volné termíny vypisují specialisté v aplikaci BTP (Moje termíny) ===== */
-{
 const rpc=(fn,p)=>fetch('https://eolksaupsjylbwylwqnr.supabase.co/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:LEAD_KEY,'Content-Type':'application/json'},body:JSON.stringify(p||{})}).then(async r=>{const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.message||'Nepodařilo se spojit. Zkus to prosím znovu.');return j});
+{
 const LOC=LANG==='en'?'en-GB':'cs-CZ',TZ={timeZone:'Europe/Prague'};
 const fD=d=>new Date(d).toLocaleDateString(LOC,{...TZ,weekday:'long',day:'numeric',month:'numeric'}),fT=d=>new Date(d).toLocaleTimeString(LOC,{...TZ,hour:'2-digit',minute:'2-digit'});
 const dk=d=>new Date(d).toLocaleDateString('en-CA',TZ); // YYYY-MM-DD v pražském čase
@@ -614,6 +608,36 @@ document.querySelectorAll('[data-zrusit]').forEach(box=>{
     try{await rpc('btp_slot_cancel',{p_id:t.dataset.z,p_mail:f.mail.value.trim(),p_tel:f.tel.value.trim()});await najdi();L.insertAdjacentHTML('afterbegin','<p class="thanks" style="padding:14px 18px">Termín je zrušený. Děkujeme, že ses ozval včas.</p>')}catch(err){t.disabled=false;er.textContent=err.message}});
 });
 }
+
+/* ===== reference: schválené z databáze; klient napíše novou, tým ji schválí v aplikaci (sekce Reference) ===== */
+document.querySelectorAll('[data-refs]').forEach(el=>{
+  const show=l=>{el.innerHTML=l.map(r=>`<figure class="card"><blockquote style="margin:0">„${esc(r.text)}“</blockquote><figcaption class="mut">${esc(r.autor)}</figcaption></figure>`).join('');el.hidden=!l.length};
+  show(BTP.reference);
+  rpc('btp_reviews_public').then(l=>show([...(l||[]),...BTP.reference])).catch(()=>{});
+  el.insertAdjacentHTML('afterend',`<details class="ref-n"><summary class="btn">Napsat referenci</summary>
+  <form class="ref-f" novalidate>
+    <label class="full">Tvoje zkušenost s BTP<textarea name="text" rows="4" maxlength="600" required></textarea></label>
+    <label>Podpis na webu<input name="autor" maxlength="80" placeholder="Petr N., rodič brankáře U13" required></label>
+    <label>E-mail (nezveřejníme)<input name="mail" type="email" maxlength="120" autocomplete="email"></label>
+    <label class="chk full"><input type="checkbox" name="souhlas"> Souhlasím se zveřejněním textu a podpisu na webu BTP. Za brankáře do 18 let píše rodič.</label>
+    <input name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="full small">Referenci zveřejníme po schválení. Smazání si můžeš kdykoli vyžádat. <span>Více v</span> <a href="ochrana-udaju.html">Zásadách ochrany osobních údajů</a>.</p>
+    <p class="err full" role="alert"></p>
+    <button class="btn p full">Odeslat referenci</button>
+  </form></details>`);
+  const f=el.parentNode.querySelector('.ref-f'),e=f.querySelector('.err');
+  f.addEventListener('submit',async ev=>{ev.preventDefault();e.textContent='';
+    if(f.web.value)return;
+    const text=f.text.value.trim(),autor=f.autor.value.trim();
+    if(text.length<10){e.textContent='Napiš prosím aspoň jednu větu.';f.text.focus();return}
+    if(autor.length<2){e.textContent='Vyplň prosím podpis.';f.autor.focus();return}
+    if(!f.souhlas.checked){e.textContent='Potvrď prosím souhlas se zveřejněním.';return}
+    const b=f.querySelector('button');b.disabled=true;
+    try{await rpc('btp_review_send',{p:{text,autor,mail:f.mail.value.trim(),souhlas:'true'}});
+      f.outerHTML='<p class="card" role="status">Děkujeme! Referenci jsme dostali a po schválení ji zveřejníme.</p>'}
+    catch(x){e.textContent=x.message;b.disabled=false}
+  });
+});
 
 /* ===== chat s týmem ===== */
 {const s=document.createElement('script');s.src='chat.js?v=12';document.body.append(s)}

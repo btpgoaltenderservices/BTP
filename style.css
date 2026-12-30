@@ -384,3 +384,7 @@ footer .prov b{color:var(--ink)}
 .bk-r{display:flex;gap:10px;flex-wrap:wrap}
 .bk-z{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}
 .bk-l{margin-top:24px}
+
+/* reference: formulář pro klienty */
+.ref-n{margin-top:20px}.ref-n>summary{list-style:none;width:max-content}.ref-n>summary::-webkit-details-marker{display:none}
+.ref-n[open]>summary{margin-bottom:16px}.ref-f textarea{resize:vertical}
