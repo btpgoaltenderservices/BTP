@@ -45,7 +45,7 @@ const BTP={
   // Reference: zobrazí se, jen když nějaké jsou. {text:'…',autor:'Jméno, rodič brankáře U13'}
   reference:[],
 
-  // Služby s cenou (stránka sluzby.html). cca:true = orientační cena; ceny:[[Kč,'za co']]
+  // Služby s cenou (stránka sluzby.html). pevna:true = cena bez „od“; ceny:[[Kč,'za co']]
   // provozovatelé (údaje z ARES, 14. 12. 2026); zobrazí se v patičce
   provozovatele:[
     {jmeno:'Josef Ešler',ico:'23035668',sidlo:'č.p. 44, 386 01 Přešťovice'},
@@ -53,10 +53,10 @@ const BTP={
   ],
   sluzbyInfo:[
     {id:'led',nazev:'Trénink na ledě',popis:'Technika zákroků, pohyb v brankovišti, čtení hry a řešení herních situací.',misto:'Ice Arena Košutka, Plzeň',cca:true,ceny:[[900,'trénink']]},
-    {id:'kondice',nazev:'Silově kondiční příprava',popis:'Síla, výbušnost, rychlost a pohybové schopnosti specifické pro brankáře.',misto:'Strakonice',ceny:[[600,'trénink']]},
-    {id:'kompenzace',nazev:'Kompenzační cvičení a regenerace',popis:'Péče o kyčle, třísla a záda a regenerace po zátěži.',misto:'Strakonice',ceny:[[600,'trénink']]},
+    {id:'kondice',pevna:true,nazev:'Silově kondiční příprava',popis:'Síla, výbušnost, rychlost a pohybové schopnosti specifické pro brankáře.',misto:'Strakonice',ceny:[[600,'trénink']]},
+    {id:'kompenzace',pevna:true,nazev:'Kompenzační cvičení a regenerace',popis:'Péče o kyčle, třísla a záda a regenerace po zátěži.',misto:'Strakonice',ceny:[[600,'trénink']]},
     {id:'vyziva',nazev:'Sportovní výživa',popis:'Individuální doporučení pro tréninkové a zápasové dny i regeneraci.',misto:'Online',cca:true,ceny:[[600,'online konzultace'],[5000,'jídelníček']]},
-    {id:'video',nazev:'Videoanalýza',popis:'Kompletní videorozbor zápasu: statistiky, analýza střel a jejich umístění.',misto:'',ceny:[[2000,'zápas']]},
+    {id:'video',pevna:true,nazev:'Videoanalýza',popis:'Kompletní videorozbor zápasu: statistiky, analýza střel a jejich umístění.',misto:'',ceny:[[2000,'zápas']]},
     {id:'vr',nazev:'VR trénink',popis:'Trénink ve virtuální realitě.',misto:'Plzeň nebo Strakonice, po domluvě',ceny:[[500,'hodina'],[300,'30 minut']]},
     {id:'poradenstvi',nazev:'Poradenství',popis:'',misto:'',ceny:[]}
   ],
@@ -121,11 +121,11 @@ document.querySelectorAll('[data-plans-from]').forEach(el=>el.textContent=(LETO?
 
 /* ===== služby ===== */
 // služby jako rozbalovací seznam: nahoře název a cena od, po rozkliknutí detail a objednávka
-const odCena=x=>{const c=x.ceny.map(p=>p[0]);return c.length?(c.length>1||x.cca?(LANG==='en'?'from ':'od '):'')+kc(Math.min(...c)):'Cena po domluvě'};
+const odCena=x=>{const c=x.ceny.map(p=>p[0]);return c.length?(x.pevna?'':LANG==='en'?'from ':'od ')+kc(Math.min(...c)):'Cena po domluvě'};
 document.querySelectorAll('[data-sluzby]').forEach(el=>el.innerHTML=BTP.sluzbyInfo.map(x=>`<details class="sv" id="${x.id}"><summary><span class="sv-n">${esc(x.nazev)}</span><span class="sv-c">${odCena(x)}</span></summary>
   <div class="sv-in">${x.popis?`<p class="for">${esc(x.popis)}</p>`:''}
   ${x.misto?`<p class="terms">Kde: <b>${esc(x.misto)}</b></p>`:''}
-  ${x.ceny.length?x.ceny.map(([c,za])=>`<div class="price">${x.cca?(LANG==='en'?'approx. ':'cca '):''}${kc(c)} <small>/ ${esc(za)}</small></div>`).join(''):'<div class="price"><small>Cena po domluvě</small></div>'}
+  ${x.ceny.length?x.ceny.map(([c,za])=>`<div class="price">${x.pevna?'':LANG==='en'?'from ':'od '}${kc(c)} <small>/ ${esc(za)}</small></div>`).join(''):'<div class="price"><small>Cena po domluvě</small></div>'}
   <a class="btn p" href="kontakt.html?p=${encodeURIComponent(x.nazev)}" data-sl="${esc(x.nazev)}">Objednat</a></div>
 </details>`).join(''));
 
