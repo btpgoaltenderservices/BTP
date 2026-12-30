@@ -53,8 +53,8 @@ const BTP={
   ],
   sluzbyInfo:[
     {id:'led',nazev:'Trénink na ledě',popis:'Technika zákroků, pohyb v brankovišti, čtení hry a řešení herních situací.',misto:'Ice Arena Košutka, Plzeň',cca:true,ceny:[[900,'trénink']]},
-    {id:'kondice',nazev:'Silově kondiční příprava',popis:'Síla, výbušnost, rychlost a pohybové schopnosti specifické pro brankáře.',misto:'Strakonice',ceny:[[500,'trénink']]},
-    {id:'kompenzace',nazev:'Kompenzační cvičení a regenerace',popis:'Péče o kyčle, třísla a záda a regenerace po zátěži.',misto:'Strakonice',ceny:[[500,'trénink']]},
+    {id:'kondice',nazev:'Silově kondiční příprava',popis:'Síla, výbušnost, rychlost a pohybové schopnosti specifické pro brankáře.',misto:'Strakonice',ceny:[[600,'trénink']]},
+    {id:'kompenzace',nazev:'Kompenzační cvičení a regenerace',popis:'Péče o kyčle, třísla a záda a regenerace po zátěži.',misto:'Strakonice',ceny:[[600,'trénink']]},
     {id:'vyziva',nazev:'Sportovní výživa',popis:'Individuální doporučení pro tréninkové a zápasové dny i regeneraci.',misto:'Online',cca:true,ceny:[[600,'online konzultace'],[5000,'jídelníček']]},
     {id:'video',nazev:'Videoanalýza',popis:'Kompletní videorozbor zápasu: statistiky, analýza střel a jejich umístění.',misto:'',ceny:[[2000,'zápas']]},
     {id:'vr',nazev:'VR trénink',popis:'Trénink ve virtuální realitě.',misto:'Plzeň nebo Strakonice, po domluvě',ceny:[[500,'hodina'],[300,'30 minut']]},
