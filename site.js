@@ -192,8 +192,8 @@ document.querySelectorAll('[data-form]').forEach(box=>{
     ${termin?`<input type="hidden" name="termin" value="${esc(termin)}"><p class="full small">Termín kempu: <b>${esc(termin)}</b></p>`:''}
     <label class="full">Co chceš zlepšit <span class="opt">(nepovinné)</span><textarea name="cile" maxlength="600" placeholder="Třeba pohyb v brankovišti, kondice před sezónou nebo výživa."></textarea></label>
     ${termin?`<label class="full chk"><input type="checkbox" name="foto"><span>Souhlasím se zveřejněním fotek a videí brankáře z kempu na Instagramu BTP. Souhlas je dobrovolný a lze ho kdykoli odvolat.</span></label>`:''}
-    <p class="full small">Zdravotní údaje sem prosím nepiš, probereme je osobně. U brankářů do 18 let posílá poptávku rodič nebo zákonný zástupce. Údaje použijeme jen k tomu, abychom se ozvali. <span>Více v</span> <a href="ochrana-udaju.html">Zásadách ochrany osobních údajů</a>.</p>
-    ${termin?'<p class="full small"><span>Odesláním přihlášky souhlasíš s</span> <a href="podminky.html">obchodními podmínkami</a>.</p>':''}
+    ${termin?`<label class="full chk"><input type="checkbox" name="info"><span>Beru na vědomí, že BTP zpracuje údaje k přihlášce a platbám (<a href="ochrana-udaju.html#kempy" target="_blank">zásady</a>).</span></label>
+    <p class="full small"><span>Odesláním přihlášky souhlasíš s</span> <a href="podminky.html">obchodními podmínkami</a>.</p>`:'<p class="full small">Zdravotní údaje sem prosím nepiš, probereme je osobně. U brankářů do 18 let posílá poptávku rodič nebo zákonný zástupce. Údaje použijeme jen k tomu, abychom se ozvali. <span>Více v</span> <a href="ochrana-udaju.html">Zásadách ochrany osobních údajů</a>.</p>'}
     <div class="full err" role="alert"></div>
     <div class="full"><button class="btn p" type="submit">${termin?'Odeslat přihlášku':'Odeslat nezávaznou poptávku'}</button></div>
   </form>`;
@@ -209,9 +209,10 @@ document.querySelectorAll('[data-form]').forEach(box=>{
       :!kat?['kat','Vyber věkovou kategorii brankáře.']
       :(typ==='Brankář'&&kat!==ADULT)?['typ','U brankářů do 18 let posílá poptávku rodič nebo zákonný zástupce. Přepni prosím „Kdo poptává“.']
       :!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('mail'))?['mail','Zkontroluj e-mail.']
-      :!telOk(v('telp'),v('tel'))?['tel','Zkontroluj telefon.']:null;
+      :!telOk(v('telp'),v('tel'))?['tel','Zkontroluj telefon.']
+      :(termin&&!f.elements.info.checked)?['info','Potvrď prosím informaci o zpracování údajů.']:null;
     if(bad){err.textContent=bad[1];const el=f.elements[bad[0]];(el instanceof RadioNodeList?el[0]:el).focus();return}
-    const text=`Kdo poptává: ${typ}\nJméno: ${v('jmeno')}\nVěková kategorie: ${kat}\nZájem: ${v('prog')}${termin?'\nTermín kempu: '+termin+'\nSouhlas s fotkami na Instagram: '+(f.elements.foto.checked?'ANO':'NE'):''}\nE-mail: ${v('mail')}\nTelefon: ${v('telp')} ${v('tel')}\nCíle: ${v('cile')||'–'}\nOdkud přišel: ${SRC}`;
+    const text=`Kdo poptává: ${typ}\nJméno: ${v('jmeno')}\nVěková kategorie: ${kat}\nZájem: ${v('prog')}${termin?'\nTermín kempu: '+termin+'\nSouhlas s fotkami na Instagram: '+(f.elements.foto.checked?'ANO':'NE')+'\nSeznámen s informacemi o zpracování údajů: ANO':''}\nE-mail: ${v('mail')}\nTelefon: ${v('telp')} ${v('tel')}\nCíle: ${v('cile')||'–'}\nOdkud přišel: ${SRC}`;
     btn.disabled=true;btn.textContent='Odesílám…';
     try{
       // do aplikace BTP i e-mailem; stačí, když projde jedna cesta
@@ -353,7 +354,7 @@ const EN={
 'Nech nám e-mail. Dáme ti vědět o nových termínech kempů a o spuštění aplikace BTP a občas pošleme brankářský tip.':'Leave us your e-mail. We will tell you about new camp dates and the BTP app launch, and send the occasional goalie tip.',
 'Tipy a novinky najdeš i na':'You will also find tips and news on','Instagramu @btp.goaltenderservices':'Instagram @btp.goaltenderservices',
 'Jsem':'I am','Rodič':'Parent','Trenér nebo klub':'Coach or club','Chci novinky':'Sign me up','Díky, máš to.':'Thanks, you are on the list.','Novinky pošleme na':'We will send news to',
-'Odesláním souhlasíš se zasíláním novinek od BTP. Odhlásit se můžeš kdykoli odpovědí na kterýkoli e-mail.':'By signing up you agree to receive news from BTP. You can unsubscribe at any time by replying to any e-mail.',
+'Beru na vědomí, že BTP zpracuje údaje k přihlášce a platbám (':'I acknowledge that BTP processes my data for the registration and payments (','zásady':'policy','Potvrď prosím informaci o zpracování údajů.':'Please confirm the data processing information.','Odesláním souhlasíš se zasíláním novinek od BTP. Odhlásit se můžeš kdykoli odpovědí na kterýkoli e-mail.':'By signing up you agree to receive news from BTP. You can unsubscribe at any time by replying to any e-mail.',
 'Kde trénujete?':'Where do you train?','Trénink na ledě je v Plzni, silově kondiční příprava ve Strakonicích. Jsi z jiného města? Napiš nám a domluvíme, co dává smysl.':'On-ice training is in Pilsen, strength and conditioning in Strakonice. From another town? Write to us and we will work out what makes sense.',
 'Kde trénujeme:':'Where we train:','led v Plzni, kondice ve Strakonicích.':'ice in Pilsen, conditioning in Strakonice.',
 'Souhlas s cookies':'Cookie consent','S tvým souhlasem použijeme cookies k měření návštěvnosti a vyhodnocení reklamy. Bez souhlasu se nic z toho nenačte. Volbu můžeš kdykoli změnit v patičce (Nastavení cookies).':'With your consent we use cookies to measure traffic and evaluate ads. Without consent none of this loads. You can change your choice any time in the footer (Cookie settings).','Více':'More','Souhlasím':'I agree','Jen nezbytné':'Necessary only',
