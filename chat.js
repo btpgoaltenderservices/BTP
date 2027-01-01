@@ -51,7 +51,31 @@
 #chat input,#chat textarea{width:100%;font:16px Barlow,system-ui,sans-serif;padding:9px 11px;border:1px solid #ccc;border-radius:10px;background:#fff;color:#000;resize:none}
 #chat form button{background:#C38B15;border:0;border-radius:10px;padding:10px;font-weight:700;color:#000}
 #chat .l{font-size:12px;color:#4d4d4d;margin:0}#chat .l a{color:#000}#chat .e{color:#b00;font-size:13px;margin:0}
-@media(max-width:900px){body.has-bar~#chat{bottom:84px}}`;
+@media(max-width:900px){body.has-bar~#chat{bottom:84px}}
+/* styl C: ostré rohy, zlatá linka, šikmá tlačítka, nadpisy kurzívou */
+#chat .o{border-radius:0;border:0;background:#000;transform:skew(-10deg);padding:13px 22px;font:800 14px Saira,sans-serif;text-transform:uppercase;letter-spacing:.04em;box-shadow:4px 4px 0 #C38B15}
+#chat .o>*{transform:skew(10deg)}
+#chat .o:hover{background:#C38B15;color:#000}
+#chat .w{border-radius:0;border:0;border-top:5px solid #C38B15;box-shadow:0 16px 48px rgba(0,0,0,.3)}
+#chat .h{background:#fff;color:#000;border-bottom:1px solid #e6e6e6;padding:12px 14px}
+#chat .h b{font:800 17px Saira,sans-serif;font-style:italic;text-transform:uppercase}
+#chat .h small{color:#4d4d4d}
+#chat .av{background:#fff;box-shadow:0 0 0 2px #C38B15}
+#chat .x{color:#000}
+#chat .nc{color:#000;border-color:#000;border-radius:0}
+#chat .m{background:#f5f5f5}
+#chat .b{border-radius:0;border:0;border-left:4px solid #C38B15;background:#fff}
+#chat .b.me{border-left:0;border-right:4px solid #C38B15}
+#chat .n{font:700 12px Saira,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+#chat .q{border-radius:0;border:1.5px solid #000;font-weight:600}
+#chat .q:hover{background:#000;color:#fff}
+#chat .wr,#chat form button{border-radius:0;background:#000;color:#fff;transform:skew(-10deg);font:800 14px Saira,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+#chat .wr:hover,#chat form button:hover{background:#C38B15;color:#000}
+#chat .wr{margin:12px 18px 14px}
+#chat input,#chat textarea{border-radius:0;border-color:#e6e6e6;background:#f5f5f5}
+#chat input:focus,#chat textarea:focus{outline:2px solid #C38B15;border-color:#C38B15;background:#fff}
+#chat .e{color:#000;font-weight:700}
+`;
   document.head.append(css);
 
   const box=document.createElement('div');box.id='chat';

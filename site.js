@@ -651,4 +651,4 @@ document.querySelectorAll('[data-refs]').forEach(el=>{
 });
 
 /* ===== chat s týmem ===== */
-{const s=document.createElement('script');s.src='chat.js?v=14';document.body.append(s)}
+{const s=document.createElement('script');s.src='chat.js?v=15';document.body.append(s)}
