@@ -70,18 +70,21 @@ const SRC=(()=>{try{const q=new URLSearchParams(location.search),u=['utm_source'
 // událost pro Google Analytics a Meta Pixel (když běží)
 const track=(ga,fb)=>{try{if(window.gtag)gtag('event',ga);if(window.fbq)fbq('track',fb)}catch{}};
 // k = počet měsíců; v eurech se nejdřív zaokrouhlí měsíční cena, ať minimum = měsíc × k
-const kc=(n,k=1)=>LANG==='en'?'€'+Math.ceil((n+BTP.eurPriplatek)/BTP.eurKurz)*k:(n*k).toLocaleString('cs-CZ')+' Kč';
+const kc=(n,k=1)=>LANG!=='cs'?'€'+Math.ceil((n+BTP.eurPriplatek)/BTP.eurKurz)*k:(n*k).toLocaleString('cs-CZ')+' Kč';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 // jazyk: ?lang=en nebo ?lang=cs, web si volbu zapamatuje
-const LANG=(()=>{let q=new URLSearchParams(location.search).get('lang');if(q!=='en'&&q!=='cs')q=null;try{if(q)localStorage.setItem('lang',q);return q||localStorage.getItem('lang')||'cs'}catch{return q||'cs'}})();
-const LHREF=(()=>{const u=new URL(location.href);u.searchParams.set('lang',LANG==='en'?'cs':'en');return u.search+u.hash})();
+const LANG=(()=>{let q=new URLSearchParams(location.search).get('lang');if(!['cs','en','de'].includes(q))q=null;try{if(q)localStorage.setItem('lang',q);return q||localStorage.getItem('lang')||'cs'}catch{return q||'cs'}})();
+const LHREF=l=>{const u=new URL(location.href);u.searchParams.set('lang',l);return u.search+u.hash};
+const FLAG={"cs": "<svg viewBox=\"0 0 30 20\" width=\"22\" height=\"15\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#d7141a\"/><rect width=\"30\" height=\"10\" fill=\"#fff\"/><path d=\"M0 0 15 10 0 20z\" fill=\"#11457e\"/></svg>", "en": "<svg viewBox=\"0 0 60 30\" width=\"22\" height=\"15\" aria-hidden=\"true\"><clipPath id=\"gb\"><path d=\"M0 0v30h60V0z\"/></clipPath><g clip-path=\"url(#gb)\"><path d=\"M0 0v30h60V0z\" fill=\"#012169\"/><path d=\"M0 0l60 30m0-30L0 30\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M0 0l60 30m0-30L0 30\" stroke=\"#C8102E\" stroke-width=\"3\"/><path d=\"M30 0v30M0 15h60\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M30 0v30M0 15h60\" stroke=\"#C8102E\" stroke-width=\"6\"/></g></svg>", "de": "<svg viewBox=\"0 0 5 3\" width=\"22\" height=\"15\" aria-hidden=\"true\"><rect width=\"5\" height=\"3\" fill=\"#ffce00\"/><rect width=\"5\" height=\"2\" fill=\"#dd0000\"/><rect width=\"5\" height=\"1\"/></svg>"};
+const JAZ=[['cs','CZ','Česky'],['en','EN','English'],['de','DE','Deutsch']];
+const OD={cs:'od ',en:'from ',de:'ab '}[LANG];
 {const m=document.querySelector('main');if(m){m.id=m.id||'obsah';m.tabIndex=-1;document.body.insertAdjacentHTML('afterbegin',`<a class="skip" href="#${m.id}">Přeskočit na obsah</a>`)}}
 const NAV=[['/#jak','Jak to funguje','jak'],['programy.html','Programy','programy'],['sluzby.html','Služby','sluzby'],['tym.html','Náš tým','tym'],['kempy.html','Kempy','kempy'],['rodice.html','Pro rodiče','rodice'],['kontakt.html','Kontakt','kontakt']];
 document.getElementById('nav').innerHTML=`<div class="wrap">
   <a class="logo" href="/"><img src="logo-web.png" alt="" width="44" height="44">Between The Pipes</a>
   <nav class="links" id="links" aria-label="Hlavní menu">${NAV.map(([h,t,k])=>`<a href="${h}"${k===PAGE?' aria-current="page"':''}>${t}</a>`).join('')}${BTP.appUrl?`<a class="app" href="${BTP.appUrl}">Přihlásit do aplikace</a>`:''}</nav>
-  <a class="lang" href="${LHREF}" lang="${LANG==='en'?'cs':'en'}" aria-label="${LANG==='en'?'Česky':'English'}">${LANG==='en'?'CZ':'EN'}</a>
+  <details class="langs"><summary class="lang" aria-label="Jazyk / Language / Sprache">${FLAG[LANG]}${JAZ.find(j=>j[0]===LANG)[1]}</summary><div class="langs-m">${JAZ.filter(j=>j[0]!==LANG).map(([l,k,n])=>`<a href="${LHREF(l)}" lang="${l}">${FLAG[l]}${n}</a>`).join('')}</div></details>
   <a class="btn p" href="kontakt.html">Začít spolupráci</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Otevřít menu"><span></span><span></span><span></span></button>
 </div>`;
@@ -121,11 +124,11 @@ document.querySelectorAll('[data-plans-from]').forEach(el=>el.textContent=(LETO?
 
 /* ===== služby ===== */
 // služby jako rozbalovací seznam: nahoře název a cena od, po rozkliknutí detail a objednávka
-const odCena=x=>{const c=x.ceny.map(p=>p[0]);return c.length?(x.pevna?'':LANG==='en'?'from ':'od ')+kc(Math.min(...c)):'Cena po domluvě'};
+const odCena=x=>{const c=x.ceny.map(p=>p[0]);return c.length?(x.pevna?'':OD)+kc(Math.min(...c)):'Cena po domluvě'};
 document.querySelectorAll('[data-sluzby]').forEach(el=>el.innerHTML=BTP.sluzbyInfo.map(x=>`<details class="sv" id="${x.id}"><summary><span class="sv-n">${esc(x.nazev)}</span><span class="sv-c">${odCena(x)}</span></summary>
   <div class="sv-in">${x.popis?`<p class="for">${esc(x.popis)}</p>`:''}
   ${x.misto?`<p class="terms">Kde: <b>${esc(x.misto)}</b></p>`:''}
-  ${x.ceny.length?x.ceny.map(([c,za])=>`<div class="price">${x.pevna?'':LANG==='en'?'from ':'od '}${kc(c)} <small>/ ${esc(za)}</small></div>`).join(''):'<div class="price"><small>Cena po domluvě</small></div>'}
+  ${x.ceny.length?x.ceny.map(([c,za])=>`<div class="price">${x.pevna?'':OD}${kc(c)} <small>/ ${esc(za)}</small></div>`).join(''):'<div class="price"><small>Cena po domluvě</small></div>'}
   <a class="btn p" href="kontakt.html?p=${encodeURIComponent(x.nazev)}" data-sl="${esc(x.nazev)}">Objednat</a></div>
 </details>`).join(''));
 
@@ -344,6 +347,7 @@ if(PAGE==='home'&&/^#(kempy|objednavka|balicky)$/.test(location.hash))location.r
 /* ===== angličtina: ?lang=en nebo tlačítko EN v menu. Text, který tu chybí, zůstane česky. ===== */
 // shortcut: překlad se páruje podle přesného českého textu; když změníš český text, uprav i klíč tady
 const EN={
+'Stránka nenalezena | Between The Pipes':'Page not found | Between The Pipes','Zásady ochrany osobních údajů | Between The Pipes':'Privacy policy | Between The Pipes','Odstoupení od smlouvy | Between The Pipes':'Withdrawal from contract | Between The Pipes','Obchodní podmínky | Between The Pipes':'Terms and conditions | Between The Pipes','Služby a ceny | Between The Pipes':'Services & prices | Between The Pipes','Zrušit termín | Between The Pipes':'Cancel a booking | Between The Pipes',
 'Between The Pipes | Příprava hokejových brankářů v Plzni':'Between The Pipes | Ice hockey goaltender training in Pilsen',
 'Individuální příprava hokejových brankářů v Plzni: trénink na ledě, silově kondiční příprava, výživa, videoanalýza a brankářské kempy v jednom týmu. Pro mládež, juniory i dospělé.':'Individual training for ice hockey goaltenders in Pilsen: on-ice training, strength and conditioning, nutrition, video analysis and goalie camps from one team. For youth, juniors and adults.',
 'Pro mládežnické, juniorské i dospělé brankáře. Trénujeme v Plzni.':'For youth, junior and adult goaltenders. We train in Pilsen.',
@@ -521,9 +525,10 @@ const EN={
 };
 // části textů s cenou a datem (karty a výběr programu ve formuláři)
 const EN_RE=[[/ \/ měsíc/g,' / month'],[/^\/ měsíc$/,'/ month'],[/Kč/g,'CZK'],[/\(od dubna 2027\)/,'(from April 2027)'],[/spouštíme od dubna 2027/,'launching April 2027'],[/Off-season duben–srpen/,'Off-season April–August'],[/Sezóna září–březen/,'Season September–March'],[/^Vybrat (BTP .+)$/,'Choose $1'],[/^E-mail (\S+@\S+)$/,'E-mail $1'],[/^Jednodenní kemp · /,'One-day camp · '],[/^Vícedenní kemp · /,'Multi-day camp · '],[/volná místa: (\d+) z (\d+)/,'$1 of $2 spots left'],[/kapacita (\d+) brankářů/,'capacity $1 goalies'],[/^otevřeno$/,'open'],[/^poslední místa$/,'last spots'],[/^obsazeno$/,'full']];
-if(LANG==='en'){
-  document.documentElement.lang='en';
-  const tr=s=>{const k=s.replace(/\s+/g,' ').trim();if(!/\p{L}/u.test(k))return s;let t=EN[k];if(t===undefined){t=k;for(const[r,x]of EN_RE)t=t.replace(r,x);if(t===k)return s}return s.match(/^\s*/)[0]+t+s.match(/\s*$/)[0]};
+// němčina: slovník v de.js, načte se jen při ?lang=de; do načtení je stránka skrytá (nejdéle 3 s)
+const preloz=(D,DR)=>{
+  document.documentElement.lang=LANG;
+  const tr=s=>{const k=s.replace(/\s+/g,' ').trim();if(!/\p{L}/u.test(k))return s;let t=D[k];if(t===undefined){t=k;for(const[r,x]of DR)t=t.replace(r,x);if(t===k)return s}return s.match(/^\s*/)[0]+t+s.match(/\s*$/)[0]};
   const AT=['placeholder','aria-label','title','alt'];
   const el=e=>AT.forEach(a=>{const v=e.getAttribute(a);if(v){const t=tr(v);if(t!==v)e.setAttribute(a,t)}});
   const txt=n=>{if(n.parentElement&&!n.parentElement.closest('script,style')){const t=tr(n.data);if(t!==n.data)n.data=t}};
@@ -533,12 +538,14 @@ if(LANG==='en'){
   walk(document.body);
   // texty, které formulář a menu mění až po načtení
   new MutationObserver(ms=>ms.forEach(m=>m.type==='childList'?m.addedNodes.forEach(walk):m.type==='characterData'?txt(m.target):el(m.target))).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
-}
+};
+if(LANG==='en')preloz(EN,EN_RE);
+else if(LANG==='de'){const h=document.documentElement;h.style.visibility='hidden';const ok=()=>{if(window.DE)preloz(window.DE,window.DE_RE);h.style.visibility=''};const d=document.createElement('script');d.src='de.js?v=1';d.onload=d.onerror=ok;setTimeout(()=>{h.style.visibility=''},3000);document.head.append(d)}
 
 /* ===== objednání termínu: volné termíny vypisují specialisté v aplikaci BTP (Moje termíny) ===== */
 const rpc=(fn,p)=>fetch('https://eolksaupsjylbwylwqnr.supabase.co/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:LEAD_KEY,'Content-Type':'application/json'},body:JSON.stringify(p||{})}).then(async r=>{const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.message||'Nepodařilo se spojit. Zkus to prosím znovu.');return j});
 {
-const LOC=LANG==='en'?'en-GB':'cs-CZ',TZ={timeZone:'Europe/Prague'};
+const LOC={cs:'cs-CZ',en:'en-GB',de:'de-DE'}[LANG],TZ={timeZone:'Europe/Prague'};
 const fD=d=>new Date(d).toLocaleDateString(LOC,{...TZ,weekday:'long',day:'numeric',month:'numeric'}),fT=d=>new Date(d).toLocaleTimeString(LOC,{...TZ,hour:'2-digit',minute:'2-digit'});
 const dk=d=>new Date(d).toLocaleDateString('en-CA',TZ); // YYYY-MM-DD v pražském čase
 const sel=document.querySelectorAll('[data-sl]');
@@ -562,7 +569,7 @@ function otevri(sl,xs,from){
   const kal=()=>{
     const dny=new Set(xs.map(x=>dk(x.starts_at)));
     const pocet=new Date(y,m,0).getDate(),odsaz=(new Date(y,m-1,1).getDay()+6)%7,p2=n=>String(n).padStart(2,'0');
-    let g=(LANG==='en'?['Mo','Tu','We','Th','Fr','Sa','Su']:['po','út','st','čt','pá','so','ne']).map(h=>`<span class="bk-h">${h}</span>`).join('')+'<span></span>'.repeat(odsaz);
+    let g=({en:['Mo','Tu','We','Th','Fr','Sa','Su'],de:['Mo','Di','Mi','Do','Fr','Sa','So']}[LANG]||['po','út','st','čt','pá','so','ne']).map(h=>`<span class="bk-h">${h}</span>`).join('')+'<span></span>'.repeat(odsaz);
     for(let i=1;i<=pocet;i++){const k=`${y}-${p2(m)}-${p2(i)}`,ok=dny.has(k);g+=`<button type="button" ${ok?`data-k="${k}" aria-pressed="${den===k}"`:'disabled'} aria-label="${fD(k+'T12:00')}${ok?' – volné termíny':''}">${i}</button>`}
     const casy=den?xs.filter(x=>dk(x.starts_at)===den):[];
     const mesic=new Date(y,m-1,1).toLocaleDateString(LOC,{month:'long',year:'numeric'});
@@ -644,4 +651,4 @@ document.querySelectorAll('[data-refs]').forEach(el=>{
 });
 
 /* ===== chat s týmem ===== */
-{const s=document.createElement('script');s.src='chat.js?v=12';document.body.append(s)}
+{const s=document.createElement('script');s.src='chat.js?v=13';document.body.append(s)}

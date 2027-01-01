@@ -2,7 +2,7 @@
 (()=>{
   const API='https://eolksaupsjylbwylwqnr.supabase.co/rest/v1/rpc/',KEY='sb_publishable_aupmwbmNCBP40mw3KvKnog_Q-HVvMpq';
   const FOTO={'Josef':'josef.jpg?v=6','Vojtěch':'vojta.jpg?v=6','Jakub':'jakub.jpg?v=6'};
-  const en=typeof LANG!=='undefined'&&LANG==='en';
+  const en=typeof LANG!=='undefined'&&LANG!=='cs'; // němčina zatím používá anglický chat
   const T=en?{fresh:'New chat',sure:'Start a new chat? This conversation will disappear from this device.',open:'Message us',close:'Close',online:'We are online',later:'We will reply to your e-mail',hi:'Hi! Ask us anything about camps or training.',name:'Your name',mail:'Your e-mail',text:'Write a message…',send:'Send',err:'The message was not sent. Try again, or e-mail us.',
       legal:'We use your details only to reply. Please do not send health information. Under 18, write together with a parent.',gdpr:'Privacy policy',reply:'Replies appear here. If you leave, we can also answer by e-mail.',write:'Write to us',pick:'Quick answers:',more:'Anything else? Pick a question or write to us below.'}
     :{fresh:'Nový chat',sure:'Začít nový chat? Tahle konverzace z tohoto zařízení zmizí.',open:'Napiš nám',close:'Zavřít',online:'Jsme online',later:'Odpovíme ti na e-mail',hi:'Ahoj! Zeptej se nás na cokoli ke kempům a tréninkům.',name:'Jméno',mail:'E-mail',text:'Napiš zprávu…',send:'Odeslat',err:'Zpráva se neodeslala. Zkus to znovu, nebo nám napiš e-mail.',

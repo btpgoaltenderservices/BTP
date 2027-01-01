@@ -390,3 +390,12 @@ footer .prov b{color:var(--ink)}
 .ref-n[open]>summary{margin-bottom:16px}.ref-f textarea{resize:vertical}
 
 .linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+/* výběr jazyka s vlaječkami */
+.langs{position:relative}
+.langs>summary{list-style:none;cursor:pointer;display:flex;gap:6px;align-items:center}
+.langs>summary::-webkit-details-marker{display:none}
+.langs svg{border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.langs-m{position:absolute;right:0;top:calc(100% + 6px);z-index:60;background:var(--bg,#fff);border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;gap:2px;min-width:140px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.langs-m a{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+.langs-m a:hover{background:rgba(0,0,0,.06)}
+.langs>summary::after,.langs[open]>summary::after{content:none}
