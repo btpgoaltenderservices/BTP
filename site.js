@@ -136,7 +136,7 @@ document.querySelectorAll('[data-sluzby]').forEach(el=>el.innerHTML=BTP.sluzbyIn
 document.querySelectorAll('[data-sluzby-mini]').forEach(el=>el.innerHTML=BTP.sluzbyInfo.map(x=>{return `<a class="svc-i" href="sluzby.html#${x.id}" data-sl="${esc(x.nazev)}"><h3>${esc(x.nazev)}</h3>${x.misto?`<span class="mut">${esc(x.misto)}</span>`:''}<b>${odCena(x)}</b></a>`}).join(''));
 
 /* ===== tým ===== */
-const sil='<svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="38" r="22" fill="#3a3528"/><path d="M8 110 C10 78 30 66 50 66 C70 66 90 78 92 110Z" fill="#3a3528"/></svg>';
+const sil='<svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="38" r="22" fill="#4d4d4d"/><path d="M8 110 C10 78 30 66 50 66 C70 66 90 78 92 110Z" fill="#4d4d4d"/></svg>';
 const list=(t,a)=>a.length?`<span class="lbl">${t}</span><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
 document.querySelectorAll('[data-team]').forEach(el=>{
   const full=el.dataset.team==='full';
@@ -651,4 +651,4 @@ document.querySelectorAll('[data-refs]').forEach(el=>{
 });
 
 /* ===== chat s týmem ===== */
-{const s=document.createElement('script');s.src='chat.js?v=13';document.body.append(s)}
+{const s=document.createElement('script');s.src='chat.js?v=14';document.body.append(s)}
